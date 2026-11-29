@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Run after a fresh clone, or to put the example site back to its first
+# state. The name and role follow GitHub's Scripts to Rule Them All
+# (script/setup; docs/decisions/0002). It builds what script/server runs and
+# recreates everything under .work/examples/, which git ignores:
+#   blog-dist/   the example blog, built by blog-backend/scripts/build-blog.sh
+#   spa/         the home page bundle, built so every address is its own origin
+#   views.json   read counts the example counter server starts from
+#   bin/         the proxy and the example outside services
+#
+#   script/setup           made-up posts (packages/blog-site/examples/posts.ts)
+#   script/setup --empty   no posts, for the blog's empty lists
+#
+# Nothing here reads or writes the real blog content, jungho.dev, the
+# cluster or the counter server.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+case "${1:-}" in
+  "") empty=() ;;
+  --empty) empty=(--empty) ;;
+  *) echo "usage: script/setup [--empty]" >&2; exit 2 ;;
+esac
+
+missing=0
+for tool in node yarn go; do
+  if ! command -v "$tool" >/dev/null; then
+    echo "$tool is not on PATH. Install it as the README's Build and test section says, then run script/setup again." >&2
+    missing=1
+  fi
+done
+[[ $missing == 0 ]] || exit 1
+
+dir=.work/examples
+rm -rf "$dir"
+mkdir -p "$dir/bin" "$dir/logs"
+
+echo "installing packages (yarn install --frozen-lockfile)"
+yarn install --frozen-lockfile --silent
+
+echo "building blog-backend"
+(cd packages/blog-backend && yarn -s build)
+
+echo "building the example blog"
+node packages/blog-site/examples/build.ts "$dir" "${empty[@]}"
+
+echo "building the home page bundle"
+(cd packages/blog-frontend &&
+  SITE_EXAMPLES=1 yarn -s webpack --mode development \
+    --output-path "../../$dir/spa" --output-public-path /blog-static/ >/dev/null)
+
+echo "building the proxy and the example outside services"
+(cd packages/ingress-reverse-proxy &&
+  go build -o "../../$dir/bin/ingress-reverse-proxy" . &&
+  go build -o "../../$dir/bin/outside-services" ./examples/outside-services)
+
+echo "example site ready in $dir; script/server runs it"

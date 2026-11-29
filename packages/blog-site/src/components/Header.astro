@@ -149,8 +149,11 @@ const today = new Date().toLocaleDateString('en-US', DATE_FORMAT);
   const cardEl = document.querySelector<HTMLElement>('[data-presence-card]');
 
   // The socket is served by the ingress proxy, which nothing in front of a
-  // local `astro dev` is running.
-  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  // local `astro dev` is running. The example build (script/setup) is served
+  // through one on 127.0.0.1, so it connects there too.
+  const local =
+    import.meta.env.PUBLIC_SITE_EXAMPLES !== '1' &&
+    /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
   if (countEl && cardEl && !local) {
     connectPresence({

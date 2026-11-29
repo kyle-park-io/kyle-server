@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Runs jungho.dev on this computer with example data and no outside
+# connection. The name and role follow GitHub's Scripts to Rule Them All
+# (script/server; docs/decisions/0002). It runs script/setup first, because
+# the example posts are dated from the moment they are written.
+#
+#   script/server                  example posts, nine people online
+#   script/server --empty          no posts, nobody online but you
+#   script/server --disconnected   the counter server and the chat relay are
+#                                  not running, as when they are down
+#
+# Four programs, all on 127.0.0.1:
+#   $SITE_ADDR (default 127.0.0.1:4341)  the ingress proxy (PROXY_ENV=examples)
+#   127.0.0.1:4351  blog-backend, serving .work/examples/blog-dist and spa
+#   127.0.0.1:4352  example counter server  } examples/outside-services
+#   127.0.0.1:4353  example chat relay      }
+# The proxy's routes are packages/ingress-reverse-proxy/config/examples-links.yaml,
+# and it refuses any route that is not 127.0.0.1.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+setup=()
+disconnected=0
+for arg in "$@"; do
+  case "$arg" in
+    --empty) setup=(--empty) ;;
+    --disconnected) disconnected=1 ;;
+    *) echo "usage: script/server [--empty] [--disconnected]" >&2; exit 2 ;;
+  esac
+done
+
+script/setup "${setup[@]}"
+
+root=$PWD
+dir=$root/.work/examples
+addr="${SITE_ADDR:-127.0.0.1:4341}"
+
+trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+
+if [[ $disconnected == 0 ]]; then
+  "$dir/bin/outside-services" -views "$dir/views.json" "${setup[@]/--empty/-empty}" &
+else
+  echo "--disconnected: nothing answers on 127.0.0.1:4352 (counter server) or 127.0.0.1:4353 (chat relay)"
+fi
+
+(cd packages/blog-backend &&
+  NODE_ENV=development HOST=127.0.0.1 PORT=4351 \
+    BLOG_DIST="$dir/blog-dist" SPA_STATIC="$dir/spa" \
+    exec node dist/app.js) &
+
+PROXY_ENV=examples PROXY_ADDR="$addr" \
+  ROOT_PATH="$root/packages/ingress-reverse-proxy" LOG_PATH="$dir/logs" \
+  "$dir/bin/ingress-reverse-proxy" &
+
+echo "open http://$addr (the blog is http://$addr/blog). Ctrl+C stops all four."
+# When any of them stops, stop the rest.
+wait -n

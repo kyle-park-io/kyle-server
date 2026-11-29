@@ -256,3 +256,6 @@ build
 
 # claude code worktrees
 .claude/worktrees/
+
+# example runs (script/setup, script/server), worktrees and other local scratch
+.work/

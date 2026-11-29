@@ -73,6 +73,8 @@ export interface Copy {
   updated(date: string): string;
   contents: string;
   comments: string;
+  /** Shown in place of giscus in the example build (script/setup). */
+  commentsOff: string;
   download: string;
   back: string;
   progress: string;
@@ -94,6 +96,8 @@ export const COPY: Record<Lang, Copy> = {
     updated: (d) => `수정: ${d}`,
     contents: '목차',
     comments: '댓글',
+    commentsOff:
+      '예제로 실행한 블로그라 댓글을 불러오지 않습니다. jungho.dev에 올린 글에서는 GitHub 계정으로 댓글을 씁니다.',
     download: '원문 마크다운 내려받기',
     back: '← 글 목록',
     progress: '읽기 진행률',
@@ -114,6 +118,8 @@ export const COPY: Record<Lang, Copy> = {
     updated: (d) => `Updated ${d}`,
     contents: 'Contents',
     comments: 'Comments',
+    commentsOff:
+      'This is the blog run with example posts, so comments are not loaded. On jungho.dev, comments are written with a GitHub account.',
     download: 'Download the Markdown source',
     back: '← All posts',
     progress: 'Reading progress',

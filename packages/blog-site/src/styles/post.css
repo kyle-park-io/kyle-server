@@ -336,6 +336,13 @@
   padding-top: 1rem;
 }
 
+/* What stands in for giscus in the example build (Giscus.astro). */
+.comments__off {
+  font-family: var(--shell-sans);
+  font-size: 0.9375rem;
+  color: var(--shell-muted);
+}
+
 /* --- archived post notice ---------------------------------------------- */
 
 /* An archived post is kept as written. The notice says so before the body,

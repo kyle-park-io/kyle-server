@@ -7,6 +7,15 @@ The jungho.dev site (`packages/blog-frontend`, `packages/blog-backend`) and the 
 - Steps to edit and deploy the CV (in Korean): [`docs/cv-release.md`](docs/cv-release.md)
 - Token setup for purging the CV cache (in Korean): [`docs/setup/cloudflare-cache-purge.md`](docs/setup/cloudflare-cache-purge.md)
 
+## Run it locally with example data
+
+`script/server`, then open http://127.0.0.1:4341 (the blog is at http://127.0.0.1:4341/blog). Needs Node 22 or newer with Yarn 1 (`corepack enable`) and Go; nothing else, and no connection to jungho.dev, the cluster, the blog content repository, the counter server or the chat relay.
+
+- It runs `script/setup` first, which installs packages and rebuilds everything into `.work/examples/` (git-ignored): made-up `example-...` posts dated back from now, the home page bundle, the read counts, and the proxy.
+- Four programs listen on 127.0.0.1: the proxy on 4341 (`SITE_ADDR` changes it), blog-backend on 4351, and the example counter server and chat relay on 4352 and 4353. Ctrl+C stops all four.
+- `script/server --empty`: no posts and nobody online but you. `script/server --disconnected`: the counter server and chat relay are not running, as when they are down (no read counts, "0 online", the chat page's failure message).
+- Comments (giscus) and ads (AdSense) are left out of the example blog. Why and how: [`docs/decisions/0002`](docs/decisions/0002-run-the-site-with-example-data-and-no-connections.md). Tests of the examples: `yarn workspace blog-site test:examples` and, in `packages/ingress-reverse-proxy`, `go test ./examples/ .`.
+
 ## Layout
 
 Every folder down to three levels and the non-standard root files. Paths are counted from the repo root.
@@ -14,7 +23,7 @@ Every folder down to three levels and the non-standard root files. Paths are cou
 | Path | Description |
 |---|---|
 | [`.github/`](.github/) | GitHub settings |
-| &nbsp;&nbsp;&nbsp;&nbsp;[`workflows/`](.github/workflows/) | image-build.yml builds both Docker images on every pull request and pushes nothing |
+| &nbsp;&nbsp;&nbsp;&nbsp;[`workflows/`](.github/workflows/) | image-build.yml builds both Docker images on every pull request and pushes nothing; site-examples.yml runs script/setup and the example tests on every pull request and push to main |
 | [`.husky/`](.husky/) | Git hook scripts: commit-msg runs commitlint, pre-commit runs prettier-format, the rest are empty |
 | [`docs/`](docs/) | Procedures and design records |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`decisions/`](docs/decisions/) | Decision records (MADR), one file per decision, named `NNNN-<title>.md` |
@@ -35,13 +44,15 @@ Every folder down to three levels and the non-standard root files. Paths are cou
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-frontend/src/) | App source, one folder per page section (about, chat, devrel, hero, profile, quant and others) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`blog-site/`](packages/blog-site/) | Astro static blog served at jungho.dev/blog |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/blog-site/__tests__/) | Tests for feeds, i18n, list and post pages, view counts and build output; fixtures/ holds sample posts |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`examples/`](packages/blog-site/examples/) | Example blog for script/setup: posts.ts (made-up posts and read counts), build.ts (builds them with build-blog.sh) and its test |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-site/src/) | Astro source: components, config, layouts, lib, pages, styles |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`ingress-reverse-proxy/`](packages/ingress-reverse-proxy/) | Go reverse proxy in front of the site: TLS, routing, rate limits, visitor presence and view counts |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`assets/`](packages/ingress-reverse-proxy/assets/) | Serves the static files and caches them (separate file tables for dev and prod) |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`config/`](packages/ingress-reverse-proxy/config/) | common.yaml and the dev and prod link lists (route to upstream URL) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`config/`](packages/ingress-reverse-proxy/config/) | common.yaml, the dev and prod link lists (route to upstream URL) and examples-links.yaml (the 127.0.0.1-only routes of script/server) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`constants/`](packages/ingress-reverse-proxy/constants/) | Fixed values: link file paths, ports, SSL paths |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`cors/`](packages/ingress-reverse-proxy/cors/) | CORS handling |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`cron/`](packages/ingress-reverse-proxy/cron/) | Cron table for certificate renewal (certbot-renew) and the scripts that install it |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`examples/`](packages/ingress-reverse-proxy/examples/) | Example counter server and chat relay for script/server (outside-services/ runs them) and their test |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`handlers/`](packages/ingress-reverse-proxy/handlers/) | HTTP and HTTPS request handlers and proxying |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`internal/`](packages/ingress-reverse-proxy/internal/) | Packages only this module imports (config/ reads env and viper settings) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`logger/`](packages/ingress-reverse-proxy/logger/) | zap logger setup |
@@ -57,6 +68,7 @@ Every folder down to three levels and the non-standard root files. Paths are cou
 | &nbsp;&nbsp;&nbsp;&nbsp;[`site-shell/`](packages/site-shell/) | Navigation data, presence card and design tokens shared by the SPA and the Astro blog |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/site-shell/__tests__/) | Navigation and presence tests |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/site-shell/src/) | Source (nav.ts, presence.ts, presence-card.ts) and styles/ (tokens.css, presence.css) |
+| [`script/`](script/) | setup and server: build and run the site on this computer with example data (Scripts to Rule Them All names) |
 | [`scripts/`](scripts/) | Release scripts: build.sh, build-cv.sh (CV PDFs), purge-cv.sh (Cloudflare cache), push.sh (image push), integration.sh (build then push) |
 | [`.commitlintrc`](.commitlintrc) | commitlint rules (conventional commits) |
 | [`.eslintignore`](.eslintignore) | Paths ESLint skips |

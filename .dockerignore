@@ -4,6 +4,8 @@ node_modules
 **/.astro
 .git
 .superpowers
+# script/setup output and local worktrees; never part of an image
+.work
 docs
 packages/*/static
 !packages/blog-backend/static

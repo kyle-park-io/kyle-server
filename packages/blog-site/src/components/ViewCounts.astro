@@ -7,8 +7,8 @@
   // Only views.ts: see the note at its top on why not i18n.ts.
   import {
     VIEWS_API,
-    isLocalHost,
     listQuery,
+    proxyInFront,
     readCount,
     readCounts,
     viewsLabel,
@@ -29,7 +29,9 @@
   const json = (res: Response): Promise<unknown> =>
     res.ok ? res.json() : Promise.resolve(null);
 
-  if (spans.length > 0 && !isLocalHost(location.hostname)) {
+  const examples = import.meta.env.PUBLIC_SITE_EXAMPLES === '1';
+
+  if (spans.length > 0 && proxyInFront(location.hostname, examples)) {
     const recorded = spans.filter((el) => el.hasAttribute('data-views-record'));
     const listed = spans.filter((el) => !el.hasAttribute('data-views-record'));
 

@@ -23,6 +23,16 @@ export function isLocalHost(hostname: string): boolean {
   return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(hostname);
 }
 
+/**
+ * Whether the proxy answers /api-views for this page. It does on any real
+ * host, and on a local one only in the example build (script/setup builds it
+ * with PUBLIC_SITE_EXAMPLES=1), which the example ingress proxy serves on
+ * 127.0.0.1.
+ */
+export function proxyInFront(hostname: string, examples: boolean): boolean {
+  return examples || !isLocalHost(hostname);
+}
+
 const thousands = (n: number, locale: string): string =>
   new Intl.NumberFormat(locale).format(n);
 

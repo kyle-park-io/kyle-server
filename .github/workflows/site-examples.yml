@@ -1,0 +1,50 @@
+# Check that the example site still builds and still shows every screen state
+# (docs/decisions/0002). A screen that gains a state without an example, or an
+# example route that leaves 127.0.0.1, fails here.
+name: site examples
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-examples-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    # Not yet measured on Actions. On the laptop (WSL, warm caches) script/setup
+    # took about 20 s and both example tests together under 15 s; a cold runner
+    # adds the yarn and Go module downloads.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # the site Dockerfile builds on node:22, as image-build.yml does
+          node-version: 22
+          cache: yarn
+
+      # package.json pins yarn 1.22.22 through packageManager
+      - run: corepack enable
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: packages/ingress-reverse-proxy/go.mod
+          cache-dependency-path: packages/ingress-reverse-proxy/go.sum
+
+      - name: script/setup builds the example site from a clean checkout
+        run: script/setup
+
+      - name: the example blog covers every list and post state
+        run: yarn workspace blog-site test:examples
+
+      - name: the example counter server and chat relay cover every state
+        working-directory: packages/ingress-reverse-proxy
+        run: go test ./examples/ .

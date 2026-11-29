@@ -42,16 +42,26 @@ export function createApp(options: AppOptions): express.Express {
 
 function start(): void {
   const config = serverConfig();
-  const port = config.server.port;
+  // PORT and SPA_STATIC are set by script/server, which runs this server
+  // with the example blog and an example SPA bundle kept under .work/; the
+  // image sets neither and gets the config port and ../static as before.
+  const port = process.env.PORT ?? config.server.port;
 
   const app = createApp({
     blogDist: process.env.BLOG_DIST ?? '/usr/src/app/blog-dist',
-    spaStatic: path.join(__dirname, '../static'),
+    spaStatic: process.env.SPA_STATIC ?? path.join(__dirname, '../static'),
   });
 
-  app.listen(port, () => {
+  const onListen = (): void => {
     console.log(`Server is running on http://localhost:${port}`);
-  });
+  };
+  // HOST keeps the example run on 127.0.0.1; unset, it listens everywhere.
+  const host = process.env.HOST;
+  if (host !== undefined) {
+    app.listen(Number(port), host, onListen);
+  } else {
+    app.listen(port, onListen);
+  }
 }
 
 // `node dist/app.js` starts the server; importing the module does not.

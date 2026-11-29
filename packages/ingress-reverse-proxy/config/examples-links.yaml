@@ -1,0 +1,32 @@
+# Routes of the example run (PROXY_ENV=examples, started by script/server).
+# Same names and handlers as prod-links.yaml, every address on this computer:
+#   4351  blog-backend (express) with the example blog and SPA bundle
+#   4352  example counter server (examples/outside-services)
+#   4353  example chat relay (examples/outside-services)
+# main.go refuses any url that is not 127.0.0.1. Routes the screens do not
+# use (dex, quant, tracker, recorder) are left out, so they get the site's 404.
+links:
+  - name: default
+    route: /
+    url: http://127.0.0.1:4351
+  - name: blog
+    route: /blog
+    url: http://127.0.0.1:4351
+  - name: blog-static
+    route: /blog-static
+    url: http://127.0.0.1:4351
+  - name: redis-tcp
+    route: /redis-tcp
+    url: http://127.0.0.1:4352
+  - name: api-views
+    route: /api-views
+    url: http://127.0.0.1:4352
+    writeLimit:
+      burst: 20
+      every: 30s
+  - name: api-chat
+    route: /api-chat
+    url: http://127.0.0.1:4353
+  - name: ws
+    route: /ws
+    url:

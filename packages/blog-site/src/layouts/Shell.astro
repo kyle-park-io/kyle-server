@@ -40,6 +40,9 @@ const {
 } = Astro.props;
 
 const canonical = new URL(canonicalPath, SITE_URL).href;
+// The example build (script/setup) runs on 127.0.0.1 with made-up posts, so
+// it asks AdSense for nothing.
+const examples = import.meta.env.PUBLIC_SITE_EXAMPLES === '1';
 const absoluteOgImage = ogImage ? new URL(ogImage, SITE_URL).href : undefined;
 ---
 
@@ -120,13 +123,19 @@ const absoluteOgImage = ogImage ? new URL(ogImage, SITE_URL).href : undefined;
       (support.google.com/adsense/answer/6245307). This comment is sent to
       the browser, so it must not spell the closing head tag. Which ads show and where
       is set in the AdSense account (Auto ads), not here. The CV pages are the
-      SPA's and do not carry it: ads stay on the blog.
+      SPA's and do not carry it: ads stay on the blog. The example build
+      leaves it out.
     -->
-    <script
-      is:inline
-      async
-      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-      crossorigin="anonymous"></script>
+    {
+      !examples && (
+        <script
+          is:inline
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
   </head>
   <body class="shell-body">
     <Header current={current} />

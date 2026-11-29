@@ -57,11 +57,8 @@ const Header: Component = (): JSX.Element => {
 
   onMount(() => {
     // The socket lives on the ingress proxy, which is not running in front
-    // of a dev server.
-    const isDevWebSocket =
-      ingressWebsocketURL.includes('localhost') ||
-      ingressWebsocketURL.includes('127.0.0.1');
-    if (isDevWebSocket) return;
+    // of a dev server. The example run (script/server) does put one there.
+    if (!globalState.presence_enabled) return;
 
     const disconnect = connectPresence({
       origin: ingressWebsocketURL,

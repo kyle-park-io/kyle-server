@@ -122,6 +122,9 @@ module.exports = {
   plugins: [
     new webpack.EnvironmentPlugin({
       NODE_ENV: 'production',
+      // '1' only when script/setup builds the example bundle
+      // (src/constants/constants.ts).
+      SITE_EXAMPLES: '',
     }),
     new DotenvPlugin({
       path: './.env',

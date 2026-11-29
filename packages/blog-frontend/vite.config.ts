@@ -12,6 +12,13 @@ import svgr from 'vite-plugin-svgr';
 */
 export default defineConfig({
   base: '/blog-static',
+  // webpack's EnvironmentPlugin defines this for the bundles; the dev server
+  // needs it too (src/constants/constants.ts).
+  define: {
+    'process.env.SITE_EXAMPLES': JSON.stringify(
+      process.env.SITE_EXAMPLES ?? '',
+    ),
+  },
   plugins: [solid(), svgr()],
   resolve: {
     alias: {

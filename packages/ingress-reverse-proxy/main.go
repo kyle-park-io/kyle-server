@@ -4,6 +4,7 @@ import (
 	cryptotls "crypto/tls"
 	"fmt"
 	"net/http"
+	"os"
 	"time"
 
 	"ingress-reverse-proxy/assets"
@@ -22,7 +23,12 @@ import (
 func main() {
 
 	// config
-	env := "prod"
+	// PROXY_ENV is set only by script/server ("examples"); every image and
+	// every other start leaves it empty and gets "prod", as before.
+	env := os.Getenv("PROXY_ENV")
+	if env == "" {
+		env = "prod"
+	}
 	isServiceConnected := true
 	config.SetEnv(env)
 
@@ -114,6 +120,9 @@ func main() {
 				logger.Log.Fatal("Failed to start server: ", err)
 			}
 		}
+
+	case "examples":
+		runExamples()
 
 	case "prod":
 		// tls
