@@ -18,9 +18,9 @@ concurrency:
 jobs:
   examples:
     runs-on: ubuntu-latest
-    # Not yet measured on Actions. On the laptop (WSL, warm caches) script/setup
-    # took about 20 s and both example tests together under 15 s; a cold runner
-    # adds the yarn and Go module downloads.
+    # Not yet measured on Actions. On the laptop (WSL, 2026-11-29) script/setup
+    # took 55 s on a fresh clone, test:examples 15.4 s and the Go example tests
+    # 1.7 s; a cold runner adds the yarn and Go module downloads.
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
