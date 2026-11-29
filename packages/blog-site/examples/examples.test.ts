@@ -177,6 +177,14 @@ test('with no posts both lists say so', () => {
   assert.deepEqual(empty.views, {});
 });
 
+test('the 404 page points at recent posts only when there are some', () => {
+  assert.match(page(full.dist, '404.html'), /<ul class="nf__recent-list"/);
+  assert.match(page(full.dist, '404.html'), /아래 최근 글에서/);
+  const html = page(empty.dist, '404.html');
+  assert.doesNotMatch(html, /<ul class="nf__recent-list"/);
+  assert.doesNotMatch(html, /최근 글에서|recent posts below/);
+});
+
 test('posts are dated from the moment they are written', () => {
   const now = new Date('2030-01-15T12:00:00Z');
   const newest = examplePosts(now)

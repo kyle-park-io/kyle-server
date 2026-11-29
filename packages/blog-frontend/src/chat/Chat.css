@@ -18,6 +18,8 @@
   --chat-color-white: #ffffff;
   --chat-color-success: #2e7d32;
   --chat-color-success-bg: #e8f5e9;
+  --chat-color-error: #b3261e;
+  --chat-color-error-bg: #fdecea;
   --chat-transition: 0.3s ease-in-out;
   --chat-max-width: 680px;
 }
@@ -188,6 +190,31 @@
   font-weight: 500;
 }
 
+.chat-error {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: var(--chat-color-error-bg);
+  border-radius: 6px;
+}
+
+.chat-error__icon {
+  font-family: var(--chat-font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--chat-color-error);
+}
+
+.chat-error__text {
+  font-family: var(--chat-font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--chat-color-error);
+}
+
 /* ============================================
    Info Section
    ============================================ */
@@ -282,5 +309,10 @@
 
   .chat-success {
     justify-content: center;
+  }
+
+  /* In the stacked column the 280px basis above would become a height. */
+  .chat-error {
+    flex: none;
   }
 }

@@ -7,6 +7,7 @@ import { Timestamp } from 'google-protobuf/google/protobuf/timestamp_pb';
 import { v4 as uuidv4 } from 'uuid';
 // styles
 import './Chat.css';
+import { failureText } from './failure';
 
 const client = new ChatClient(globalState.grpc_url, null, null);
 
@@ -18,6 +19,7 @@ const client = new ChatClient(globalState.grpc_url, null, null);
 const Chat: Component = (): JSX.Element => {
   const [sendOk, setSendOk] = createSignal(false);
   const [sending, setSending] = createSignal(false);
+  const [sendError, setSendError] = createSignal('');
   const [userId, setUserId] = createSignal('');
   const [text, setText] = createSignal('');
 
@@ -50,12 +52,14 @@ const Chat: Component = (): JSX.Element => {
 
     setSending(true);
     setSendOk(false);
+    setSendError('');
 
     try {
       await sendMessage();
       setText('');
     } catch (error) {
       console.error('Error:', error);
+      setSendError(failureText(error));
     } finally {
       setSending(false);
     }
@@ -132,6 +136,15 @@ const Chat: Component = (): JSX.Element => {
                 Sending...
               </Show>
             </button>
+
+            <Show when={sendError() !== ''}>
+              <div class="chat-error" role="alert">
+                <span class="chat-error__icon" aria-hidden="true">
+                  !
+                </span>
+                <span class="chat-error__text">{sendError()}</span>
+              </div>
+            </Show>
 
             <Show when={sendOk()}>
               <div class="chat-success">

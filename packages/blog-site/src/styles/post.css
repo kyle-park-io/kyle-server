@@ -214,6 +214,12 @@
   border: 1px solid var(--shell-rule);
   padding: 0.5rem 0.75rem;
   text-align: left;
+  /* Hangul may break between any two syllables, so on a phone a six-column
+     table squeezed its columns until 「오늘」 stood one syllable per line
+     (the example post, script/server, 2026-11-29). Break Korean only at
+     spaces: the table then keeps the width its words need and scrolls
+     inside .table-scroll. */
+  word-break: keep-all;
 }
 
 /* No desktop bleed for wide code and tables. While the article was centred
