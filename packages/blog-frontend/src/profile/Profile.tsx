@@ -256,6 +256,26 @@ const Profile: Component = (): JSX.Element => {
 
               <div class="profile-item profile-item--experience">
                 <div class="profile-item__header">
+                  <h3 class="profile-item__title">kyle-dev-portal</h3>
+                  <span class="profile-item__period">Nov 2026</span>
+                </div>
+                <p class="profile-item__role">
+                  Personal developer portal · Rust, TypeScript
+                </p>
+                <p class="profile-item__desc">
+                  Repos, services, and scheduled jobs from a laptop and a
+                  desktop in one Backstage-format catalog, reachable only over a
+                  Tailscale private network. Its token usage collector
+                  attributes each Claude Code request by the path of the tools
+                  it called instead of the working folder, which cut the cost
+                  charged to the folder where sessions open from 81% to 1%, and
+                  its totals match ccusage. Measured in November 2026 on 31 days
+                  of laptop logs.
+                </p>
+              </div>
+
+              <div class="profile-item profile-item--experience">
+                <div class="profile-item__header">
                   <h3 class="profile-item__title">matching-ledger</h3>
                   <span class="profile-item__period">Nov 2026</span>
                 </div>

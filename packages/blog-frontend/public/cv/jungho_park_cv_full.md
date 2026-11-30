@@ -40,7 +40,7 @@ _Tech Stack: TypeScript, Next.js, PostgreSQL, Solidity_
 
 - **Ran the Q402 builder workshop on agent payments (Mantle × Quack AI, Aug 2026)**: a workshop where builders connected Q402 to their own AI agents over MCP and paid on Mantle mainnet from the chat window, with no wallet app, no signing prompt, and no MNT for gas. Built the operations site as pay-lab v1: wallet registration, live leaderboard, quest verification, and a QR payment bridge, with badges and quests judged from on-chain data. 42 builders made 488 mainnet payments in three hours
 
-- **Designed, built, and deployed the Korea team's content operations pipeline**: English posts from Mantle's official X account and messages from the internal Lark chat are collected, translated into Korean, rewritten per channel including press releases, and sent to Telegram and X. Schedulers collect X posts, translate, and convert. Claude Code, a terminal tool, drafts the translations, but reviewers never open a terminal: they approve the translation and then each channel version in the browser before sending. By October it had collected 446 X posts and made 162 translations and 837 channel versions. The Korean official account has published through it since July 2026 and still does
+- **Designed, built, and deployed the Korea team's content operations pipeline**: English posts from Mantle's official X account and messages from the internal Lark chat are collected, translated into Korean, rewritten per channel including press releases, and sent to Telegram and X. Schedulers collect X posts, translate, and convert. Claude Code, a terminal tool, drafts the translations, but reviewers never open a terminal: they review in one browser screen, and only posts a person approved go out. By October it had collected 446 X posts and made 162 translations and 837 channel versions. The Korean official account has published through it since July 2026 and still does
 
 - **Ran the Korean official account**: 489 posts and 278K impressions in total over Apr-Sep 2026, with likes, reposts, replies, and quotes at 1.06% of impressions, 1.6× the global account's 0.66% over the same period. Korea-team campaigns and event notices took the top six posts by reach
 
@@ -164,7 +164,7 @@ _Tech Stack: Agent skills, Python, Bash_
 
 - Turns repeated engineering decisions into skills in **7 domain plugins**, with Claude Code and Codex plugin manifests generated and one global instruction file installed for both agents from one source, so both work with the same skills and instructions, and stack presets that start a new repository with the right skills on
 - **Trigger evals**: With many similar skills in an agent harness, the agent can call a skill on a query it does not fit, so built an eval that measures whether the agent calls a skill only on the queries it fits. On Claude Code, project-templates scored 1.0 precision and recall over 14 queries, 7 it should take and 7 another skill should take, run 3 times each. The method runs Claude Code or Codex non-interactively in a repo with the plugin installed and reads the session stream to see whether the agent called the target skill, and the accuracy was measured in September 2026 with claude-opus-5 on Claude Code
-- **Guardrail hooks**: PreToolUse hooks block nested subagents, more than 5 spawns in 10 minutes, unconfirmed parallel sessions, .env secret output, and banned writing patterns
+- **Guardrail hooks**: PreToolUse hooks block nested subagents, more than 5 spawns in 10 minutes, unconfirmed parallel sessions, .env secret output, banned writing patterns, and writes or pushes that carry take-home assignment material out of its repository, and a Stop hook sends back replies written in English or caught by the writing checker. The hook that keeps pushes and PR merges from going out before the user's messages sent mid-task are read, replayed over 40 past session logs, blocked 2 of 389 outgoing commands, both sent with those messages unread. Measured in November 2026 on Claude Code session logs
 
 ### **writing-guides**: Instructions and Output Checks for Agent-Written Copy
 
@@ -178,6 +178,13 @@ _Tech Stack: Markdown, Node.js, Python_
 _Tech Stack: React, Vite, Tailwind CSS, Fastify_ · https://github.com/kyle-park-io/muster
 
 - Shows Windows Task Scheduler, systemd timers, cron, and Codex and Claude schedules per environment on one screen and toggles or runs user-owned jobs. Bound to 127.0.0.1; every change shows the exact command first
+
+### **kyle-dev-portal**: Personal Developer Portal for Repos, Scheduled Jobs, and Agent Token Usage across a Laptop and a Desktop
+
+_Tech Stack: Rust (axum), TypeScript, React, Vite, SQLite, Tailscale_
+
+- **Catalog and job control**: Repos, external services, libraries, and scheduled jobs are written in the Backstage catalog format, and a Rust checker fails any push with missing fields. The portal accepts connections only over a Tailscale private network, gathers scheduled-job status from the muster instance running on each computer, and hands enable, disable, and run-now from the portal screen to that computer
+- **Agent token usage collection**: A collector reads the repo, tools, skills, and model of each request from Claude Code logs and sends them to the portal. To tell which repo a cost came from, attributing each request by the path of the tools it called instead of the working folder cut the cost charged to the folder where sessions open from 81% to 1%. The collector runs as a separate OS user with only the log folders mounted read-only, so ~/.ssh is not visible, and its token totals match ccusage. Measured in November 2026 on 31 days of laptop logs
 
 ---
 
