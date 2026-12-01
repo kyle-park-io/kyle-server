@@ -266,11 +266,13 @@ const Profile: Component = (): JSX.Element => {
                   Repos, services, and scheduled jobs from a laptop and a
                   desktop in one Backstage-format catalog, reachable only over a
                   Tailscale private network. Its token usage collector found
-                  that, charged by working folder, 81% of total cost landed on
-                  daily, a non-repo folder where sessions open; charging each
-                  Claude Code request to the repo in the file paths and commands
-                  it used cut daily's share to 1%, and its totals match ccusage.
-                  Measured in November 2026 on 31 days of laptop logs.
+                  that, charged by the folder a session opened in, 81% of total
+                  cost landed on daily, the non-repo folder where sessions open
+                  each day; charged to the repo paths in the files and commands
+                  each request used, split evenly when a request touched several
+                  repos, daily's share fell to 1%, and its per-repo token totals
+                  add up to the ccusage total for the same logs. Measured in
+                  November 2026 on 31 days of laptop logs.
                 </p>
               </div>
 
