@@ -18,7 +18,6 @@ import Quant from './quant/Quant';
 import PersonalQuant from './personal-quant/PersonalQuant';
 import Chat from './chat/Chat';
 import NotFoundPage from './components/404/NotFoundPage';
-import './css/cobalt-trace.css'; // Cobalt Trace layer, imported last so it wins (docs/decisions/0003)
 
 /**
  * Main Application Entry Point
