@@ -184,7 +184,7 @@ _Tech Stack: React, Vite, Tailwind CSS, Fastify_ · https://github.com/kyle-park
 _Tech Stack: Rust (axum), TypeScript, React, Vite, SQLite, Tailscale_
 
 - **Catalog and job control**: Repos, external services, libraries, and scheduled jobs are written in the Backstage catalog format, and a Rust checker fails any push with missing fields. The portal accepts connections only over a Tailscale private network, gathers scheduled-job status from the muster instance running on each computer, and hands enable, disable, and run-now from the portal screen to that computer
-- **Agent token usage collection**: A collector reads the repo, tools, skills, and model of each request from Claude Code logs and sends them to the portal. To tell which repo a cost came from, charging each request to the repo in the file paths and commands it used, instead of the folder where the session opened, cut the share of total cost left on that non-repo folder from 81% to 1%. The collector runs as a separate OS user with only the log folders mounted read-only, so ~/.ssh is not visible, and its token totals match ccusage. Measured in November 2026 on 31 days of laptop logs
+- **Agent token usage collection**: A collector reads the repo, tools, skills, and model of each request from Claude Code logs and sends them to the portal. To tell which repo a cost came from: charged by working folder, 81% of total cost landed on daily, a non-repo folder where sessions open; charging each request to the repo in the file paths and commands it used cut daily's share to 1%. The collector runs as a separate OS user with only the log folders mounted read-only, so ~/.ssh is not visible, and its token totals match ccusage. Measured in November 2026 on 31 days of laptop logs
 
 ---
 
