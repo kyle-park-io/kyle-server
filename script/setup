@@ -4,7 +4,7 @@
 # (script/setup; docs/decisions/0002). It builds what script/server runs and
 # recreates everything under .work/examples/, which git ignores:
 #   blog-dist/   the example blog, built by blog-backend/scripts/build-blog.sh
-#   spa/         the home page bundle, built so every address is its own origin
+#   spa/         the home page bundle, built so every address is its own origin, and compare-designs.html
 #   views.json   read counts the example counter server starts from
 #   bin/         the proxy and the example outside services
 #
@@ -48,6 +48,8 @@ echo "building the home page bundle"
 (cd packages/blog-frontend &&
   SITE_EXAMPLES=1 yarn -s webpack --mode development \
     --output-path "../../$dir/spa" --output-public-path /blog-static/ >/dev/null)
+# The side-by-side page of the default design and the opt-in Cobalt Trace (docs/decisions/0003), examples only.
+cp packages/blog-frontend/examples/compare-designs.html "$dir/spa/"
 
 echo "building the proxy and the example outside services"
 (cd packages/ingress-reverse-proxy &&

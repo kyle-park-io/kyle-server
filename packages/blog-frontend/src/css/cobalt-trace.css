@@ -1,5 +1,7 @@
 /*
-  Cobalt Trace layer for jungho.dev (docs/decisions/0003).
+  Cobalt Trace layer for jungho.dev, opt-in (docs/decisions/0003).
+  Every selector starts with html[data-design='cobalt-trace']: the default design ignores this file.
+  src/design-choice.ts sets the attribute from ?design=cobalt-trace and remembers it; ?design=default clears it.
   Source system: kyle-design-systems systems/cobalt-trace/DESIGN.md (decision 0007).
   The page markup is unchanged; this file is imported last and only restyles.
   Rules taken from the system: pure white and pure black faces, ink text, 1px rules,
@@ -7,7 +9,7 @@
   sentence-case labels, no shadows, no gradients, 120ms colour snaps.
 */
 
-:root {
+html[data-design='cobalt-trace'] {
   --ct-bg: #ffffff;
   --ct-ink: #000000;
   --ct-ink-2: #3d3d3d;
@@ -36,14 +38,14 @@
 }
 
 /* Every page keeps its own copy of the palette; point each copy at the system. */
-html .home-page,
-html .about-page,
-html .chat-page,
-html .notfound-page,
-html .nav-panel,
-html .profile-page,
-html .devrel-page,
-html .quant-page {
+html[data-design='cobalt-trace'] .home-page,
+html[data-design='cobalt-trace'] .about-page,
+html[data-design='cobalt-trace'] .chat-page,
+html[data-design='cobalt-trace'] .notfound-page,
+html[data-design='cobalt-trace'] .nav-panel,
+html[data-design='cobalt-trace'] .profile-page,
+html[data-design='cobalt-trace'] .devrel-page,
+html[data-design='cobalt-trace'] .quant-page {
   --home-font-serif: var(--ct-font);
   --home-font-sans: var(--ct-font);
   --about-font-serif: var(--ct-font);
@@ -144,55 +146,55 @@ html .quant-page {
 }
 
 /* Depth comes from faces and rules only. */
-html body *,
-html body *::before,
-html body *::after {
+html[data-design='cobalt-trace'] body *,
+html[data-design='cobalt-trace'] body *::before,
+html[data-design='cobalt-trace'] body *::after {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-html body [class*='card'],
-html body [class*='item'],
-html body [class*='banner'],
-html body [class*='metric'],
-html body [class*='work'],
-html body [class*='strategy'],
-html body [class*='section'],
-html body [class*='__period'],
-html body [class*='photo'],
-html body img {
+html[data-design='cobalt-trace'] body [class*='card'],
+html[data-design='cobalt-trace'] body [class*='item'],
+html[data-design='cobalt-trace'] body [class*='banner'],
+html[data-design='cobalt-trace'] body [class*='metric'],
+html[data-design='cobalt-trace'] body [class*='work'],
+html[data-design='cobalt-trace'] body [class*='strategy'],
+html[data-design='cobalt-trace'] body [class*='section'],
+html[data-design='cobalt-trace'] body [class*='__period'],
+html[data-design='cobalt-trace'] body [class*='photo'],
+html[data-design='cobalt-trace'] body img {
   border-radius: 0 !important;
 }
-html body [class*='card']:hover,
-html body [class*='item']:hover,
-html body [class*='banner']:hover,
-html body [class*='metric']:hover,
-html body [class*='work']:hover,
-html body [class*='link']:hover {
+html[data-design='cobalt-trace'] body [class*='card']:hover,
+html[data-design='cobalt-trace'] body [class*='item']:hover,
+html[data-design='cobalt-trace'] body [class*='banner']:hover,
+html[data-design='cobalt-trace'] body [class*='metric']:hover,
+html[data-design='cobalt-trace'] body [class*='work']:hover,
+html[data-design='cobalt-trace'] body [class*='link']:hover {
   transform: none !important;
 }
-html body [class*='label'],
-html body [class*='__title'],
-html body [class*='__link'],
-html body [class*='__period'],
-html body [class*='tag'],
-html body [class*='nav-link'] {
+html[data-design='cobalt-trace'] body [class*='label'],
+html[data-design='cobalt-trace'] body [class*='__title'],
+html[data-design='cobalt-trace'] body [class*='__link'],
+html[data-design='cobalt-trace'] body [class*='__period'],
+html[data-design='cobalt-trace'] body [class*='tag'],
+html[data-design='cobalt-trace'] body [class*='nav-link'] {
   text-transform: none !important;
   letter-spacing: 0 !important;
 }
-html body,
-html body h1,
-html body h2,
-html body h3,
-html body h4,
-html body p,
-html body a,
-html body button,
-html body code {
+html[data-design='cobalt-trace'] body,
+html[data-design='cobalt-trace'] body h1,
+html[data-design='cobalt-trace'] body h2,
+html[data-design='cobalt-trace'] body h3,
+html[data-design='cobalt-trace'] body h4,
+html[data-design='cobalt-trace'] body p,
+html[data-design='cobalt-trace'] body a,
+html[data-design='cobalt-trace'] body button,
+html[data-design='cobalt-trace'] body code {
   font-family: var(--ct-font) !important;
   font-variant-numeric: tabular-nums;
 }
-html body a,
-html body button {
+html[data-design='cobalt-trace'] body a,
+html[data-design='cobalt-trace'] body button {
   transition:
     background-color 120ms ease-out,
     color 120ms ease-out,
@@ -200,94 +202,96 @@ html body button {
 }
 
 /* Pills: buttons, tags, filters and action links. */
-html body [class*='cta__link'],
-html body [class*='__tag'],
-html body [class*='btn']:not([class*='logo']):not([class*='home-btn']),
-html body .strategy-card__link,
-html body .profile-header__mbti,
-html body .featured-card__link {
+html[data-design='cobalt-trace'] body [class*='cta__link'],
+html[data-design='cobalt-trace'] body [class*='__tag'],
+html[data-design='cobalt-trace']
+  body
+  [class*='btn']:not([class*='logo']):not([class*='home-btn']),
+html[data-design='cobalt-trace'] body .strategy-card__link,
+html[data-design='cobalt-trace'] body .profile-header__mbti,
+html[data-design='cobalt-trace'] body .featured-card__link {
   border-radius: 999px !important;
 }
 
 /* ---------- Header and footer ---------- */
-html .nyt-header__main {
+html[data-design='cobalt-trace'] .nyt-header__main {
   background: var(--ct-bg) !important;
   border-bottom: 1px solid var(--ct-rule) !important;
 }
-html .nyt-header__utility-bar {
+html[data-design='cobalt-trace'] .nyt-header__utility-bar {
   border-bottom: 1px solid var(--ct-rule-soft);
 }
-html .nyt-header__main {
+html[data-design='cobalt-trace'] .nyt-header__main {
   justify-content: flex-start !important;
   max-width: var(--ct-page);
   margin: 0 auto;
   padding: 24px 24px 20px !important;
 }
-html .nyt-header__logo-btn {
+html[data-design='cobalt-trace'] .nyt-header__logo-btn {
   text-align: left !important;
 }
-html .nyt-header__logo {
+html[data-design='cobalt-trace'] .nyt-header__logo {
   align-items: flex-start !important;
   text-align: left !important;
 }
-html .nyt-header__logo-accent {
+html[data-design='cobalt-trace'] .nyt-header__logo-accent {
   font-family: var(--ct-font) !important;
   font-size: 37px !important;
   font-weight: 700 !important;
   letter-spacing: -0.03em !important;
   color: var(--ct-ink) !important;
 }
-html .nyt-header__logo-tagline {
+html[data-design='cobalt-trace'] .nyt-header__logo-tagline {
   font-family: var(--ct-font) !important;
   font-style: normal !important;
   font-size: 15px !important;
   color: var(--ct-ink-3) !important;
   letter-spacing: 0 !important;
 }
-html .nyt-header__nav {
+html[data-design='cobalt-trace'] .nyt-header__nav {
   display: block !important;
   padding: 10px 0 !important;
   border-bottom: 1px solid var(--ct-rule) !important;
 }
-html .nyt-header__nav-list {
+html[data-design='cobalt-trace'] .nyt-header__nav-list {
   justify-content: flex-start !important;
   max-width: var(--ct-page);
   margin: 0 auto !important;
   padding: 0 24px !important;
   flex-wrap: wrap;
 }
-html .presence,
-html .presence * {
+html[data-design='cobalt-trace'] .presence,
+html[data-design='cobalt-trace'] .presence * {
   font-family: var(--ct-font) !important;
 }
-html .nyt-header__nav-link,
-html .nyt-header__nav-link--devrel,
-html .nyt-header__nav-link--quant,
-html .nyt-header__nav-link--personal-quant {
+html[data-design='cobalt-trace'] .nyt-header__nav-link,
+html[data-design='cobalt-trace'] .nyt-header__nav-link--devrel,
+html[data-design='cobalt-trace'] .nyt-header__nav-link--quant,
+html[data-design='cobalt-trace'] .nyt-header__nav-link--personal-quant {
   color: var(--ct-ink) !important;
   font-weight: 600 !important;
 }
-html .nyt-header__nav-link::after {
+html[data-design='cobalt-trace'] .nyt-header__nav-link::after {
   background-color: var(--ct-accent) !important;
 }
-html .nyt-header__nav-link:hover {
+html[data-design='cobalt-trace'] .nyt-header__nav-link:hover {
   color: var(--ct-accent) !important;
 }
-html .nyt-header__visitor-icon {
+html[data-design='cobalt-trace'] .nyt-header__visitor-icon {
   color: var(--ct-accent) !important;
 }
-html .nyt-footer {
+html[data-design='cobalt-trace'] .nyt-footer {
   background: #000 !important;
   color: #fff !important;
 }
-html .nyt-footer * {
+html[data-design='cobalt-trace'] .nyt-footer * {
   color: #c8c8c8 !important;
   border-color: #333 !important;
 }
 
 /* ---------- Section head: 1px ink rule, a 9px accent dot, then the title ---------- */
-html body [class$='section__title'],
-html body .home-section__title {
+html[data-design='cobalt-trace'] body [class$='section__title'],
+html[data-design='cobalt-trace'] body .home-section__title {
   position: relative;
   display: block !important;
   width: 100% !important;
@@ -302,8 +306,8 @@ html body .home-section__title {
   color: var(--ct-ink) !important;
   text-transform: none !important;
 }
-html body [class$='section__title']::before,
-html body .home-section__title::before {
+html[data-design='cobalt-trace'] body [class$='section__title']::before,
+html[data-design='cobalt-trace'] body .home-section__title::before {
   content: '';
   position: absolute;
   top: -5px;
@@ -313,44 +317,44 @@ html body .home-section__title::before {
   border-radius: 50%;
   background: var(--ct-accent);
 }
-html body [class$='section__title']::after {
+html[data-design='cobalt-trace'] body [class$='section__title']::after {
   display: none !important;
 }
 
 /* ---------- Home ---------- */
-html .home-container {
+html[data-design='cobalt-trace'] .home-container {
   padding: 0 24px 64px !important;
 }
-html .home-section {
+html[data-design='cobalt-trace'] .home-section {
   margin-bottom: 56px !important;
 }
-html .home-section--featured {
+html[data-design='cobalt-trace'] .home-section--featured {
   margin: 0 calc(50% - 50vw) 56px !important;
 }
-html .featured-card {
+html[data-design='cobalt-trace'] .featured-card {
   background: #000 !important;
   border-radius: 0 !important;
   align-items: flex-end !important;
   padding: 72px max(24px, calc((100vw - var(--ct-page)) / 2 + 24px)) 56px !important;
 }
-html .featured-card__label {
+html[data-design='cobalt-trace'] .featured-card__label {
   color: #9a9a9a !important;
   font-size: 15px !important;
   font-weight: 600 !important;
 }
-html .featured-card__title {
+html[data-design='cobalt-trace'] .featured-card__title {
   font-size: clamp(52px, 8.6vw, 124px) !important;
   line-height: 0.98 !important;
   letter-spacing: -0.05em !important;
   margin: 8px 0 20px -0.04em !important;
   color: #fff !important;
 }
-html .featured-card__desc {
+html[data-design='cobalt-trace'] .featured-card__desc {
   color: #c8c8c8 !important;
   font-size: 19px !important;
   max-width: 40em;
 }
-html .featured-card__link {
+html[data-design='cobalt-trace'] .featured-card__link {
   display: inline-flex !important;
   align-items: center;
   min-height: 46px;
@@ -360,11 +364,11 @@ html .featured-card__link {
   font-size: 15px !important;
   font-weight: 600 !important;
 }
-html .featured-card:hover .featured-card__link {
+html[data-design='cobalt-trace'] .featured-card:hover .featured-card__link {
   background: #fff;
   color: #000 !important;
 }
-html body .featured-card .featured-card__icon {
+html[data-design='cobalt-trace'] body .featured-card .featured-card__icon {
   font-size: 0 !important;
   width: 16px;
   height: 16px;
@@ -375,17 +379,17 @@ html body .featured-card .featured-card__icon {
 }
 
 /* Cards become ruled panels: no fill, a 1px grid of rules, hover inverts. */
-html .home-grid {
+html[data-design='cobalt-trace'] .home-grid {
   gap: 0 !important;
   border-top: 1px solid var(--ct-rule);
   border-left: 1px solid var(--ct-rule-soft);
 }
-html .home-grid + .home-grid,
-html .introduce-grid-top + * {
+html[data-design='cobalt-trace'] .home-grid + .home-grid,
+html[data-design='cobalt-trace'] .introduce-grid-top + * {
   border-top: 0;
 }
-html .project-card,
-html .project-card[class*='project-card--'] {
+html[data-design='cobalt-trace'] .project-card,
+html[data-design='cobalt-trace'] .project-card[class*='project-card--'] {
   background: var(--ct-bg) !important;
   border: 0 !important;
   border-right: 1px solid var(--ct-rule-soft) !important;
@@ -393,32 +397,32 @@ html .project-card[class*='project-card--'] {
   border-radius: 0 !important;
   color: var(--ct-ink) !important;
 }
-html .project-card::before {
+html[data-design='cobalt-trace'] .project-card::before {
   display: none !important;
 }
-html .project-card .project-card__title {
+html[data-design='cobalt-trace'] .project-card .project-card__title {
   color: var(--ct-ink) !important;
   font-weight: 700 !important;
 }
-html .project-card .project-card__desc {
+html[data-design='cobalt-trace'] .project-card .project-card__desc {
   color: var(--ct-ink-2) !important;
 }
-html .project-card:hover {
+html[data-design='cobalt-trace'] .project-card:hover {
   background: #000 !important;
 }
-html .project-card:hover .project-card__title,
-html .project-card:hover .project-card__desc {
+html[data-design='cobalt-trace'] .project-card:hover .project-card__title,
+html[data-design='cobalt-trace'] .project-card:hover .project-card__desc {
   color: #fff !important;
 }
-html .project-card img,
-html .project-card [class*='icon'] {
+html[data-design='cobalt-trace'] .project-card img,
+html[data-design='cobalt-trace'] .project-card [class*='icon'] {
   filter: grayscale(1);
 }
 /* The one card worth looking at (the hackathon win) keeps the accent, as a dot. */
-html .project-card--door {
+html[data-design='cobalt-trace'] .project-card--door {
   position: relative;
 }
-html .project-card--door::after {
+html[data-design='cobalt-trace'] .project-card--door::after {
   content: '';
   position: absolute;
   top: 20px;
@@ -430,27 +434,29 @@ html .project-card--door::after {
 }
 
 /* ---------- Profile ---------- */
-html .profile-header__photo {
+html[data-design='cobalt-trace'] .profile-header__photo {
   border: 1px solid var(--ct-rule) !important;
 }
-html .profile-header__name {
+html[data-design='cobalt-trace'] .profile-header__name {
   font-size: 58px !important;
   letter-spacing: -0.04em !important;
   font-weight: 700 !important;
 }
-html .profile-header__mbti {
+html[data-design='cobalt-trace'] .profile-header__mbti {
   background: transparent !important;
   color: var(--ct-ink) !important;
   border: 1px solid var(--ct-ink);
 }
-html .profile-item,
-html .profile-item[class*='profile-item--'] {
+html[data-design='cobalt-trace'] .profile-item,
+html[data-design='cobalt-trace'] .profile-item[class*='profile-item--'] {
   background: var(--ct-bg) !important;
   border: 0 !important;
   border-top: 1px solid var(--ct-rule-soft) !important;
   border-left: 0 !important;
 }
-html .profile-item--award .profile-item__title::after {
+html[data-design='cobalt-trace']
+  .profile-item--award
+  .profile-item__title::after {
   content: '';
   display: inline-block;
   width: 9px;
@@ -460,224 +466,235 @@ html .profile-item--award .profile-item__title::after {
   background: var(--ct-accent);
   vertical-align: middle;
 }
-html .profile-item__link,
-html .profile-item--devrel .profile-item__link,
-html .profile-item--quant .profile-item__link {
+html[data-design='cobalt-trace'] .profile-item__link,
+html[data-design='cobalt-trace'] .profile-item--devrel .profile-item__link,
+html[data-design='cobalt-trace'] .profile-item--quant .profile-item__link {
   color: var(--ct-ink) !important;
 }
-html .profile-item__link:hover {
+html[data-design='cobalt-trace'] .profile-item__link:hover {
   color: var(--ct-accent) !important;
 }
-html .profile-item__duration {
+html[data-design='cobalt-trace'] .profile-item__duration {
   background: transparent !important;
   border: 1px solid var(--ct-rule-soft);
   border-radius: 999px !important;
 }
-html .profile-link {
+html[data-design='cobalt-trace'] .profile-link {
   background: var(--ct-bg) !important;
   border: 1px solid var(--ct-rule-soft) !important;
 }
-html .profile-link--highlight .profile-link__desc,
-html .profile-link--highlight .profile-link__arrow {
+html[data-design='cobalt-trace'] .profile-link--highlight .profile-link__desc,
+html[data-design='cobalt-trace'] .profile-link--highlight .profile-link__arrow {
   color: var(--ct-accent) !important;
 }
 
 /* ---------- Quant and personal quant: the dark cards become black bands ---------- */
-html .quant-banner {
+html[data-design='cobalt-trace'] .quant-banner {
   background: #000 !important;
   border: 0 !important;
   border-radius: 0 !important;
 }
-html .quant-banner::before {
+html[data-design='cobalt-trace'] .quant-banner::before {
   display: none !important;
 }
-html .quant-banner__title {
+html[data-design='cobalt-trace'] .quant-banner__title {
   color: #fff !important;
 }
-html .quant-banner__desc {
+html[data-design='cobalt-trace'] .quant-banner__desc {
   color: #c8c8c8 !important;
 }
-html .quant-banner__arrow {
+html[data-design='cobalt-trace'] .quant-banner__arrow {
   color: #7d97ff !important;
 }
-html .quant-experience__period {
+html[data-design='cobalt-trace'] .quant-experience__period {
   background: transparent !important;
   color: #fff !important;
   border: 1px solid #fff;
   border-radius: 999px !important;
 }
-html .quant-experience__project-title {
+html[data-design='cobalt-trace'] .quant-experience__project-title {
   color: #fff !important;
   border-left: 0 !important;
   padding-left: 0 !important;
 }
-html .quant-experience__project-desc {
+html[data-design='cobalt-trace'] .quant-experience__project-desc {
   color: #c8c8c8 !important;
 }
-html .quant-experience__tech-label {
+html[data-design='cobalt-trace'] .quant-experience__tech-label {
   color: #9a9a9a !important;
 }
-html .quant-experience__tech-list {
+html[data-design='cobalt-trace'] .quant-experience__tech-list {
   color: #fff !important;
 }
-html .strategy-card {
+html[data-design='cobalt-trace'] .strategy-card {
   background: var(--ct-bg) !important;
   border: 1px solid var(--ct-rule-soft) !important;
 }
-html .strategy-card__header {
+html[data-design='cobalt-trace'] .strategy-card__header {
   border-bottom: 1px solid var(--ct-rule-soft) !important;
 }
-html .strategy-card__title {
+html[data-design='cobalt-trace'] .strategy-card__title {
   color: var(--ct-ink) !important;
 }
-html .strategy-card__category {
+html[data-design='cobalt-trace'] .strategy-card__category {
   background: transparent !important;
   color: var(--ct-ink) !important;
   border: 1px solid var(--ct-ink);
   border-radius: 999px !important;
 }
-html .strategy-card__subtitle,
-html .strategy-card__description,
-html .strategy-card__features li {
+html[data-design='cobalt-trace'] .strategy-card__subtitle,
+html[data-design='cobalt-trace'] .strategy-card__description,
+html[data-design='cobalt-trace'] .strategy-card__features li {
   color: var(--ct-ink-2) !important;
 }
-html .strategy-card__features li::before {
+html[data-design='cobalt-trace'] .strategy-card__features li::before {
   color: var(--ct-accent) !important;
 }
-html .strategy-card__spec-item {
+html[data-design='cobalt-trace'] .strategy-card__spec-item {
   background: var(--ct-bg) !important;
   border-left: 0 !important;
   border-top: 1px solid var(--ct-rule-soft) !important;
 }
-html .strategy-card__spec-label {
+html[data-design='cobalt-trace'] .strategy-card__spec-label {
   color: var(--ct-ink-3) !important;
 }
-html .strategy-card__spec-value {
+html[data-design='cobalt-trace'] .strategy-card__spec-value {
   color: var(--ct-ink) !important;
 }
-html .strategy-card__link {
+html[data-design='cobalt-trace'] .strategy-card__link {
   background: transparent !important;
   color: var(--ct-ink) !important;
   border: 1px solid var(--ct-ink) !important;
 }
-html .strategy-card__link:hover {
+html[data-design='cobalt-trace'] .strategy-card__link:hover {
   background: var(--ct-ink) !important;
   color: #fff !important;
 }
-html .strategy-card__link-arrow {
+html[data-design='cobalt-trace'] .strategy-card__link-arrow {
   color: inherit !important;
 }
 
 /* ---------- DevRel and about ---------- */
-html .devrel-metric {
+html[data-design='cobalt-trace'] .devrel-metric {
   background: var(--ct-bg) !important;
   border: 0 !important;
   border-top: 1px solid var(--ct-rule) !important;
 }
-html .devrel-metric__value {
+html[data-design='cobalt-trace'] .devrel-metric__value {
   color: var(--ct-ink) !important;
   font-size: 52px !important;
   letter-spacing: -0.04em !important;
   font-weight: 700 !important;
 }
-html .devrel-work__title {
+html[data-design='cobalt-trace'] .devrel-work__title {
   color: #fff !important;
 }
-html .devrel-work__tag {
+html[data-design='cobalt-trace'] .devrel-work__tag {
   background: transparent !important;
   color: #fff !important;
   border: 1px solid #fff;
 }
-html .devrel-work__desc,
-html .devrel-work__meta-value {
+html[data-design='cobalt-trace'] .devrel-work__desc,
+html[data-design='cobalt-trace'] .devrel-work__meta-value {
   color: #c8c8c8 !important;
 }
-html .devrel-work__meta-label {
+html[data-design='cobalt-trace'] .devrel-work__meta-label {
   color: #9a9a9a !important;
 }
-html .devrel-work__link:hover {
+html[data-design='cobalt-trace'] .devrel-work__link:hover {
   color: #7d97ff !important;
 }
-html .about-section__link {
+html[data-design='cobalt-trace'] .about-section__link {
   color: var(--ct-ink) !important;
   border-bottom-color: #c4c4c4 !important;
 }
-html .about-section__link:hover {
+html[data-design='cobalt-trace'] .about-section__link:hover {
   border-bottom-color: var(--ct-accent) !important;
 }
 
 /* Primary actions: accent pill. Secondary: ink-outlined pill that inverts on hover. */
-html body [class*='cta__link--primary'],
-html body .notfound-btn--primary,
-html body .chat-btn {
+html[data-design='cobalt-trace'] body [class*='cta__link--primary'],
+html[data-design='cobalt-trace'] body .notfound-btn--primary,
+html[data-design='cobalt-trace'] body .chat-btn {
   background: var(--ct-accent) !important;
   border-color: var(--ct-accent) !important;
   color: var(--ct-on-accent) !important;
   border-radius: 999px !important;
 }
-html body [class*='cta__link']:not([class*='--primary']),
-html body .notfound-btn:not(.notfound-btn--primary) {
+html[data-design='cobalt-trace']
+  body
+  [class*='cta__link']:not([class*='--primary']),
+html[data-design='cobalt-trace']
+  body
+  .notfound-btn:not(.notfound-btn--primary) {
   background: transparent !important;
   border: 1px solid var(--ct-ink) !important;
   color: var(--ct-ink) !important;
 }
-html body [class*='cta__link']:not([class*='--primary']):hover,
-html body .notfound-btn:not(.notfound-btn--primary):hover {
+html[data-design='cobalt-trace']
+  body
+  [class*='cta__link']:not([class*='--primary']):hover,
+html[data-design='cobalt-trace']
+  body
+  .notfound-btn:not(.notfound-btn--primary):hover {
   background: var(--ct-ink) !important;
   color: #fff !important;
 }
-html body .chat-btn:disabled {
+html[data-design='cobalt-trace'] body .chat-btn:disabled {
   background: #e6e6e6 !important;
   border-color: #e6e6e6 !important;
   color: var(--ct-ink-3) !important;
 }
-html body input,
-html body textarea {
+html[data-design='cobalt-trace'] body input,
+html[data-design='cobalt-trace'] body textarea {
   border-radius: 0 !important;
   border-color: var(--ct-ink) !important;
 }
-html body input:focus,
-html body textarea:focus,
-html body a:focus-visible,
-html body button:focus-visible {
+html[data-design='cobalt-trace'] body input:focus,
+html[data-design='cobalt-trace'] body textarea:focus,
+html[data-design='cobalt-trace'] body a:focus-visible,
+html[data-design='cobalt-trace'] body button:focus-visible {
   outline: 2px solid var(--ct-accent) !important;
   outline-offset: 2px;
 }
 
 @media (max-width: 600px) {
-  html .featured-card {
+  html[data-design='cobalt-trace'] .featured-card {
     flex-direction: column-reverse !important;
     align-items: flex-start !important;
     text-align: left !important;
   }
-  html body .featured-card .featured-card__icon {
+  html[data-design='cobalt-trace'] body .featured-card .featured-card__icon {
     margin: 0 0 24px !important;
   }
-  html .nyt-header__nav-list {
+  html[data-design='cobalt-trace'] .nyt-header__nav-list {
     gap: 16px !important;
     padding: 0 20px !important;
   }
-  html .featured-card {
+  html[data-design='cobalt-trace'] .featured-card {
     padding: 48px 20px 40px !important;
   }
 }
 
 /* Inside a black band the section head inverts: white rule and white title, the dot stays accent. */
-html body [class*='section--cta'] [class$='section__title'] {
+html[data-design='cobalt-trace']
+  body
+  [class*='section--cta']
+  [class$='section__title'] {
   color: #fff !important;
   border-top-color: #fff !important;
 }
-html body [class*='section--cta'] {
+html[data-design='cobalt-trace'] body [class*='section--cta'] {
   border-radius: 0 !important;
 }
-html
+html[data-design='cobalt-trace']
   body
   [class*='section--cta']
   [class*='cta__link']:not([class*='--primary']) {
   color: #fff !important;
   border-color: #fff !important;
 }
-html
+html[data-design='cobalt-trace']
   body
   [class*='section--cta']
   [class*='cta__link']:not([class*='--primary']):hover {
@@ -686,12 +703,15 @@ html
 }
 
 /* Labels are sentence case everywhere (system rule): no uppercase anywhere on the page. */
-html body * {
+html[data-design='cobalt-trace'] body * {
   text-transform: none !important;
 }
-html body .strategy-card .strategy-card__category,
-html body .profile-item .profile-item__duration,
-html body .quant-experience__item .quant-experience__period {
+html[data-design='cobalt-trace'] body .strategy-card .strategy-card__category,
+html[data-design='cobalt-trace'] body .profile-item .profile-item__duration,
+html[data-design='cobalt-trace']
+  body
+  .quant-experience__item
+  .quant-experience__period {
   border-radius: 999px !important;
   padding-left: 12px !important;
   padding-right: 12px !important;
