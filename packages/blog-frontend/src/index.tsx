@@ -18,7 +18,9 @@ import Quant from './quant/Quant';
 import PersonalQuant from './personal-quant/PersonalQuant';
 import Chat from './chat/Chat';
 import NotFoundPage from './components/404/NotFoundPage';
-import './css/cobalt-trace.css'; // Cobalt Trace layer, imported last so it wins (docs/decisions/0003)
+// Opt-in Cobalt Trace design: applies only under html[data-design='cobalt-trace'] (docs/decisions/0003)
+import './css/cobalt-trace.css';
+import { applyDesignChoice } from './design-choice';
 
 /**
  * Main Application Entry Point
@@ -52,6 +54,8 @@ const Layout: ParentComponent = (props) => (
     </div>
   </div>
 );
+
+applyDesignChoice();
 
 if (root != null) {
   render(
