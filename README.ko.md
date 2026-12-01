@@ -79,4 +79,4 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 
 ## 라이선스
 
-읽기 위해 공개한 레포다. 모든 권리는 Kyle Park에게 있다.
+읽기 위해 공개한 리포지토리다. 모든 권리는 Kyle Park에게 있다.
