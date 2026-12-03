@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# docker builder prune -f
-
 # Publishes the two images this repo deploys.
 #
 #   ./push.sh --ingress 0.0.4                 # proxy only
@@ -109,6 +107,36 @@ if [ -n "$INGRESS_VERSION" ]; then
   echo "==> ingress-reverse-proxy-app-server $INGRESS_VERSION"
   (cd "$SCRIPT_DIR/../packages/ingress-reverse-proxy" && ./push2gke_artifact.sh "$INGRESS_VERSION")
 fi
+
+# Drop what the push leaves behind on this machine. Every release builds a
+# fresh image (~1 GB for site, ~400 MB for the proxy) and nothing removed the
+# old ones: between 2026-11-17 and 2026-12-03 thirteen site versions, eleven
+# proxy versions and 21 GB of build cache filled the WSL disk again, and the
+# vhdx does not shrink on its own once they are gone.
+#
+# The local copies are not the rollback path - `kubectl set image` pulls the
+# previous tag from the registry, which keeps it - so only the version just
+# pushed and `latest` stay. The build cache is never reused here (both images
+# build with --no-cache), so it is capped rather than kept per build.
+# Failures only warn: the push itself has already succeeded.
+prune_local() {
+  local image=$1 keep=$2 tag
+  docker images "$REGISTRY/$image" --format '{{.Tag}}' | while read -r tag; do
+    case "$tag" in "$keep" | latest | "<none>") continue ;; esac
+    docker rmi "$REGISTRY/$image:$tag" >/dev/null
+    echo "  removed local $image:$tag"
+  done
+}
+
+echo
+echo "==> pruning local images and build cache"
+if [ -n "$SITE_VERSION" ]; then
+  prune_local site-app-server "$SITE_VERSION" || echo "  warning: could not prune old site-app-server images" >&2
+fi
+if [ -n "$INGRESS_VERSION" ]; then
+  prune_local ingress-reverse-proxy-app-server "$INGRESS_VERSION" || echo "  warning: could not prune old ingress-reverse-proxy-app-server images" >&2
+fi
+docker builder prune -af --max-used-space 5GB >/dev/null || echo "  warning: could not prune the build cache" >&2
 
 # Pushing publishes the image; it does not move the cluster. The rollout is
 # still a separate, deliberate step - for the proxy especially, where
