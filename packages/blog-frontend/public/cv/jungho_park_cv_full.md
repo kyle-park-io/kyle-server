@@ -97,6 +97,8 @@ _Tech Stack: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, M
 
 _Tech Stack: TypeScript, PostgreSQL, Vercel, Vitest, Claude Code_
 
+Review dashboard, read-only account guest / guest: https://mantle-kr-herald.vercel.app
+
 - **Re-runnable stages**: collection, translation, conversion, formatting, and delivery are each a command that can be re-run, and approval is kept apart from sending. One systemd timer collects new X posts and drafts their translations, another turns approved translations into formatted channel versions, and each stops where a person has to approve. A per-item lineage records every stage's output so each review edit can be traced
 - **Translation and translation memory**: a coding agent (Claude Code) fills a worksheet file left with empty translation slots, and a person edits and approves it on the review screen. Approved translations become few-shot examples, a translation memory of paired official English and Korean posts adds precedents with overlapping tags, and weekly glossary mining from human edits drops one-off corrections the Korean account never uses. The 178-term glossary feeds the prompt and a term check
 - **Repurposing and multi-channel delivery**: one approved translation becomes 12 content types such as announcements, explainers, KOL copy, and press releases, formatted for 9 channels and sent via the Telegram Bot API and Typefully to X, LinkedIn, Threads, Bluesky, Mastodon, and Substack, with idempotent sends even on serverless functions, where a file lock and in-process serialized writes no longer hold: the delivery ledger's primary key (item, type, outlet) keeps one record per send
