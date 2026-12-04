@@ -46,6 +46,9 @@ const POST_Q402_RECAP = 'https://x.com/bcd_kyle/status/2095089810738401789';
 const POST_Q402_NUMBERS = 'https://x.com/bcd_kyle/status/2095089815951942054';
 const POST_INHA_RECAP = 'https://x.com/bcd_kyle/status/2113676788199309380';
 const INHA_SLIDES = 'https://pay-lab-inha.vercel.app/slides';
+// The read-only showcase account of mantle-kr-herald: it sees published posts only and every write is refused,
+// so its sign-in (guest / guest) is printed beside the link on purpose (writing-guides resume.md 5.2).
+const HERALD_DASHBOARD = 'https://mantle-kr-herald.vercel.app';
 const POST_LIVESTREAM_JULY =
   'https://x.com/0xMantleKR/status/2082436272082321740';
 const POST_LIVESTREAM_AUG =
@@ -362,6 +365,14 @@ const DevRel: Component = (): JSX.Element => {
                   TypeScript, PostgreSQL, Vercel, Vitest, Claude Code
                 </span>
               </div>
+              <a
+                href={HERALD_DASHBOARD}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="devrel-work__link"
+              >
+                Open the review dashboard (read-only account guest / guest) →
+              </a>
             </div>
 
             {/* Korean Technical Documentation */}
