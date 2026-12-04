@@ -74,6 +74,9 @@ var assetsForDev = map[string]*Asset{
 	"/cv/jungho_park_cv_latest_ko.pdf": {contentType: "application/pdf", dataPath: "/home/kyle/code/kyle-server/packages/ingress-reverse-proxy/public/cv/jungho_park_cv_latest_ko.pdf"},
 	"/cv/jungho_park_cv_full.pdf":      {contentType: "application/pdf", dataPath: "/home/kyle/code/kyle-server/packages/ingress-reverse-proxy/public/cv/jungho_park_cv_full.pdf"},
 	"/cv/jungho_park_cv_full_ko.pdf":   {contentType: "application/pdf", dataPath: "/home/kyle/code/kyle-server/packages/ingress-reverse-proxy/public/cv/jungho_park_cv_full_ko.pdf"},
+	// leave-work-countdown app privacy policy. The store listings and the app link here.
+	// The page is made by script/build-privacy-page in the private leave-work-countdown repo; edit it there.
+	"/leave-work-countdown/privacy": {contentType: "text/html; charset=utf-8", dataPath: "/home/kyle/code/kyle-server/packages/ingress-reverse-proxy/public/leave-work-countdown/privacy.html"},
 	// kyle-dex swagger
 	"/dex/api-docs/favicon-32x32.png": {contentType: "image/png", dataPath: "/home/kyle/code/kyle-server/packages/ingress-reverse-proxy/public/swagger-favicon-32x32.png"},
 }
