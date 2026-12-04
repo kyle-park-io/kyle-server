@@ -1,15 +1,15 @@
 # CV 고쳐 배포하기
 
-CV 정본(`packages/blog-frontend/public/cv/`)이나 경력 화면(`/devrel`, `/profile`, `/quant`, `/personal-quant`)을 고친 뒤 jungho.dev 에 내보내는 순서다. 2026-10-30 CV 배포(PR #28 부터 #40)에서 쓴 순서를 모았다. 그날 캐시를 지우지 않은 배포 뒤에는 국문 PDF 주소가 `cf-cache-status: HIT`로 옛 판을 돌려줬다. Cloudflare 는 `/cv/*`를 4시간 동안 캐시한다.
+CV 정본(`packages/blog-frontend/public/cv/`)이나 경력 화면(`/devrel`, `/profile`, `/quant`, `/personal-quant`)을 고친 뒤 jungho.dev 에 내보내는 순서다. 2026-10-30 CV 배포(PR #28 부터 #40)에서 쓴 순서를 모았다. 그날 캐시를 지우지 않은 배포 뒤에는 국문 PDF 주소가 `cf-cache-status: HIT`로 옛 버전을 돌려줬다. Cloudflare 는 `/cv/*`를 4시간 동안 캐시한다.
 
-글을 쓰는 규칙은 writing-guides 의 `document/general/resume.md`에 있다. 맞춤 CV 와 지원 기록은 이 레포에 두지 않는다.
+글을 쓰는 규칙은 writing-guides 의 `document/general/resume.md`에 있다. 맞춤 CV 와 지원 기록은 이 리포지토리에 두지 않는다.
 
 2026-11-03부터 언어마다 문서가 둘이다.
 
 | 파일 | 문서 | 쪽 수 |
 |---|---|---|
 | `jungho_park_cv_full_ko.md`, `jungho_park_cv_full.md` | 상세 이력서(Full CV). 확인한 사실을 모두 담는 정본 | 제한 없음 |
-| `jungho_park_cv_latest_ko.md`, `jungho_park_cv_latest.md` | 회사에 내는 이력서(Resume). 상세판에서 골라 줄인 판 | 3쪽 이하 |
+| `jungho_park_cv_latest_ko.md`, `jungho_park_cv_latest.md` | 회사에 내는 이력서(Resume). 상세판에서 골라 줄인 버전 | 3쪽 이하 |
 
 사실은 상세판에 먼저 쓰고, 이력서는 상세판에 있는 숫자와 문장만 줄여 옮긴다. 옛 주소(`jungho_park_cv_latest*.pdf`)를 이미 건넨 곳이 있어 이력서가 그 주소를 이어 쓴다.
 
@@ -19,7 +19,7 @@ CV 정본(`packages/blog-frontend/public/cv/`)이나 경력 화면(`/devrel`, `/
 2. 상세판 국문과 영문, 이력서 국문과 영문 네 파일을 같은 커밋에서 고친다. 이력서에 없는 항목만 바꿨으면 상세판 두 파일만 고친다.
 3. 같은 사실이 실린 화면을 고친다. 화면 파일은 `packages/blog-frontend/src/`의 `devrel/DevRel.tsx`, `profile/Profile.tsx`, `quant/`, `personal-quant/`다. 정본에서 바꾸거나 뺀 말은 `rg '<뺀 말>' packages/blog-frontend/src`로 찾는다.
 4. `bash scripts/build-cv.sh`로 PDF 네 개를 다시 만든다. 이력서가 3쪽을 넘으면 실패하고, 상세판은 쪽 수를 찍기만 한다. 네 PDF 의 쪽 수를 PR 본문에 적는다. PDF 의 제목 칸에는 파일 이름이 들어간다(`--document-title`). 2026-11-06 전까지는 제목을 주지 않아 Chrome 이 인쇄한 로컬 주소(“localhost:44783/packages/blog-frontend/public/cv/jungho_park_cv_latest.md#”)를 제목으로 썼고, PDF 를 연 사람의 뷰어 탭에 그 주소가 보였다. 이력서가 넘치면 글자 크기와 여백을 줄이지 말고 이력서 문장을 먼저 줄인다. 글자 크기, 줄 간격, 여백(`scripts/cv-print.css`, `scripts/cv-pdf.config.js`)을 바꿨으면 배포 전에 쪽 수를 보여 주고 승인을 받는다. 정본 줄을 늘렸으면 PR 을 merge 하기 전에 kyle-career 맞춤 CV 의 쪽 수도 본다(kyle-career `docs/tailored-cv.md` 13절 5번). 2026-11-09 PR #66 은 정본 이력서가 3쪽에 들었는데도 3쪽이 꽉 찬 맞춤 CV 를 4쪽으로 밀어, PR #70 으로 다시 줄였다.
-5. 낱말 규칙과 절 순서를 검사한다. 검사 스크립트는 맞춤 CV 를 두는 비공개 레포 kyle-career 에 있다.
+5. 낱말 규칙과 절 순서를 검사한다. 검사 스크립트는 맞춤 CV 를 두는 비공개 리포지토리 kyle-career 에 있다.
 
    ```
    python3 ~/code/kyle-career/scripts/check-cv.py \
@@ -54,10 +54,10 @@ PDF 네 개는 ingress 이미지가 내보내고(`packages/ingress-reverse-proxy
 
 ## 3. 캐시 지우고 확인하기
 
-1. `bash scripts/purge-cv.sh`. 설정은 [`setup/cloudflare-cache-purge.md`](setup/cloudflare-cache-purge.md)에 있다. 정상이면 PDF 4개는 `MISS`, md 4개는 `DYNAMIC`이고, 이어서 PDF 4개를 실제 주소에서 받아 레포 파일과 견준 줄이 `same as repo`로 찍힌다. `DIFFERENT`가 찍히면 rollout 이 끝나지 않았거나 이 checkout 이 배포한 커밋이 아니다.
+1. `bash scripts/purge-cv.sh`. 설정은 [`setup/cloudflare-cache-purge.md`](setup/cloudflare-cache-purge.md)에 있다. 정상이면 PDF 4개는 `MISS`, md 4개는 `DYNAMIC`이고, 이어서 PDF 4개를 실제 주소에서 받아 리포지토리 파일과 견준 줄이 `same as repo`로 찍힌다. `DIFFERENT`가 찍히면 rollout 이 끝나지 않았거나 이 checkout 이 배포한 커밋이 아니다.
 2. 화면을 고쳤으면 실제 주소에서 바뀐 문장을 읽는다. `google-chrome --headless=new --virtual-time-budget=8000 --dump-dom "https://jungho.dev/devrel?check=$(date +%s)"`의 출력에서 새 문장이 나오고 뺀 말이 없는지 본다. 접힌 칸과 탭 안의 글도 이 출력에 들어 있다.
 3. 고친 결과를 알릴 때는 PR 번호, 올린 버전, 이력서와 상세판의 국문과 영문 쪽 수, 2번까지의 확인 결과를 같이 쓴다.
 
 ## 4. 맞춤 CV 따라가기
 
-정본이 바뀌면 같은 작업에서 공고별 맞춤 CV 도 다시 만든다. 맞춤 CV 는 비공개 레포 kyle-career 에 있고, 다시 만드는 순서는 그 레포 `docs/tailored-cv.md` 13절에 있다. 2026-11-02 PR #42 를 배포한 뒤 손으로 만든 맞춤 CV 세 개가 이 단계에서 빠져, 다음 날 PR #46 때 정본보다 두 번 뒤처져 있었다.
+정본이 바뀌면 같은 작업에서 공고별 맞춤 CV 도 다시 만든다. 맞춤 CV 는 비공개 리포지토리 kyle-career 에 있고, 다시 만드는 순서는 그 리포지토리 `docs/tailored-cv.md` 13절에 있다. 2026-11-02 PR #42 를 배포한 뒤 손으로 만든 맞춤 CV 세 개가 이 단계에서 빠져, 다음 날 PR #46 때 정본보다 두 번 뒤처져 있었다.

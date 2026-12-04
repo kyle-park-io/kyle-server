@@ -9,7 +9,7 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 
 ## 예제 데이터로 이 컴퓨터에서 실행하기
 
-`script/server`를 실행한 뒤 http://127.0.0.1:4341 을 엽니다(블로그는 http://127.0.0.1:4341/blog). Node 22 이상과 Yarn 1(`corepack enable`), Go가 있어야 하고, jungho.dev, 클러스터, 블로그 글 레포, 카운터 서버, 채팅 중계 서버에는 연결하지 않습니다.
+`script/server`를 실행한 뒤 http://127.0.0.1:4341 을 엽니다(블로그는 http://127.0.0.1:4341/blog). Node 22 이상과 Yarn 1(`corepack enable`), Go가 있어야 하고, jungho.dev, 클러스터, 블로그 글 리포지토리, 카운터 서버, 채팅 중계 서버에는 연결하지 않습니다.
 
 - 먼저 `script/setup`을 실행해 패키지를 깔고 `.work/examples/`(git 밖)에 모두 새로 빌드합니다. 지금 시각에서 거꾸로 날짜를 매긴 예제 글(`example-...`), 홈 화면 번들, 조회수, 프록시가 들어갑니다.
 - 127.0.0.1에서 프로그램 넷이 실행됩니다. 프록시 4341(`SITE_ADDR`로 바꿉니다), blog-backend 4351, 예제 카운터 서버 4352, 예제 채팅 중계 서버 4353입니다. Ctrl+C로 넷 모두 끕니다.
@@ -18,7 +18,7 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 
 ## 구조
 
-세 단계 안의 모든 폴더와 맨 위의 표준이 아닌 파일이다. 경로는 레포 맨 위 폴더에서 센다.
+세 단계 안의 모든 폴더와 맨 위의 표준이 아닌 파일이다. 경로는 리포지토리 맨 위 폴더에서 센다.
 
 | 경로 | 설명 |
 |---|---|
@@ -36,7 +36,7 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/blog-backend/__tests__/) | 블로그 경로, 언어 처리, 옛 슬러그, 블로그 빌드 테스트 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`config/`](packages/blog-backend/config/) | dev.yaml 과 prod.yaml 서버 설정(포트) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`docker-image/`](packages/blog-backend/docker-image/) | Dockerfile 이 src/ 를 컴파일할 때 쓰는 package.json 과 tsconfig.json |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`scripts/`](packages/blog-backend/scripts/) | 컨테이너 스크립트. start-server.sh, build-blog.sh(cron 이 10분마다 블로그를 다시 빌드), init-script.sh(블로그 글 레포를 clone) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`scripts/`](packages/blog-backend/scripts/) | 컨테이너 스크립트. start-server.sh, build-blog.sh(cron 이 10분마다 블로그를 다시 빌드), init-script.sh(블로그 글 리포지토리를 clone) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-backend/src/) | 서버의 TypeScript 소스(app.ts, blog/, config/, routes/) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`blog-frontend/`](packages/blog-frontend/) | jungho.dev 의 React 단일 페이지 앱(Vite 와 webpack 빌드) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/blog-frontend/__tests__/) | 단일 페이지 앱 테스트 |
@@ -79,4 +79,4 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 
 ## 라이선스
 
-읽기 위해 공개한 레포다. 모든 권리는 Kyle Park에게 있다.
+읽기 위해 공개한 리포지토리다. 모든 권리는 Kyle Park에게 있다.
