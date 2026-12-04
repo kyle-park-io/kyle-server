@@ -35,9 +35,9 @@
 *Ethereum L2 Mantle Network 위에서 실물자산을 온체인 자본시장에 잇는 글로벌 기관용 인프라*\
 _기술 스택: TypeScript, Next.js, PostgreSQL, Solidity_
 
-- **The Turing Test 해커톤 2026 한국 빌더 온보딩 총괄**: 총상금 $120K 2단계 글로벌 해커톤. AI 트레이딩 에이전트 대회 ClawHack에 한국 참가자를 모았고 한국 참가자의 에이전트가 거래량 트랙 1위로 $10.31M, 1위를 포함한 한국 지갑이 대회 전체 거래량 $45.5M의 26.88%를 기록. Phase 2에서는 빌더 100명 이상이 모인 서울 해커하우스에서 해커톤 워크샵 진행
+- **The Turing Test 해커톤 2026 한국 빌더 온보딩 총괄**: 총상금 $120K 2단계 글로벌 해커톤. AI 트레이딩 에이전트 대회 ClawHack에 한국 참가자를 모았고 한국 참가자의 에이전트가 거래량 트랙 1위로 $10.31M, 1위를 포함한 한국 지갑이 대회 전체 거래량 $45.5M의 26.88%를 기록. Phase 2에서는 빌더 100명 이상이 모인 서울 해커하우스에서 해커톤 워크숍 진행
 
-- **Q402 빌더 워크샵 운영 (Mantle × Quack AI, 2026년 8월)**: 빌더가 AI 에이전트를 MCP로 Q402에 연결해 지갑 앱과 가스 없이 채팅 창에서 Mantle 메인넷 결제를 실행하는 워크샵의 현장 운영 사이트를 pay-lab v1로 구축. 빌더 42명이 세 시간 동안 메인넷 결제 488건 실행
+- **Q402 빌더 워크숍 운영 (Mantle × Quack AI, 2026년 8월)**: 빌더가 AI 에이전트를 MCP로 Q402에 연결해 지갑 앱과 가스 없이 채팅 창에서 Mantle 메인넷 결제를 실행하는 워크숍의 현장 운영 사이트를 pay-lab v1로 구축. 빌더 42명이 세 시간 동안 메인넷 결제 488건 실행
 
 - **한국팀 콘텐츠 운영 파이프라인**: 스케줄러가 Mantle 공식 X 글을 번역해 채널별 글로 바꾸는 파이프라인을 설계·구현해 팀에 배포하고, 사람 승인으로 시작한 단계를 차례로 자동화. 7월부터 한국 공식 계정 게시물이 이 파이프라인으로 나가고 있음
 
@@ -60,7 +60,7 @@ _기술 스택: Go (Fiber, Fx, gRPC), Python (Django), PostgreSQL, MongoDB, AWS 
 **백엔드 엔지니어** | 2022년 9월 - 2024년 2월 (1년 6개월)\
 _기술 스택: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, MySQL, AWS, Docker_
 
-- **크로스체인 브릿지 인프라**: 자사 L1 RIGO, Fabric 컨소시엄 체인 MDL, Ethereum을 잇는 다중 서명 검증형 브릿지를 팀과 함께 개발. 같은 이벤트는 거래 ID 기본 키로 건너뛰고 서버를 다시 띄우면 체인에 기록한 마지막 처리 블록부터 놓친 거래를 다시 읽는 Kafka 이벤트 파이프라인 구현. 기업 대상 B2B 시험으로 운영
+- **크로스체인 브릿지 인프라**: 자사 L1 RIGO, Fabric 컨소시엄 체인 MDL, Ethereum을 잇는 다중 서명 검증형 브릿지를 팀과 함께 개발. 같은 이벤트는 거래 ID 기본 키로 건너뛰고 서버를 다시 시작하면 체인에 기록한 마지막 처리 블록부터 놓친 거래를 다시 읽는 Kafka 이벤트 파이프라인 구현. 기업 대상 B2B 시험으로 운영
 - **증권형 토큰 플랫폼 (ERC-1400)**: Hyperledger Fabric Go 체인코드로 파티션별 발행·이전·소각과 토큰 지갑을 설계·구현해 기업들과의 PoC 시험에 사용
 - **Hyperledger Fabric 네트워크 구성 자동화**: 조직, 채널, orderer 수가 다른 Fabric 네트워크를 인증서 발급부터 체인코드 배포까지 스크립트 하나로 띄우게 자동화해 팀이 Fabric 네트워크를 띄울 때 사용
 
@@ -85,7 +85,7 @@ _기술 스택: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka
 
 - 승인된 번역과 공식 영문·한국어 게시물 쌍을 few-shot 예시와 번역 메모리로 프롬프트에 넣고, 같은 글이 두 번 나가지 않게 발송 원장의 기본 키로 멱등 발송. 외부 API와 저장소를 포트 34개 뒤에 두어 파일에서 PostgreSQL로 옮길 때 도메인 코드 수정 없이 어댑터 19개로 전환
 
-**pay-lab**: 워크샵과 강의마다 설정만 바꿔 쓰는 온체인 결제 실습 키트 | _Next.js, PostgreSQL, Privy, viem, MCP, Foundry, Vercel_
+**pay-lab**: 워크숍과 강의마다 설정만 바꿔 쓰는 온체인 결제 실습 키트 | _Next.js, PostgreSQL, Privy, viem, MCP, Foundry, Vercel_
 
 - 실습 모듈, 회차 설정, 체인 어댑터로 나눠 설정 값 하나로 같은 코드가 Mantle, Ethereum Sepolia, 로컬 Anvil에서 실행되는 키트. ERC-3009 가스 대납, ERC-2612 permit 한도 안에서만 송금하는 에이전트 지갑 도구, 지갑 서명 OAuth로 claude.ai와 Codex에 붙는 원격 MCP 서버
 - fail-closed 검사, 멱등 충전, 멈춘 송금의 reconciliation. 운영 부하 시험에서 찾은 Vercel 함수 사이의 논스 충돌을 PostgreSQL advisory lock과 지갑별 논스 테이블로 직렬화해, 가상 학생 30명이 2초 안에 몰아 보낸 송금을 모두 처리
