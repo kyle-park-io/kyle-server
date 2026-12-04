@@ -13,7 +13,7 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 
 - 먼저 `script/setup`을 실행해 패키지를 깔고 `.work/examples/`(git 밖)에 모두 새로 빌드합니다. 지금 시각에서 거꾸로 날짜를 매긴 예제 글(`example-...`), 홈 화면 번들, 조회수, 프록시가 들어갑니다.
 - 127.0.0.1에서 프로그램 넷이 실행됩니다. 프록시 4341(`SITE_ADDR`로 바꿉니다), blog-backend 4351, 예제 카운터 서버 4352, 예제 채팅 중계 서버 4353입니다. Ctrl+C로 넷 모두 끕니다.
-- `script/server --empty`는 글이 없고 접속한 사람도 나 하나인 상태입니다. `script/server --disconnected`는 카운터 서버와 채팅 중계 서버를 실행하지 않아, 그 둘이 꺼졌을 때의 화면(조회수 없음, 「0 online」, 채팅 전송 실패 안내)을 보입니다.
+- `script/server --empty`는 글이 없고 접속한 사람도 나 하나인 상태입니다. `script/server --disconnected`는 카운터 서버와 채팅 중계 서버를 실행하지 않아, 그 둘이 꺼졌을 때의 화면(조회수 없음, '0 online', 채팅 전송 실패 안내)을 보입니다.
 - 예제 블로그에는 댓글(giscus)과 광고(AdSense)를 넣지 않습니다. 이유와 방식은 [`docs/decisions/0002`](docs/decisions/0002-run-the-site-with-example-data-and-no-connections.md)에 있습니다. 예제 시험은 `yarn workspace blog-site test:examples`와, `packages/ingress-reverse-proxy`에서 실행하는 `go test ./examples/ .`입니다.
 
 ## 구조
