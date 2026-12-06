@@ -81,6 +81,8 @@ var assetsForProd = map[string]*Asset{
 	"/leave-work-countdown/privacy/2026-12-04": {contentType: "text/html; charset=utf-8", dataPath: "/app/public/leave-work-countdown/privacy-2026-12-04.html"},
 	// The previous version, kept as section 9 of the policy promises (from 2026-12-05 to 2026-12-06).
 	"/leave-work-countdown/privacy/2026-12-05": {contentType: "text/html; charset=utf-8", dataPath: "/app/public/leave-work-countdown/privacy-2026-12-05.html"},
+	// The previous version, listed at the top of the current policy as an earlier version (from 2026-12-07 to 2026-12-13).
+	"/leave-work-countdown/privacy/2026-12-07": {contentType: "text/html; charset=utf-8", dataPath: "/app/public/leave-work-countdown/privacy-2026-12-07.html"},
 	// kyle-dex swagger
 	"/dex/api-docs/favicon-32x32.png": {contentType: "image/png", dataPath: "/app/public/swagger-favicon-32x32.png"},
 }
