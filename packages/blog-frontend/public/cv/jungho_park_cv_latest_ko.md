@@ -12,6 +12,7 @@
 - **GitHub**: https://github.com/kyle-park-io · **포트폴리오**: https://jungho.dev
 - **퀀트 개발 경력**: https://jungho.dev/quant · **개인 트레이딩 전략**: https://jungho.dev/personal-quant
 - **실시간 퀀트 트레이딩 대시보드**: https://kyle-quant.xyz
+- **콘텐츠 검수 화면(읽기 전용 계정 guest / guest)**: https://mantle-kr-herald.vercel.app
 - **상세 이력서**: https://jungho.dev/cv/jungho_park_cv_full_ko.pdf
 
 ---
