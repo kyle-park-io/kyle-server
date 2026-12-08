@@ -12,7 +12,6 @@
 - **GitHub**: https://github.com/kyle-park-io · **포트폴리오**: https://jungho.dev
 - **퀀트 개발 경력**: https://jungho.dev/quant · **개인 트레이딩 전략**: https://jungho.dev/personal-quant
 - **실시간 퀀트 트레이딩 대시보드**: https://kyle-quant.xyz
-- **콘텐츠 검수 화면(읽기 전용 계정 guest / guest)**: https://mantle-kr-herald.vercel.app
 - **상세 이력서**: https://jungho.dev/cv/jungho_park_cv_full_ko.pdf
 
 ---
@@ -82,7 +81,7 @@ _기술 스택: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka
 
 ## 주요 프로젝트
 
-**mantle-kr-herald**: Mantle 한국팀의 Human-in-the-loop 콘텐츠 파이프라인 | _TypeScript, PostgreSQL, Vercel, Vitest, Claude Code_
+**mantle-kr-herald**: Mantle 한국팀의 Human-in-the-loop 콘텐츠 파이프라인 | _TypeScript, PostgreSQL, Vercel, Vitest, Claude Code_ · 검수 화면(읽기 전용 계정 guest / guest): https://mantle-kr-herald.vercel.app
 
 - 승인된 번역과 공식 영문·한국어 게시물 쌍을 few-shot 예시와 번역 메모리로 프롬프트에 넣고, 같은 글이 두 번 나가지 않게 발송 원장의 기본 키로 멱등 발송. 외부 API와 저장소를 포트 34개 뒤에 두어 파일에서 PostgreSQL로 옮길 때 도메인 코드 수정 없이 어댑터 19개로 전환
 
