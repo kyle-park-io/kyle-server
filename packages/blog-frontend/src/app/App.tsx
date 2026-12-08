@@ -131,7 +131,7 @@ const App: Component = (): JSX.Element => {
               class="project-card project-card--ai"
               onClick={handleAIClick}
             >
-              <span class="project-card__icon">🔤</span>
+              <span class="project-card__icon">✨</span>
               <h3 class="project-card__title">AI</h3>
               <p class="project-card__desc">LLM translation and evaluation</p>
             </button>
