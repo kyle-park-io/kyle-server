@@ -255,6 +255,20 @@
   color: #1d4ed8;
 }
 
+/* AI Navigation Link - Special Styling */
+.nyt-header__nav-link--ai {
+  color: #a21caf;
+  font-weight: 600;
+}
+
+.nyt-header__nav-link--ai::after {
+  background-color: #a21caf;
+}
+
+.nyt-header__nav-link--ai:hover {
+  color: #86198f;
+}
+
 /* Quant Navigation Link - Special Styling */
 .nyt-header__nav-link--quant {
   color: #dc2626;

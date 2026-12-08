@@ -41,7 +41,7 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 | &nbsp;&nbsp;&nbsp;&nbsp;[`blog-frontend/`](packages/blog-frontend/) | jungho.dev 의 React 단일 페이지 앱(Vite 와 webpack 빌드) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/blog-frontend/__tests__/) | 단일 페이지 앱 테스트 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`public/`](packages/blog-frontend/public/) | 정적 파일. 배경 이미지, cv/(CV PDF), devrel/(캠퍼스 이미지), kyle/(프로필 이미지) |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-frontend/src/) | 앱 소스. 페이지 구역마다 폴더 하나(about, chat, devrel, hero, profile, quant 등) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-frontend/src/) | 앱 소스. 페이지 구역마다 폴더 하나(about, ai, chat, devrel, hero, profile, quant 등) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`blog-site/`](packages/blog-site/) | jungho.dev/blog 로 나가는 Astro 정적 블로그 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/blog-site/__tests__/) | 피드, i18n, 목록과 글 페이지, 조회수, 빌드 결과 테스트. fixtures/ 에 샘플 글이 있다 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`examples/`](packages/blog-site/examples/) | script/setup 이 쓰는 예제 블로그. posts.ts(예제 글과 조회수), build.ts(build-blog.sh 로 빌드), 그 시험 |

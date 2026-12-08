@@ -14,6 +14,7 @@ import App from './app/App';
 import About from './about/About';
 import Profile from './profile/Profile';
 import DevRel from './devrel/DevRel';
+import AI from './ai/AI';
 import Quant from './quant/Quant';
 import PersonalQuant from './personal-quant/PersonalQuant';
 import Chat from './chat/Chat';
@@ -65,6 +66,7 @@ if (root != null) {
         <Route path="/about" component={About} />
         <Route path="/profile" component={Profile} />
         <Route path="/devrel" component={DevRel} />
+        <Route path="/ai" component={AI} />
         <Route path="/quant" component={Quant} />
         <Route path="/personal-quant" component={PersonalQuant} />
         <Route path="/chat" component={Chat} />
