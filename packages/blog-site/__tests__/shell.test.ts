@@ -14,6 +14,7 @@ test('header renders every nav item as a real anchor', () => {
     '/',
     '/blog',
     '/devrel',
+    '/ai',
     '/quant',
     '/personal-quant',
     '/profile',
@@ -298,6 +299,11 @@ const PAIRS: Array<[string, string, string[]]> = [
   [
     '.nyt-header__nav-link--devrel',
     '.shell-header__nav-link--devrel',
+    ['color', 'font-weight'],
+  ],
+  [
+    '.nyt-header__nav-link--ai',
+    '.shell-header__nav-link--ai',
     ['color', 'font-weight'],
   ],
   [

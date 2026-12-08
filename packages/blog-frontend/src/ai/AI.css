@@ -1,0 +1,379 @@
+/**
+ * AI Page Styles
+ * Light background with dark cards, matching the Quant/About/Profile pages
+ * Fuchsia accent, matching the AI header nav link (#a21caf, Tailwind fuchsia-700)
+ */
+
+/* ============================================
+   CSS Custom Properties
+   ============================================ */
+.ai-page {
+  --ai-font-serif: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  --ai-font-sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --ai-font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* Light Theme Colors (matching About page) */
+  --ai-color-bg: #ffffff;
+  --ai-color-text: #121212;
+  --ai-color-text-muted: #333333;
+  --ai-color-text-dim: #666666;
+  --ai-color-border: #e2e2e2;
+
+  /* Dark Card Colors */
+  --ai-color-card-bg: #1e293b;
+  --ai-color-card-text: #e5e7eb;
+  --ai-color-card-text-muted: #9ca3af;
+  --ai-color-card-border: #475569;
+
+  /* Accent Colors - Blue (matching header nav link) */
+  --ai-color-accent: #a21caf;
+  --ai-color-accent-light: #e879f9;
+  --ai-color-accent-dark: #86198f;
+
+  --ai-transition: 0.3s ease-in-out;
+  --ai-max-width: 900px;
+}
+
+/* ============================================
+   Page Container
+   ============================================ */
+.ai-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--ai-color-bg);
+  color: var(--ai-color-text);
+}
+
+.ai-container {
+  max-width: var(--ai-max-width);
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+/* ============================================
+   Hero
+   ============================================ */
+.ai-hero {
+  margin-bottom: 16px;
+}
+
+.ai-hero__text {
+  padding-top: 24px;
+}
+
+.ai-hero__label {
+  display: inline-block;
+  font-family: var(--ai-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ai-color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+
+.ai-hero__title {
+  font-family: var(--ai-font-serif);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--ai-color-text);
+  margin: 0 0 12px 0;
+  line-height: 1.15;
+}
+
+.ai-hero__desc {
+  font-family: var(--ai-font-sans);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ai-color-text-muted);
+  margin: 0 0 12px 0;
+}
+
+.ai-hero__period {
+  font-family: var(--ai-font-mono);
+  font-size: 13px;
+  color: var(--ai-color-text-dim);
+}
+
+/* ============================================
+   Section Styles
+   ============================================ */
+.ai-section {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--ai-color-border);
+}
+
+.ai-section:last-of-type {
+  border-bottom: none;
+}
+
+.ai-section__title {
+  font-family: var(--ai-font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ai-color-text);
+  margin: 0 0 24px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ai-color-text);
+  display: inline-block;
+}
+
+.ai-section__content {
+  font-family: var(--ai-font-sans);
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--ai-color-text-muted);
+}
+
+.ai-section__content p {
+  margin: 0 0 16px 0;
+}
+
+.ai-section__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================================
+   Impact Metrics
+   ============================================ */
+.ai-metrics {
+  display: grid;
+  /* Four metrics: two rows of two, so none is left alone on a row. */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.ai-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--ai-color-card-bg);
+  border: 1px solid var(--ai-color-card-border);
+  border-radius: 8px;
+  padding: 20px;
+  transition: all var(--ai-transition);
+}
+
+.ai-metric:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.ai-metric__value {
+  font-family: var(--ai-font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.ai-metric__label {
+  font-family: var(--ai-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ai-color-accent-light);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.ai-metric__note {
+  font-family: var(--ai-font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ai-color-card-text-muted);
+}
+
+/* ============================================
+   Work Items - Dark Cards
+   ============================================ */
+.ai-work {
+  background: var(--ai-color-card-bg);
+  border: 1px solid var(--ai-color-card-border);
+  border-radius: 8px;
+  padding: 28px;
+  margin-bottom: 20px;
+  transition: all var(--ai-transition);
+}
+
+.ai-work:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.ai-work:last-child {
+  margin-bottom: 0;
+}
+
+.ai-work__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ai-work__title {
+  font-family: var(--ai-font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--ai-color-accent-light);
+}
+
+.ai-work__tag {
+  font-family: var(--ai-font-mono);
+  font-size: 12px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.ai-work__desc {
+  font-family: var(--ai-font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  color: #e2e8f0;
+  margin: 0 0 16px 0;
+}
+
+.ai-work__list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+}
+
+.ai-work__list li {
+  font-family: var(--ai-font-sans);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ai-color-card-text-muted);
+  padding: 10px 0 10px 20px;
+  position: relative;
+  border-bottom: 1px solid var(--ai-color-card-border);
+}
+
+.ai-work__list li:last-child {
+  border-bottom: none;
+}
+
+.ai-work__list li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--ai-color-accent-light);
+}
+
+.ai-work__list strong {
+  color: var(--ai-color-card-text);
+  font-weight: 600;
+}
+
+.ai-work__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.ai-work__meta-label {
+  font-family: var(--ai-font-mono);
+  font-weight: 600;
+  color: #fcd34d;
+  min-width: 50px;
+}
+
+.ai-work__meta-value {
+  font-family: var(--ai-font-mono);
+  color: #86efac;
+}
+
+.ai-work__link {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--ai-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ai-color-accent-light);
+  text-decoration: none;
+  transition: color var(--ai-transition);
+}
+
+.ai-work__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.ai-work__link:hover {
+  color: #ffffff;
+}
+
+/* ============================================
+   Photo Galleries
+   ============================================ */
+
+/* ============================================
+   Photo Credit
+   ============================================ */
+
+/* ============================================
+   CTA Section - Dark Background
+   ============================================ */
+
+@media (max-width: 768px) {
+  .ai-container {
+    padding: 36px 20px;
+  }
+
+  .ai-hero__title {
+    font-size: 32px;
+  }
+
+  .ai-hero__desc {
+    font-size: 16px;
+  }
+
+  .ai-section {
+    padding: 36px 0;
+  }
+
+  .ai-section__title {
+    font-size: 24px;
+  }
+
+  .ai-section__content {
+    font-size: 16px;
+  }
+
+  .ai-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ai-work {
+    padding: 20px;
+  }
+
+  .ai-work__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .ai-work__title {
+    font-size: 18px;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .ai-metrics {
+    grid-template-columns: 1fr;
+  }
+
+}

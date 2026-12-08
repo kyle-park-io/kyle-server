@@ -24,6 +24,10 @@ const App: Component = (): JSX.Element => {
     navigate('/devrel');
   };
 
+  const handleAIClick = (): void => {
+    navigate('/ai');
+  };
+
   const handleQuantCareerClick = (): void => {
     navigate('/quant');
   };
@@ -109,7 +113,7 @@ const App: Component = (): JSX.Element => {
         {/* Introduce Section */}
         <section class="home-section">
           <h2 class="home-section__title">Introduce</h2>
-          <div class="home-grid home-grid--3 introduce-grid-top">
+          <div class="home-grid home-grid--4 introduce-grid-top">
             <button
               class="project-card project-card--devrel"
               onClick={handleDevRelClick}
@@ -121,6 +125,15 @@ const App: Component = (): JSX.Element => {
               />
               <h3 class="project-card__title">DevRel</h3>
               <p class="project-card__desc">Mantle · Korea</p>
+            </button>
+
+            <button
+              class="project-card project-card--ai"
+              onClick={handleAIClick}
+            >
+              <span class="project-card__icon">🔤</span>
+              <h3 class="project-card__title">AI</h3>
+              <p class="project-card__desc">LLM translation and evaluation</p>
             </button>
 
             <button

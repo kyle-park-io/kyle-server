@@ -247,6 +247,28 @@
   border-color: #2563eb;
 }
 
+/* AI Card - Dark Fuchsia Style, matching the AI nav accent (#a21caf) */
+.project-card--ai {
+  background: linear-gradient(135deg, #4a044e 0%, #86198f 100%);
+  border: 1px solid #a21caf;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card--ai .project-card__title {
+  color: #ffffff;
+}
+
+.project-card--ai .project-card__desc {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.project-card--ai:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(134, 25, 143, 0.35);
+  border-color: #c026d3;
+}
+
 /* Quant Card - Dark Slate Style */
 .project-card--quant {
   background: linear-gradient(135deg, #1e293b 0%, #334155 100%);

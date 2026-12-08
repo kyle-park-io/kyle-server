@@ -275,6 +275,19 @@
   color: #1d4ed8;
 }
 
+.shell-header__nav-link--ai {
+  color: #a21caf;
+  font-weight: 600;
+}
+
+.shell-header__nav-link--ai::after {
+  background-color: #a21caf;
+}
+
+.shell-header__nav-link--ai:hover {
+  color: #86198f;
+}
+
 .shell-header__nav-link--quant {
   color: #dc2626;
   font-weight: 600;

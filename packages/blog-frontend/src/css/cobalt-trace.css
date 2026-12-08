@@ -45,6 +45,7 @@ html[data-design='cobalt-trace'] .notfound-page,
 html[data-design='cobalt-trace'] .nav-panel,
 html[data-design='cobalt-trace'] .profile-page,
 html[data-design='cobalt-trace'] .devrel-page,
+html[data-design='cobalt-trace'] .ai-page,
 html[data-design='cobalt-trace'] .quant-page {
   --home-font-serif: var(--ct-font);
   --home-font-sans: var(--ct-font);
@@ -61,8 +62,11 @@ html[data-design='cobalt-trace'] .quant-page {
   --profile-font-sans: var(--ct-font);
   --profile-font-display: var(--ct-font);
   --devrel-font-serif: var(--ct-font);
+  --ai-font-serif: var(--ct-font);
   --devrel-font-sans: var(--ct-font);
+  --ai-font-sans: var(--ct-font);
   --devrel-font-mono: var(--ct-font);
+  --ai-font-mono: var(--ct-font);
   --quant-font-serif: var(--ct-font);
   --quant-font-sans: var(--ct-font);
   --quant-font-display: var(--ct-font);
@@ -117,17 +121,29 @@ html[data-design='cobalt-trace'] .quant-page {
   --profile-color-quant: var(--ct-ink);
   --profile-color-award: var(--ct-accent);
   --devrel-color-text: var(--ct-ink);
+  --ai-color-text: var(--ct-ink);
   --devrel-color-text-muted: var(--ct-ink-2);
+  --ai-color-text-muted: var(--ct-ink-2);
   --devrel-color-text-dim: var(--ct-ink-3);
+  --ai-color-text-dim: var(--ct-ink-3);
   --devrel-color-bg: var(--ct-bg);
+  --ai-color-bg: var(--ct-bg);
   --devrel-color-border: var(--ct-rule-soft);
+  --ai-color-border: var(--ct-rule-soft);
   --devrel-color-accent: var(--ct-accent);
+  --ai-color-accent: var(--ct-accent);
   --devrel-color-accent-dark: var(--ct-accent);
+  --ai-color-accent-dark: var(--ct-accent);
   --devrel-color-accent-light: var(--ct-accent);
+  --ai-color-accent-light: var(--ct-accent);
   --devrel-color-card-bg: #000000;
+  --ai-color-card-bg: #000000;
   --devrel-color-card-border: #333333;
+  --ai-color-card-border: #333333;
   --devrel-color-card-text: #ffffff;
+  --ai-color-card-text: #ffffff;
   --devrel-color-card-text-muted: #c8c8c8;
+  --ai-color-card-text-muted: #c8c8c8;
   --quant-color-text: var(--ct-ink);
   --quant-color-text-muted: var(--ct-ink-2);
   --quant-color-text-dim: var(--ct-ink-3);
@@ -266,6 +282,7 @@ html[data-design='cobalt-trace'] .presence * {
 }
 html[data-design='cobalt-trace'] .nyt-header__nav-link,
 html[data-design='cobalt-trace'] .nyt-header__nav-link--devrel,
+html[data-design='cobalt-trace'] .nyt-header__nav-link--ai,
 html[data-design='cobalt-trace'] .nyt-header__nav-link--quant,
 html[data-design='cobalt-trace'] .nyt-header__nav-link--personal-quant {
   color: var(--ct-ink) !important;
@@ -575,33 +592,41 @@ html[data-design='cobalt-trace'] .strategy-card__link-arrow {
 }
 
 /* ---------- DevRel and about ---------- */
-html[data-design='cobalt-trace'] .devrel-metric {
+html[data-design='cobalt-trace'] .devrel-metric,
+html[data-design='cobalt-trace'] .ai-metric {
   background: var(--ct-bg) !important;
   border: 0 !important;
   border-top: 1px solid var(--ct-rule) !important;
 }
-html[data-design='cobalt-trace'] .devrel-metric__value {
+html[data-design='cobalt-trace'] .devrel-metric__value,
+html[data-design='cobalt-trace'] .ai-metric__value {
   color: var(--ct-ink) !important;
   font-size: 52px !important;
   letter-spacing: -0.04em !important;
   font-weight: 700 !important;
 }
-html[data-design='cobalt-trace'] .devrel-work__title {
+html[data-design='cobalt-trace'] .devrel-work__title,
+html[data-design='cobalt-trace'] .ai-work__title {
   color: #fff !important;
 }
-html[data-design='cobalt-trace'] .devrel-work__tag {
+html[data-design='cobalt-trace'] .devrel-work__tag,
+html[data-design='cobalt-trace'] .ai-work__tag {
   background: transparent !important;
   color: #fff !important;
   border: 1px solid #fff;
 }
 html[data-design='cobalt-trace'] .devrel-work__desc,
-html[data-design='cobalt-trace'] .devrel-work__meta-value {
+html[data-design='cobalt-trace'] .ai-work__desc,
+html[data-design='cobalt-trace'] .devrel-work__meta-value,
+html[data-design='cobalt-trace'] .ai-work__meta-value {
   color: #c8c8c8 !important;
 }
-html[data-design='cobalt-trace'] .devrel-work__meta-label {
+html[data-design='cobalt-trace'] .devrel-work__meta-label,
+html[data-design='cobalt-trace'] .ai-work__meta-label {
   color: #9a9a9a !important;
 }
-html[data-design='cobalt-trace'] .devrel-work__link:hover {
+html[data-design='cobalt-trace'] .devrel-work__link:hover,
+html[data-design='cobalt-trace'] .ai-work__link :hover {
   color: #7d97ff !important;
 }
 html[data-design='cobalt-trace'] .about-section__link {

@@ -2,7 +2,7 @@ export interface NavItem {
   label: string;
   href: string;
   /** Optional accent class suffix, e.g. `nyt-header__nav-link--devrel`. */
-  variant?: 'devrel' | 'quant' | 'personal-quant';
+  variant?: 'devrel' | 'ai' | 'quant' | 'personal-quant';
   /**
    * Set when `href` is not an SPA route - a path a plain server (or a
    * different app entirely, e.g. the statically-built blog) owns instead.
@@ -20,6 +20,7 @@ export const navItems: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Blog', href: '/blog', external: true },
   { label: 'DevRel', href: '/devrel', variant: 'devrel' },
+  { label: 'AI', href: '/ai', variant: 'ai' },
   { label: 'Quant', href: '/quant', variant: 'quant' },
   { label: 'P.Quant', href: '/personal-quant', variant: 'personal-quant' },
   { label: 'Profile', href: '/profile' },
