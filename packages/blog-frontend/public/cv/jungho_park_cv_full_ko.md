@@ -23,7 +23,7 @@
 - **블록체인**: Solidity (Foundry, Hardhat), Solana (Rust), Hyperledger Fabric
 - **백엔드 프레임워크**: NestJS, Next.js, Fastify, Django, Gin, Fiber, Fx
 - **인프라**: AWS, GCP, Docker, Kubernetes, PostgreSQL, MySQL, Kafka, Redis, Vercel
-- **AI 도구**: Claude Code, Codex, MCP 서버, 에이전트 스킬, 트리거 평가, 가드레일 훅, Human-in-the-loop 파이프라인
+- **AI 도구**: Claude Code, Codex, MCP 서버, 에이전트 스킬, 스킬 트리거 평가, 가드레일 훅, Human-in-the-loop 파이프라인
 - **프론트엔드**: React, SolidJS, Astro
 
 ---
@@ -63,7 +63,7 @@ _기술 스택: Go (Fiber, Fx, gRPC), Python (Django), PostgreSQL, MongoDB, AWS 
 - **Solana DEX 온체인 트레이딩 봇**: 신규 페어 탐지, Back From The Dead, Fat LP 분석 알파 전략을 실행하는 Go 봇을 수집, 감시, 실행 서버로 나눠 설계. Helius WebSocket으로 Pump.fun·Raydium·Orca·Meteora 풀을 감시하고, GoPlus 보안 검사와 상위 홀더 30명·신규 지갑 보유 비율로 진입을 거르며, Jupiter 스왑과 트리거 주문, 5분·1시간 변동성을 담은 가격 캐시, 단계별 매도 규칙으로 매매. 홀더 분석 서비스 두 개가 따로 부르던 Solscan API를 호출 조정 서비스 하나로 모아, 요청을 우선순위 세 단계로 줄 세워 작업자 풀로 처리하고 호출 한도를 조정 서비스에서만 적용. Solana 메인넷에서 실주문으로 운영
 - **뉴스·KOL 시그널 트레이딩 엔진**: Telegram 비공개 채널과 X 리스트 트윗을 모아 OpenAI 어시스턴트 여러 개의 평균 점수로 이미 알려진 사건과 얼마나 닮았는지 판정하는 선물 트레이딩 엔진을 팀과 함께 개발. X 리스트 트윗 수집 모듈, Telegram 비공개 채널 구독, 어시스턴트 호출과 평균 판정을 맡아 구현하고, LLM 판정은 기사 1건과 비교 기사 10건을 넣은 호출을 5회씩 반복해 점수의 흩어짐을 비교. 판정 결과는 Binance·Bybit USDT 선물 실주문으로 실행
 - **거래소 상장 스나이퍼**: Upbit와 Bithumb의 상장 공지를 잡아 새 심볼을 gRPC로 도쿄·싱가포르 주문 서버에 넘기고 Binance 선물, MEXC, Bybit에 주문하는 시스템을 팀과 함께 구현. Upbit·Bithumb 공지를 감시해 Binance 선물, Bybit, MEXC, OKX에 주문하던 앞선 상장 감지기를 개발 환경에서 실행해 설정, 오류 처리, 로그, 단위 시험, 동시성 제어, 전략 실행기의 개선점을 정리. VPS 20대에 나눠 둔 자체 공지 수집기가 2025년 6월 26일 시험에서 상장 공지 한 건을 외부 공지 피드 API보다 269ms 먼저 수신
-- **트레이딩 지표 수집과 분석**: 상위 알트코인 50개의 가격 변동률을 BTC와 견줘 순위를 내고 Velo의 미결제약정 대비 시가총액 비율을 함께 주는 알트코인 변동률 차트 백엔드를 팀과 함께 개발. Bybit 1분봉 WebSocket 수집기와 봉 API, 순위 API의 조회 기간과 BTC 대비 변동률을 맡아 구현하고, 전략 탐지기의 배치 지표 수집기 설계. 팀이 이 차트를 매매 판단에 사용
+- **트레이딩 지표 수집과 분석**: 상위 알트코인 50개의 가격 변동률을 BTC와 견줘 순위를 내고 Velo의 미결제약정 대비 시가총액 비율을 함께 주는 알트코인 변동률 차트 백엔드를 팀과 함께 개발. Bybit 1분봉 WebSocket 수집기와 봉 API, 순위 API의 조회 기간과 BTC 대비 변동률을 맡아 구현하고, 팀의 전략 탐지기가 내는 운영 지표를 30초마다 묶어 기록하는 수집기 설계. 팀이 이 차트를 매매 판단에 사용
 - **예측 시장 모니터링 Totoro**: Polymarket과 Kalshi의 NFL·프리미어리그 경기 시장을 경기별로 짝지어 가격을 수신하는 모니터링 모듈을 팀과 함께 개발
 
 ### **미디움 주식회사**

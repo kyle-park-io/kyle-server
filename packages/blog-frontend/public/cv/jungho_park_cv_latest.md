@@ -23,7 +23,7 @@ Backend engineer building cross-exchange arbitrage, on-chain trading, and cross-
 - **Blockchain**: Solidity (Foundry, Hardhat), Solana (Rust), Hyperledger Fabric
 - **Backend Frameworks**: NestJS, Next.js, Fastify, Django, Gin, Fiber, Fx
 - **Infrastructure**: AWS, GCP, Docker, Kubernetes, PostgreSQL, MySQL, Kafka, Redis, Vercel
-- **AI Tooling**: Claude Code, Codex, MCP servers, agent skills, trigger evals, guardrail hooks, human-in-the-loop pipelines
+- **AI Tooling**: Claude Code, Codex, MCP servers, agent skills, skill trigger evals, guardrail hooks, human-in-the-loop pipelines
 
 ---
 
