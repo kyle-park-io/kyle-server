@@ -92,7 +92,7 @@ _Tech Stack: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, M
 
 **matching-ledger**: Exchange Matching Engine and Settlement Ledger | _Rust_
 
-- For matching-engine consistency and crash recovery, built a single-writer matching engine that matches orders on one thread in input-log order, with a settlement ledger. 320 replays reached the same state every time, 400 forced process kills lost 0 acknowledged orders, and snapshots cut recovery of a 10.2-million-record log from 5.43 s to 1.65 s. Measured in November 2026
+- For matching-engine consistency and crash recovery, built a single-writer matching engine that matches orders on one thread in input-log order, with a settlement ledger. all 320 replays reached the same final state, 400 forced process kills lost 0 acknowledged orders, and snapshots cut recovery of a 10.2-million-record log from 5.43 s to 1.65 s. Measured in November 2026
 
 **en-ko-mt-llm-judge**: Personal Research Testing an LLM Judge for Comparing English-to-Korean MT Engines | _Python, COMET, Claude_ · https://github.com/kyle-park-io/en-ko-mt-llm-judge
 
