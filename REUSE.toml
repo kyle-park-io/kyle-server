@@ -4,7 +4,7 @@ version = 1
 # The files below are other people's work under their own licences.
 
 [[annotations]]
-path = "packages/blog-frontend/public/ai/pepper-carrot-e08p02-invitation.webp"
+path = ["packages/blog-frontend/public/ai/pepper-carrot-e08p02-invitation.webp", "packages/ingress-reverse-proxy/public/ai/pepper-carrot-e08p02-invitation.webp"]
 precedence = "override"
 SPDX-FileCopyrightText = "David Revoy, Pepper&Carrot episode 8 page 2 (https://www.peppercarrot.com), cropped to the second panel"
 SPDX-License-Identifier = "CC-BY-4.0"
