@@ -94,9 +94,9 @@ _기술 스택: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka
 
 - 거래소 매칭 엔진의 정합성과 장애 복구를 위해 스레드 하나가 입력 로그 순서대로 체결하는 single-writer 매칭 엔진과 정산 원장 구현. 합성 주문 로그를 320번 재생해 매번 같은 상태가 나왔고 프로세스를 400번 강제 종료해도 응답한 주문을 잃은 경우가 0건, 스냅샷으로 로그 1,020만 건의 복구를 5.43초에서 1.65초로 단축. 2026년 11월 측정
 
-**Binance 삼각 차익거래 엔진** | _Rust, FIX 4.4, SBE (Simple Binary Encoding), rustls_
+**en-ko-mt-llm-judge**: 영한 번역 엔진 비교에 LLM 판정을 쓸 수 있는지 검증한 개인 연구 | _Python, COMET, Claude_ · https://github.com/kyle-park-io/en-ko-mt-llm-judge
 
-- Binance FIX API에 Ed25519 서명으로 로그온하고 시세와 주문 세션을 SBE 바이너리 인코딩으로 여는 Rust 엔진. 호가가 바뀔 때마다 BTC·ETH·USDT 삼각형 양방향의 테이커 수수료를 뺀 수익률을 계산해 임계값을 넘는 방향만 채택
+- 판정 모델에 웹코믹 페이지의 그림을 함께 주자 그림과 어긋난 대사를 잡은 비율이 22.5%에서 45.0%로 두 배
 
 **skills**: Claude Code·Codex 에이전트 스킬 마켓플레이스와 가드레일 훅 | _에이전트 스킬, Python, Bash_
 
