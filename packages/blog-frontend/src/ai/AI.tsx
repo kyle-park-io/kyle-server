@@ -11,10 +11,9 @@ import './AI.css';
  *
  * Every number comes from a result file in a private repository and is one
  * the owner cleared for publishing as an aggregate:
- * - translation-pipeline docs/public-export.md (aggregate scores only, no
- *   production text and no per-post rows), results in
- *   studies/translation-quality-evaluation/results/engine-comparison.md,
- *   production-drafts-grading.md and rules-layer.md
+ * - the public repository kyle-park-io/en-ko-mt-llm-judge and its technical
+ *   report v1.5 (2026-12-10), exported from translation-pipeline with
+ *   aggregate scores only, no production text and no per-post rows
  * - mantle-kr-herald, already public on the DevRel page
  * - agent tooling, public and anonymised rows of kyle-career
  *   profile/projects-2026.md; the handoff scan was re-timed on the laptop on
@@ -29,19 +28,19 @@ interface Metric {
 
 const metrics: Metric[] = [
   {
-    value: '79.7%',
-    label: 'MQM pass rate',
-    note: 'Production Claude drafts on 133 posts; a one-line prompt scored 44.4%, opus-mt 2.3%',
+    value: '32.3 pp',
+    label: 'Day-to-day judge drift',
+    note: 'Largest pass-rate change when the same translations were judged on another day',
   },
   {
-    value: '0.9232',
-    label: 'COMET',
-    note: 'Production drafts, against 0.7644 for opus-mt on the same posts',
+    value: '84.2%',
+    label: 'Pass rate after rewriting',
+    note: 'Zero-shot Claude with error estimation and rewriting, up from 72.2-76.7% in three same-day judgments',
   },
   {
-    value: '51 → 14',
-    label: 'Posts breaking the channel standard',
-    note: 'Of 133, before and after the rules-and-code layer',
+    value: '22.5% → 45.0%',
+    label: 'Art-contradicting lines caught',
+    note: 'When the judge model also sees the webcomic page image',
   },
   {
     value: '178',
@@ -76,17 +75,16 @@ const AI: Component = (): JSX.Element => {
               My AI work started inside a production system. At Mantle I built
               the Korea team's content pipeline, where a coding agent drafts
               Korean translations of the global account's posts and a person
-              approves every draft before it is sent. Every model call there
-              has a reviewer's decision and a cost attached to it.
+              approves every draft before it is sent. Every model call there has
+              a reviewer's decision and a cost attached to it.
             </p>
             <p>
-              The independent work measures that system instead of judging it
-              by eye. The same 133 published posts are graded with chrF, COMET
-              and an MQM judge, against a one-line-prompt Claude and a dedicated
-              translation model as baselines, and a rules-and-code layer is
-              measured on human edits it was not built from. The agent tooling
-              I use every day gets the same treatment: a rule that keeps being
-              broken becomes a hook with tests.
+              The independent work measures that system instead of judging it by
+              eye. The posts the pipeline published and a webcomic with an
+              official Korean edition are graded with chrF, COMET and an LLM
+              judge, and the judge itself is checked against human review. The
+              agent tooling I use every day gets the same treatment: a rule that
+              keeps being broken becomes a hook with tests.
             </p>
           </div>
         </section>
@@ -116,46 +114,60 @@ const AI: Component = (): JSX.Element => {
             {/* Translation quality evaluation */}
             <div class="ai-work">
               <div class="ai-work__header">
-                <h3 class="ai-work__title">Translation quality evaluation</h3>
+                <h3 class="ai-work__title">en-ko-mt-llm-judge</h3>
                 <span class="ai-work__tag">Evaluation</span>
               </div>
               <p class="ai-work__desc">
-                An evaluation set of 133 posts the Korea team published through
-                the content pipeline, used to compare translation engines on the
-                same metrics. The references are the posts people published,
-                with the channel standard applied, so a reference does not mark
-                down output that already follows the standard.
+                Research on how far an LLM judge that marks translation errors
+                (GEMBA-MQM) can stand in for people when English is translated
+                into Korean. It uses the social posts the content pipeline
+                published, with the reviewers' decisions on record, and the
+                webcomic Pepper&amp;Carrot, which has an official Korean
+                edition.
               </p>
               <ul class="ai-work__list">
                 <li>
-                  <strong>Engines on one set</strong>: the production Claude
-                  drafts (glossary, translation memory, approved examples),
-                  Claude with a one-line prompt and nothing else, and the open
-                  model opus-mt (Helsinki-NLP opus-mt-tc-big-en-ko) on a local
-                  GPU
+                  <strong>Judge drift</strong>: judging the same translations on
+                  another day moved the pass rate by up to 32.3 points and
+                  flipped the order of two Claude translations. An engine
+                  difference is read only when three same-day judgments do not
+                  overlap, which separates the open model opus-mt from Claude
                 </li>
                 <li>
-                  <strong>Metrics</strong>: chrF, COMET (Unbabel
-                  wmt22-comet-da), and MQM grading with the GEMBA-MQM prompt by
-                  a different model (Claude Sonnet) from the one that wrote the
-                  drafts. A post passes when it has no critical or major error
+                  <strong>Pipeline steps</strong>: a step in which Claude finds
+                  the errors in its own translation and rewrites it raised the
+                  pass rate from 72.2-76.7% to 84.2% in all three same-day
+                  judgments. A rules-and-code layer cut posts breaking the
+                  channel standard but left the pass rate unchanged
                 </li>
                 <li>
-                  <strong>Rules-and-code layer</strong>: a link map, glossary
-                  terms and fixed phrases, written from the first half of the
-                  human edits and measured on the second half and on untouched
-                  posts. Term rules learned from edits changed accepted posts
-                  more often than they helped, because people spelled the same
-                  term differently from post to post. Once a channel standard
-                  was set, the layer cut standard-breaking posts from 51 to 14
-                  of 133
+                  <strong>Page images</strong>: giving the translator the page
+                  image raised the webcomic pass rate from 75.8-78.3% to
+                  94.2-96.7%, and giving it to the judge doubled the share of
+                  lines altered to contradict the art that it caught, from 22.5%
+                  to 45.0%. Both pointed the same way from Korean into English
                 </li>
                 <li>
-                  <strong>Checking the judge</strong>: the MQM judge did not
-                  separate drafts people edited from drafts they accepted as
-                  they were (73.2% against 82.6% pass, Fisher exact p = 0.25)
+                  <strong>Against human review</strong>: the judge did not
+                  separate drafts the reviewer rewrote from drafts approved as
+                  they were (Fisher exact p = 0.135), so it can choose engines
+                  and steps but cannot decide whether a single post needs review
                 </li>
               </ul>
+              <div class="ai-work__links">
+                <a
+                  href="https://github.com/kyle-park-io/en-ko-mt-llm-judge"
+                  class="ai-work__link"
+                >
+                  Repository and technical report
+                </a>
+                <a
+                  href="https://kyle-park-io.github.io/en-ko-mt-llm-judge/"
+                  class="ai-work__link"
+                >
+                  Webcomic results, page by page
+                </a>
+              </div>
             </div>
 
             {/* mantle-kr-herald, the LLM side */}
