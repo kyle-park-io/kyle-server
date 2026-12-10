@@ -166,7 +166,7 @@ _기술 스택: Go, Rust_
 
 ### **trustline**: Web3 프로젝트용 오프체인 보안 스캐너
 
-_기술 스택: TypeScript, Node.js, GitHub Actions_ · https://github.com/kyle-park-io/trustline
+_기술 스택: TypeScript, Node.js, GitHub Actions_ · 리포지토리: https://github.com/kyle-park-io/trustline
 
 - React2Shell 취약점 CVE-2025-55182로 Next.js 서버가 뚫린 침해 사고의 대응을 이끈 뒤 만든 스캐너. **스캔 모듈 9개**가 침해 한 번을 오프체인 스택 전체로 번지게 하는 설정 실수를 배포 전에 점검. 빌드 결과물의 시크릿, 인터넷에 열린 관리 포트, 과한 클라우드 IAM 권한, 계정 전체에 걸친 자격 증명, 백도어 지속성 흔적, 꺼진 감사 로그가 점검 대상
 - `npx trustline-scanner scan .` 한 줄로 실행하는 **npm** 패키지와 **GitHub Marketplace Action**으로 배포하고, SARIF 출력으로 GitHub 코드 스캐닝에 연결. 온체인 명령으로 EtherRAT 악성코드가 Ethereum 컨트랙트에서 읽는 C2 주소와 같은 운영자의 다른 C2 컨트랙트를 찾아, 다른 프로젝트에서도 대조하도록 IOC 데이터셋에 추가
@@ -188,7 +188,7 @@ _기술 스택: Markdown, Node.js, Python_
 
 ### **muster**: 로컬 예약 작업 대시보드
 
-_기술 스택: React, Vite, Tailwind CSS, Fastify_ · https://github.com/kyle-park-io/muster
+_기술 스택: React, Vite, Tailwind CSS, Fastify_ · 리포지토리: https://github.com/kyle-park-io/muster
 
 - Windows 작업 스케줄러, systemd timer, cron, Codex·Claude 예약 작업을 실행 환경별로 한 화면에서 조회하고, 사용자 소유 작업은 켜기, 끄기, 지금 실행까지 제어. 127.0.0.1에만 바인딩하고, 모든 변경에 실행할 명령을 보여주는 확인 단계 적용
 

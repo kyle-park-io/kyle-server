@@ -166,7 +166,7 @@ _Tech Stack: Go, Rust_
 
 ### **trustline**: Off-Chain Security Scanner for Web3 Projects
 
-_Tech Stack: TypeScript, Node.js, GitHub Actions_ · https://github.com/kyle-park-io/trustline
+_Tech Stack: TypeScript, Node.js, GitHub Actions_ · Repository: https://github.com/kyle-park-io/trustline
 
 - Built after leading the response to a breach, a Next.js server taken through React2Shell (CVE-2025-55182). **9 scan modules** check the off-chain stack before deploy for the mistakes that let one breach spread: secrets in build output, management ports open to the internet, over-privileged cloud IAM, account-wide credentials, persistence artifacts, and disabled audit logs
 - Published on **npm** (`npx trustline-scanner scan .`) and as a **GitHub Marketplace Action**, with SARIF output for GitHub code scanning. A scanner subcommand that reads Ethereum finds the C2 address the EtherRAT malware reads from an Ethereum contract and the operator's other C2 contracts, and adds them to the IOC dataset so other projects can match them
@@ -188,7 +188,7 @@ _Tech Stack: Markdown, Node.js, Python_
 
 ### **muster**: Local Scheduler Dashboard
 
-_Tech Stack: React, Vite, Tailwind CSS, Fastify_ · https://github.com/kyle-park-io/muster
+_Tech Stack: React, Vite, Tailwind CSS, Fastify_ · Repository: https://github.com/kyle-park-io/muster
 
 - Shows Windows Task Scheduler, systemd timers, cron, and Codex and Claude schedules per environment on one screen and toggles or runs user-owned jobs. Bound to 127.0.0.1; every change shows the exact command first
 

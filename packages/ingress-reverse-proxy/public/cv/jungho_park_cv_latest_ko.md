@@ -94,7 +94,8 @@ _기술 스택: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka
 
 - 거래소 매칭 엔진의 정합성과 장애 복구를 위해 스레드 하나가 입력 로그 순서대로 체결하는 single-writer 매칭 엔진과 정산 원장 구현. 합성 주문 로그를 320번 재생한 최종 상태가 모두 일치했고 프로세스를 400번 강제 종료해도 응답한 주문을 잃은 경우가 0건, 스냅샷으로 로그 1,020만 건의 복구를 5.43초에서 1.65초로 단축. 2026년 11월 측정
 
-**en-ko-mt-llm-judge**: 영한 번역 엔진 비교에 LLM 판정을 쓸 수 있는지 검증한 개인 연구 | _Python, COMET, Claude_ · https://github.com/kyle-park-io/en-ko-mt-llm-judge
+**en-ko-mt-llm-judge**: 영한 번역 엔진 비교에 LLM 판정을 쓸 수 있는지 검증한 개인 연구 | _Python, COMET, Claude_ \
+리포지토리: https://github.com/kyle-park-io/en-ko-mt-llm-judge
 
 - 판정 모델에 웹코믹 페이지의 그림을 함께 주자 그림과 어긋난 대사를 잡은 비율이 22.5%에서 45.0%로 두 배
 
