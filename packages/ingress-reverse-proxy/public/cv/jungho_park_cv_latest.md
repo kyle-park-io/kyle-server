@@ -94,9 +94,9 @@ _Tech Stack: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, M
 
 - For matching-engine consistency and crash recovery, built a single-writer matching engine that matches orders on one thread in input-log order, with a settlement ledger. 320 replays reached the same state every time, 400 forced process kills lost 0 acknowledged orders, and snapshots cut recovery of a 10.2-million-record log from 5.43 s to 1.65 s. Measured in November 2026
 
-**Binance Triangular Arbitrage Engine** | _Rust, FIX 4.4, SBE (Simple Binary Encoding), rustls_
+**en-ko-mt-llm-judge**: Personal Research Testing an LLM Judge for Comparing English-to-Korean MT Engines | _Python, COMET, Claude_ · https://github.com/kyle-park-io/en-ko-mt-llm-judge
 
-- Rust engine that logs on to the Binance FIX API with an Ed25519 signature and opens market data and order sessions in SBE binary encoding. On every book update it prices both directions of the BTC, ETH, and USDT triangle after taker fees and keeps the direction that clears the threshold
+- Giving the judge the webcomic page's artwork doubled the art-contradicting lines it caught, from 22.5% to 45.0%
 
 **skills**: Agent Skill Marketplace and Guardrail Hooks for Claude Code and Codex | _Agent skills, Python, Bash_
 
