@@ -96,7 +96,7 @@ _Tech Stack: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, M
 
 **en-ko-mt-llm-judge**: Personal Research Testing an LLM Judge for Comparing English-to-Korean MT Engines | _Python, COMET, Claude_ · Repository: https://github.com/kyle-park-io/en-ko-mt-llm-judge
 
-- Giving the judge the webcomic page's artwork doubled the art-contradicting lines it caught, from 22.5% to 45.0%
+- Giving the judge the webcomic page's artwork raised its detection rate for art-contradicting lines from 22.5% to 45.0%
 
 **skills**: Agent Skill Marketplace and Guardrail Hooks for Claude Code and Codex | _Agent skills, Python, Bash_
 
