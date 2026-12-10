@@ -23,7 +23,7 @@ Backend engineer building cross-exchange arbitrage, on-chain trading, and cross-
 - **Blockchain**: Solidity (Foundry, Hardhat), Solana (Rust), Hyperledger Fabric
 - **Backend Frameworks**: NestJS, Next.js, Fastify, Django, Gin, Fiber, Fx
 - **Infrastructure**: AWS, GCP, Docker, Kubernetes, PostgreSQL, MySQL, Kafka, Redis, Vercel
-- **AI Tooling**: Claude Code, Codex, MCP servers, agent skills, trigger evals, guardrail hooks, human-in-the-loop pipelines
+- **AI Tooling**: Claude Code, Codex, MCP servers, agent skills, skill trigger evals, guardrail hooks, human-in-the-loop pipelines
 
 ---
 
@@ -39,7 +39,7 @@ _Tech Stack: TypeScript, Next.js, PostgreSQL, Solidity_
 
 - **Ran the Q402 builder workshop on agent payments (Mantle × Quack AI, Aug 2026)**: built the operations site, pay-lab v1, for a workshop where builders connected their AI agents to Q402 over MCP and paid on Mantle mainnet from chat with no wallet app or gas. 42 builders made 488 mainnet payments in three hours
 
-- **Designed, built, and deployed the Korea team's content operations pipeline**: schedulers collect Mantle's English X posts, translate them into Korean and rewrite them per channel; it began with a person approving each stage and automated collection, translation drafts and channel rewrites in turn. The Korean official account has published through it since July 2026 and still does
+- **Designed, built, and deployed the Korea team's content operations pipeline**: schedulers collect Mantle's English X posts, translate them into Korean and rewrite them per channel; it began with a person running each stage by hand and automated collection, translation drafts and channel rewrites in turn. The Korean official account has published through it since July 2026 and still does
 
 - **Ran the Korean official account**: 489 posts and 278K impressions in total over Apr-Sep 2026, with likes, reposts, replies, and quotes at 1.06% of impressions, 1.6× the global account's 0.66% over the same period
 
