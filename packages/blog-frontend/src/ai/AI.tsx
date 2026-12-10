@@ -143,7 +143,7 @@ const AI: Component = (): JSX.Element => {
                   channel standard but left the pass rate unchanged
                 </li>
                 <li>
-                  <strong>Page images</strong>: giving the translator the page
+                  <strong>Webcomic art</strong>: giving the translator the page
                   image raised the webcomic pass rate from 75.8-78.3% to
                   94.2-96.7%, and giving it to the judge doubled the share of
                   lines altered to contradict the art that it caught, from 22.5%
