@@ -79,4 +79,4 @@ Every folder down to three levels and the non-standard root files. Paths are cou
 
 ## License
 
-This repository is public for reading. All rights reserved by Kyle Park.
+This repository is public for reading. All rights reserved by Kyle Park, except the files listed in [REUSE.toml](REUSE.toml), which keep their own licences (the Pepper&Carrot panel on the AI page is CC-BY-4.0, by David Revoy).

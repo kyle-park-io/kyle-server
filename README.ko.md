@@ -79,4 +79,4 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 
 ## 라이선스
 
-읽기 위해 공개한 리포지토리다. 모든 권리는 Kyle Park에게 있다.
+읽기 위해 공개한 리포지토리다. 모든 권리는 Kyle Park에게 있다. 다만 [REUSE.toml](REUSE.toml)에 적은 파일은 그 파일의 라이선스를 따른다(AI 페이지의 Pepper&Carrot 컷은 David Revoy의 CC-BY-4.0).

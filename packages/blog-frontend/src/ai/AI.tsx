@@ -1,5 +1,7 @@
 import { type Component, type JSX } from 'solid-js';
 import { For } from 'solid-js';
+// images
+import InvitationPanel from '@public/ai/pepper-carrot-e08p02-invitation.webp';
 // styles
 import './AI.css';
 
@@ -154,6 +156,31 @@ const AI: Component = (): JSX.Element => {
                   and steps but cannot decide whether a single post needs review
                 </li>
               </ul>
+              <figure class="ai-work__figure">
+                <img
+                  src={InvitationPanel}
+                  alt="The cat Carrot holds a sealed envelope labelled Invitation while the witch Pepper writes with a quill"
+                  width="848"
+                  height="280"
+                  loading="lazy"
+                  class="ai-work__figure-img"
+                />
+                <figcaption class="ai-work__caption">
+                  <span class="ai-work__caption-text">
+                    One of the lines altered to contradict the art. The official
+                    Korean edition labels this envelope 초대장 (invitation); the
+                    test changed it to 초대 엽서 (invitation postcard), which
+                    reads as a correct translation of the English word alone.
+                    Judging the lines alone, Claude Sonnet 5.5 did not mark it
+                    as a major or critical error; given the page image, it did.
+                  </span>
+                  <span class="ai-work__credit">
+                    Pepper&amp;Carrot episode 8, page 2, second panel (cropped),
+                    by David Revoy, CC BY 4.0. Korean edition by Jihoon Kim and
+                    Shikamaru “initbar” Yamamoto.
+                  </span>
+                </figcaption>
+              </figure>
               <div class="ai-work__links">
                 <a
                   href="https://github.com/kyle-park-io/en-ko-mt-llm-judge"
