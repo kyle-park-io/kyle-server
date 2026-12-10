@@ -97,7 +97,7 @@ _기술 스택: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka
 **en-ko-mt-llm-judge**: 영한 번역 엔진 비교에 LLM 판정을 쓸 수 있는지 검증한 개인 연구 | _Python, COMET, Claude_ \
 리포지토리: https://github.com/kyle-park-io/en-ko-mt-llm-judge
 
-- 판정 모델에 웹코믹 페이지의 그림을 함께 주자 그림과 어긋난 대사를 잡은 비율이 22.5%에서 45.0%로 두 배
+- 판정 모델에 웹코믹 페이지 그림을 함께 넣어 그림과 어긋난 번역 대사의 탐지율을 22.5%에서 45.0%로 향상
 
 **skills**: Claude Code·Codex 에이전트 스킬 마켓플레이스와 가드레일 훅 | _에이전트 스킬, Python, Bash_
 

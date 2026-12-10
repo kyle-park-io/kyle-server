@@ -145,9 +145,9 @@ const AI: Component = (): JSX.Element => {
                 <li>
                   <strong>Webcomic art</strong>: giving the translator the page
                   image raised the webcomic pass rate from 75.8-78.3% to
-                  94.2-96.7%, and giving it to the judge doubled the share of
-                  lines altered to contradict the art that it caught, from 22.5%
-                  to 45.0%. Both pointed the same way from Korean into English
+                  94.2-96.7%, and giving it to the judge raised its detection
+                  rate for lines altered to contradict the art from 22.5% to
+                  45.0%. Both pointed the same way from Korean into English
                 </li>
                 <li>
                   <strong>Against human review</strong>: the judge did not
