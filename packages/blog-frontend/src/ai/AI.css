@@ -315,6 +315,43 @@
 }
 
 /* ============================================
+   Work figure: one webcomic panel under the list
+   Values follow the DevRel figure (6px radius, card-border outline, 12px
+   caption in the card's muted text) so the two pages read as one site.
+   ============================================ */
+.ai-work__figure {
+  margin: 4px 0 16px 0;
+}
+
+.ai-work__figure-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--ai-color-card-border);
+}
+
+.ai-work__caption {
+  font-family: var(--ai-font-sans);
+  margin-top: 8px;
+}
+
+.ai-work__caption-text {
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ai-color-card-text);
+}
+
+.ai-work__credit {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ai-color-card-text-muted);
+  margin-top: 4px;
+}
+
+/* ============================================
    Photo Galleries
    ============================================ */
 
@@ -368,12 +405,10 @@
   .ai-work__title {
     font-size: 18px;
   }
-
 }
 
 @media (max-width: 480px) {
   .ai-metrics {
     grid-template-columns: 1fr;
   }
-
 }
