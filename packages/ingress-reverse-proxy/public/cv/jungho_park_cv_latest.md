@@ -68,7 +68,7 @@ _Tech Stack: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, M
 
 **Backend Engineer** | Aug 2022 - Sep 2022 (2 months)
 
-- **Government Research Project**: built the report intake and lookup API server for a project funded by Korea's IITP with Node.js and MariaDB
+- **Government Research Project**: built the API server where users file reports with a photo and a map location and admins search them, for a project funded by Korea's IITP, with Node.js and MariaDB
 
 ---
 
