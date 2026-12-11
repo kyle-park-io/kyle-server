@@ -80,7 +80,7 @@ _Tech Stack: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, M
 
 **Backend Engineer** | Aug 2022 - Sep 2022 (2 months)
 
-- **Government Research Project**: built the report intake and lookup REST API server for a project funded by Korea's IITP with Node.js, Express, and MariaDB
+- **Government Research Project**: built the REST API server where users file reports with a photo and a map location and admins search them, for a project funded by Korea's IITP, with Node.js, Express, and MariaDB
 
 ---
 
@@ -129,7 +129,7 @@ _Tech Stack: Python, PyTorch, Hugging Face Transformers, COMET, Claude, Qwen3-VL
 
 Repository and technical report: https://github.com/kyle-park-io/en-ko-mt-llm-judge
 
-- **Telling judge drift from engine differences**: Using the social posts mantle-kr-herald published to Mantle's Korean channels, tested whether an LLM judge that marks the type and severity of translation errors (GEMBA-MQM) can be used to compare engines. Judging the same translations on different days moved the pass rate by up to 32.3 percentage points and flipped the order of two Claude translations, so set a rule to read an engine difference only when the ranges of three same-day judgments do not overlap, which separated the open translation model opus-mt from Claude apart from judge drift
+- **Telling judge drift from engine differences**: Using the social posts mantle-kr-herald published to Mantle's Korean channels, tested whether an LLM judge that marks the type and severity of translation errors (GEMBA-MQM) can be used to compare engines. Judging the same translations on different days moved the pass rate (the share of translations with no critical or major error) by up to 32.3 percentage points and flipped the order of two Claude translations, so set a rule to read an engine difference only when the ranges of three same-day judgments do not overlap, which separated the open translation model opus-mt from Claude apart from judge drift
 - **Error estimation and rewriting**: Added a step in which Claude first finds the errors in its own translation and then rewrites it, raising the pass rate of Claude translations made from a single zero-shot instruction from between 72.2% and 76.7% to 84.2% in all three same-day judgments
 - **Checked against review records**: Compared the judgments with the pipeline's review records and set the rule that the LLM judge chooses engines and steps while a person decides whether a single post goes to review
 - **Translating and judging with the webcomic art**: On the webcomic Pepper&Carrot, which has an official Korean edition, giving the translator that page's artwork along with the lines raised the translation pass rate from between 75.8% and 78.3% to between 94.2% and 96.7%, and, with one line per page altered to contradict the art across 120 pages, giving the judge model the artwork as well raised the number of pages where it rated the altered line a major or critical error from 27 (22.5%) to 54 (45.0%). The effect held in the same direction for Korean-to-English, measured in December 2026 with Claude Opus 5.5 translations and Claude Sonnet 5.5 judgments
