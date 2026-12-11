@@ -84,13 +84,6 @@ _Tech Stack: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, M
 
 ---
 
-## EDUCATION & LANGUAGES
-
-- **Kyung Hee University, Seoul**: Bachelor of Engineering in Mechanical Engineering | Mar 2014 - Aug 2022
-- **English**: TOEIC Speaking 150/200, Intermediate High · **Korean**: Native
-
----
-
 ## SELECTED PROJECTS
 
 ### **mantle-kr-herald**: Mantle Korea Team's Human-in-the-Loop Content Pipeline
@@ -198,6 +191,13 @@ _Tech Stack: Rust (axum), TypeScript, React, Vite, SQLite, Tailscale_
 
 - **Catalog and job control**: Repos, external services, libraries, and scheduled jobs are written in the Backstage catalog format, and a Rust checker fails any push with missing fields. The portal accepts connections only over a Tailscale private network, gathers scheduled-job status from the muster instance running on each computer, and hands enable, disable, and run-now from the portal screen to that computer
 - **Agent token usage collection**: A collector reads the repo, tools, skills, and model of each request from Claude Code logs and sends them to the portal. Charged by the folder a session opened in, 81% of total cost landed on daily, the non-repo folder where sessions open each day; charged to the repo paths in the files and commands each request used, split evenly when a request touched several repos, daily's share fell to 1%. The collector runs as a separate OS user with only the log folders mounted read-only, so ~/.ssh is not visible, and its per-repo token totals add up to the ccusage total for the same logs. Measured in November 2026 on 31 days of laptop logs
+
+---
+
+## EDUCATION & LANGUAGES
+
+- **Kyung Hee University, Seoul**: Bachelor of Engineering in Mechanical Engineering | Mar 2014 - Aug 2022
+- **English**: TOEIC Speaking 150/200, Intermediate High · **Korean**: Native
 
 ---
 
