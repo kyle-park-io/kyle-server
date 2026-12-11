@@ -48,7 +48,7 @@ _기술 스택: TypeScript, Next.js, PostgreSQL, Solidity_
 ### **크로논랩스 주식회사**
 
 **트레이딩 시스템 백엔드 엔지니어** | 2025년 4월 - 2025년 11월 (8개월)\
-_기술 스택: Go (Fiber, Fx, gRPC), Python (Django), PostgreSQL, MongoDB, AWS (ECS, ECR, EC2, Parameter Store, KMS), Docker_
+_기술 스택: Go (Fiber, Fx, gRPC), Python (Django), PostgreSQL, MongoDB, AWS (ECS, ECR, EC2, KMS), Docker_
 
 - **CEX 거래소 간 차익거래 시스템 Rothchild**: Binance, Bybit, Bithumb, Upbit, 무기한 선물 DEX를 오가며 실거래로 운영한 팀의 Taker-Taker·Maker-Taker 차익거래 시스템에서 주문, 잔고, PnL 콘솔 백엔드를 담당. 공통 거래소 인터페이스에 주문 교체·조회와 재연결을 더해 8개 거래소에 Solana DEX를 더한 주문 연동을 맡고, 자산별로 한쪽만 체결되어 남은 포지션(Delta)을 합산해 잔고가 가장 많은 거래소에서 청산하는 Delta 관리 모듈과 실시간 PnL 대시보드 구현
 - **Solana DEX 온체인 트레이딩 봇**: 신규 페어 탐지, Back From The Dead, Fat LP 분석 알파 전략을 실행하는 Go 봇을 수집, 감시, 실행 서버로 나눠 설계. 홀더 분석 서비스 두 개가 따로 부르던 Solscan API를 호출 조정 서비스 하나로 모아 호출 한도를 한 곳에서 적용. Solana 메인넷에서 실주문으로 운영
@@ -61,21 +61,14 @@ _기술 스택: Go (Fiber, Fx, gRPC), Python (Django), PostgreSQL, MongoDB, AWS 
 _기술 스택: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, MySQL, AWS, Docker_
 
 - **크로스체인 브릿지 인프라**: 자사 L1 RIGO, Fabric 컨소시엄 체인 MDL, Ethereum을 잇는 다중 서명 검증형 브릿지를 팀과 함께 개발. 같은 이벤트는 거래 ID 기본 키로 건너뛰고 서버를 다시 시작하면 체인에 기록한 마지막 처리 블록부터 놓친 거래를 다시 읽는 Kafka 이벤트 파이프라인 구현. 기업 대상 B2B 시험으로 운영
-- **증권형 토큰 플랫폼 (ERC-1400)**: Hyperledger Fabric Go 체인코드로 파티션별 발행·이전·소각과 토큰 지갑을 설계·구현해 기업들과의 PoC 시험에 사용
-- **Hyperledger Fabric 네트워크 구성 자동화**: 조직, 채널, orderer 수가 다른 Fabric 네트워크를 인증서 발급부터 체인코드 배포까지 스크립트 하나로 띄우게 자동화해 팀이 Fabric 네트워크를 띄울 때 사용
+- **증권형 토큰 플랫폼 (ERC-1400)**: Fabric Go 체인코드로 파티션별 발행·이전·소각과 지갑을 설계·구현해 기업 PoC에 사용
+- **Hyperledger Fabric 네트워크 구성 자동화**: 조직, 채널, orderer 수가 다른 Fabric 네트워크를 스크립트 하나로 띄우게 자동화해 팀이 Fabric 네트워크를 띄울 때 사용
 
 ### **BF Labs 주식회사**
 
 **백엔드 엔지니어** | 2022년 8월 - 2022년 9월 (2개월)
 
-- **정부 연구 프로젝트**: IITP(정보통신기획평가원) 지원 과제의 신고 접수·조회 REST API 서버를 Node.js, Express, MariaDB로 개발
-
----
-
-## 학력 및 언어
-
-- **경희대학교**: 기계공학과 공학사 | 2014년 3월 - 2022년 8월
-- **영어**: TOEIC Speaking 150/200, Intermediate High · **한국어**: 원어민
+- **정부 연구 프로젝트**: IITP(정보통신기획평가원) 지원 과제의 신고 접수·조회 API 서버를 Node.js, MariaDB로 개발
 
 ---
 
@@ -102,6 +95,13 @@ _기술 스택: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka
 **skills**: Claude Code·Codex 에이전트 스킬 마켓플레이스와 가드레일 훅 | _에이전트 스킬, Python, Bash_
 
 - 원본 하나에서 Claude Code와 Codex의 플러그인 매니페스트를 생성하고 전역 지시를 두 에이전트에 설치해, 두 에이전트가 같은 스킬과 지시로 일하게 하는 마켓플레이스. PreToolUse 훅으로 서브에이전트 중첩과 .env 비밀값 출력을 차단
+
+---
+
+## 학력 및 언어
+
+- **경희대학교**: 기계공학과 공학사 | 2014년 3월 - 2022년 8월
+- **영어**: TOEIC Speaking 150/200, Intermediate High · **한국어**: 원어민
 
 ---
 

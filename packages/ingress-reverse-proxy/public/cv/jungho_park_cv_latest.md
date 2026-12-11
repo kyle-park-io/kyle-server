@@ -48,7 +48,7 @@ _Tech Stack: TypeScript, Next.js, PostgreSQL, Solidity_
 ### **Kronon Labs Co., Ltd.**
 
 **Trading System Backend Engineer** | Apr 2025 - Nov 2025 (8 months)\
-_Tech Stack: Go (Fiber, Fx, gRPC), Python (Django), PostgreSQL, MongoDB, AWS (ECS, ECR, EC2, Parameter Store, KMS), Docker_
+_Tech Stack: Go (Fiber, Fx, gRPC), Python (Django), PostgreSQL, MongoDB, AWS (ECS, ECR, EC2, KMS), Docker_
 
 - **CEX Cross-Exchange Arbitrage System (Rothchild)**: owned the console backend for orders, balances, and PnL in the team's Taker-Taker and Maker-Taker arbitrage system, traded live across Binance, Bybit, Bithumb, Upbit, and perpetual DEXs. Added order replacement, lookup, and reconnection to the shared exchange interface to connect orders on 8 exchanges plus Solana DEX, and built a delta manager that clears each asset's one-sided fills on the exchange holding the largest balance and a real-time PnL dashboard
 - **Solana DEX On-Chain Trading Bots**: designed Go bots running the New Pair Detection, Back From The Dead, and Fat LP Analysis alpha strategies as separate collector, listener, and executor servers. Moved the two holder-analysis services' direct Solscan calls behind one call-coordination service that enforces the rate limit in one place. Ran with live orders on Solana mainnet
@@ -62,20 +62,13 @@ _Tech Stack: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, M
 
 - **Cross-Chain Bridge Infrastructure**: with the team, a multisig-verified bridge linking the company L1 RIGO, the Fabric consortium chain MDL, and Ethereum. Built the Kafka event pipeline that skips redelivered events on the transaction-ID primary key and, after a restart, rereads missed transfers from the last processed block recorded on chain. Ran in B2B trials with businesses
 - **Security Token Platform (ERC-1400)**: designed and built a Go chaincode on Hyperledger Fabric for partition-based issue, transfer, and redeem, and token wallets, used in PoC trials with companies
-- **Hyperledger Fabric Network Automation**: automated bringing up Fabric networks with different organization, channel, and orderer counts in one script, from certificate enrollment to chaincode deployment; the team used it to bring up its Fabric networks
+- **Hyperledger Fabric Network Automation**: automated bringing up Fabric networks with different organization, channel, and orderer counts in one script; the team used it to bring up its Fabric networks
 
 ### **BF Labs Inc.**
 
 **Backend Engineer** | Aug 2022 - Sep 2022 (2 months)
 
-- **Government Research Project**: built the report intake and lookup REST API server for a project funded by Korea's IITP with Node.js, Express, and MariaDB
-
----
-
-## EDUCATION & LANGUAGES
-
-- **Kyung Hee University, Seoul**: Bachelor of Engineering in Mechanical Engineering | Mar 2014 - Aug 2022
-- **English**: TOEIC Speaking 150/200, Intermediate High · **Korean**: Native
+- **Government Research Project**: built the report intake and lookup API server for a project funded by Korea's IITP with Node.js and MariaDB
 
 ---
 
@@ -101,6 +94,13 @@ _Tech Stack: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, M
 **skills**: Agent Skill Marketplace and Guardrail Hooks for Claude Code and Codex | _Agent skills, Python, Bash_
 
 - Marketplace that generates Claude Code and Codex plugin manifests and installs one global instruction file for both agents from one source, so both work with the same skills and instructions. PreToolUse hooks block nested subagents and .env secret output
+
+---
+
+## EDUCATION & LANGUAGES
+
+- **Kyung Hee University, Seoul**: Bachelor of Engineering in Mechanical Engineering | Mar 2014 - Aug 2022
+- **English**: TOEIC Speaking 150/200, Intermediate High · **Korean**: Native
 
 ---
 
