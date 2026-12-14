@@ -315,8 +315,8 @@ const DevRel: Component = (): JSX.Element => {
                   a translation memory of paired official English and Korean
                   posts adds precedents with overlapping tags, and weekly
                   glossary mining from human edits drops one-off corrections the
-                  Korean account never uses. The 178-term glossary feeds the
-                  prompt and a term check
+                  Korean account never uses. The glossary feeds the prompt and a
+                  term check
                 </li>
                 <li>
                   <strong>Repurposing and multi-channel delivery</strong>: one
