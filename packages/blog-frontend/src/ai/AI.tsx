@@ -45,9 +45,9 @@ const metrics: Metric[] = [
     note: 'Share of 120 webcomic pages where the judge caught the one line altered to contradict the art, without and with the page image',
   },
   {
-    value: '178',
-    label: 'Glossary terms',
-    note: 'Feed the translation prompt and a term check in production',
+    value: '81% → 1%',
+    label: 'Agent cost booked outside repositories',
+    note: 'Share of Claude Code cost landing on one everyday folder, before and after charging each request to the repositories it touched',
   },
 ];
 
@@ -215,8 +215,8 @@ const AI: Component = (): JSX.Element => {
                   <strong>Context from past approvals</strong>: approved
                   translations become few-shot examples, a translation memory of
                   paired official English and Korean posts adds precedents with
-                  overlapping tags, and a 178-term glossary feeds the prompt and
-                  a term check
+                  overlapping tags, and a glossary feeds the prompt and a term
+                  check
                 </li>
                 <li>
                   <strong>Glossary from human edits</strong>: weekly mining of
