@@ -89,7 +89,7 @@ _Tech Stack: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, M
 
 **en-ko-mt-llm-judge**: Personal Research Testing an LLM Judge for Comparing English-to-Korean MT Engines | _Python, COMET, Claude_ · Repository: https://github.com/kyle-park-io/en-ko-mt-llm-judge
 
-- Altered one line per page across 120 webcomic pages to contradict the art; giving the judge the page's artwork raised the share of pages where it caught the altered line from 22.5% to 45.0%
+- Altered one line per page across 120 webcomic pages to contradict the art; the pages where the judge rated the altered line an MQM Major error or worse rose from 27 of 120 (22.5%) with the lines alone to 54 (45.0%) with the page's artwork, not counting pages where it also flagged the same line in the official translation
 
 **skills**: Agent Skill Marketplace and Guardrail Hooks for Claude Code and Codex | _Agent skills, Python, Bash_
 

@@ -90,7 +90,7 @@ _기술 스택: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka
 **en-ko-mt-llm-judge**: 영한 번역 엔진 비교에 LLM 판정을 쓸 수 있는지 검증한 개인 연구 | _Python, COMET, Claude_ \
 리포지토리: https://github.com/kyle-park-io/en-ko-mt-llm-judge
 
-- 웹코믹 120페이지마다 Claude가 공식 한국어 번역의 대사 하나를 그림과 어긋나게 바꾸고, 판정 모델이 그 대사를 MQM 주요(Major) 오류 이상으로 매긴 페이지: 대사만 보고 판정 27페이지(22.5%), 페이지 그림과 함께 판정 54페이지(45.0%)
+- 웹코믹 120페이지에서 페이지마다 대사 하나를 그림과 어긋나게 바꾸고, 판정 모델이 바꾼 대사를 MQM 주요(Major) 오류 이상으로 잡아낸 페이지를 대사만 넣었을 때 120페이지 가운데 27페이지(22.5%)에서 페이지 그림을 함께 넣었을 때 54페이지(45.0%)로 향상. 공식 번역의 같은 대사에도 주요 오류 이상을 매긴 페이지는 잡아낸 페이지 수에서 제외
 
 **skills**: Claude Code·Codex 에이전트 스킬 마켓플레이스와 가드레일 훅 | _에이전트 스킬, Python, Bash_
 
