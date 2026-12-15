@@ -31,8 +31,10 @@ CV 정본(`packages/blog-frontend/public/cv/`)이나 경력 화면(`/devrel`, `/
 
    상세판이 기준이라, 이력서에 상세판에 없는 숫자가 있으면 실패한다.
 
-6. 화면을 고쳤으면 `packages/blog-frontend`에서 `npx tsc --noEmit`과 `npx prettier --check <고친 파일>`을 돌린다.
-7. 고친 파일만 경로로 올려 커밋하고, PR 을 열어 merge 한다.
+6. 화면을 고쳤으면 `packages/blog-frontend`에서 `npx tsc --noEmit`과 `npx prettier --check <고친 파일>`을 실행한다.
+7. 고친 파일만 경로로 올려 커밋한다.
+8. ingress 가 내보낼 CV 사본을 같은 브랜치에 넣는다. `cp -p packages/blog-frontend/public/cv/* packages/ingress-reverse-proxy/public/cv/`로 복사하고, 사본이 정본과 같은지 `cmp`로 본 뒤, 바뀐 사본만 경로로 올려 따로 커밋한다(`chore(ingress): copy the CV`). 사본을 정본과 같은 PR 에 넣어야 CI 를 한 번만 기다린다. 2026-12-15에는 정본 PR #192와 사본 PR #193을 따로 열어, 2분 걸리는 CI 를 두 번 기다렸다.
+9. PR 을 열고 CI 가 통과하면 merge 한다.
 
 ## 2. 이미지 만들고 내보내기
 
@@ -41,7 +43,7 @@ PDF 네 개는 ingress 이미지가 내보내고(`packages/ingress-reverse-proxy
 이 절은 yarn, docker, gcloud, kubectl이 있는 컴퓨터에서 한다. `command -v yarn docker gcloud kubectl`이 넷을 모두 찍는지 먼저 본다. 2026-11-10 WSL(`~/daily`)에는 넷 다 없어, `build.sh`가 화면 번들을 지운 뒤 yarn을 찾지 못하고 CV 사본만 복사했고 이미지는 올리지 못했다. 그 뒤로 `build.sh`는 yarn이 없으면 아무것도 지우지 않고 멈춘다.
 
 1. `git checkout main && git pull --ff-only`
-2. `bash scripts/build.sh`. 이 스크립트가 `packages/blog-frontend/public/`을 `packages/ingress-reverse-proxy/public/`으로 복사해 CV 사본 8개(이력서와 상세판의 md 와 PDF)가 바뀐다. 사본만 담은 PR(`chore(ingress): copy the CV from PR #<번호>`)을 열어 merge 하고 main 을 다시 받는다. 사본이 정본과 같은지는 `cmp`로 본다.
+2. `bash scripts/build.sh`. 이 스크립트가 화면 번들을 만들고 `packages/blog-frontend/public/`을 `packages/ingress-reverse-proxy/public/`으로 복사한다. 1절 8번대로 사본을 정본 PR 에 넣었으면 `git status --short`에 바뀐 사본이 없다. 바뀐 사본이 있으면(1절 8번을 건너뛰었거나 CV 밖의 public 파일을 고쳤으면) 사본만 담은 PR(`chore(ingress): copy the CV from PR #<번호>`)을 열어 merge 하고 main 을 다시 받는다.
 3. 지금 버전을 읽고 다음 패치 버전을 고른다.
 
    ```
