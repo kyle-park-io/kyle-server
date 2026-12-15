@@ -41,8 +41,8 @@ const metrics: Metric[] = [
   },
   {
     value: '22.5% → 45.0%',
-    label: 'Art-contradicting lines caught',
-    note: 'Share of 120 webcomic pages where the judge caught the one line altered to contradict the art, without and with the page image',
+    label: 'Detection of art-contradicting lines',
+    note: 'Detection rate over 120 webcomic pages for the one line altered to contradict the art, without and with the page image; a page counts only when the judge left the same line in the official translation unflagged',
   },
   {
     value: '81% → 1%',
@@ -146,8 +146,10 @@ const AI: Component = (): JSX.Element => {
                   <strong>Webcomic art</strong>: giving the translator the page
                   image raised the webcomic pass rate from 75.8-78.3% to
                   94.2-96.7%, and, with one line per page altered to contradict
-                  the art across 120 pages, giving it to the judge raised the
-                  share of pages where it caught that line from 22.5% to 45.0%.
+                  the art across 120 pages, giving it to the judge raised its
+                  detection rate for that line from 22.5% to 45.0%, counting a
+                  page only when the judge did not also flag the same line in
+                  the official translation.
                   Both pointed the same way from Korean into English
                 </li>
                 <li>
