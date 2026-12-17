@@ -523,7 +523,7 @@
  * sides shrink together.
  * -------------------------------------------------------------------------*/
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   .shell-main {
     padding: 24px 20px 48px;
   }
@@ -587,7 +587,7 @@
 
 /* After the 768px block on purpose: these are max-width queries, so at a
    phone width both match and the later rule wins. */
-@media (max-width: 480px) {
+@media (max-width: 575.98px) {
   .shell-main {
     padding: 20px 16px 40px;
   }
