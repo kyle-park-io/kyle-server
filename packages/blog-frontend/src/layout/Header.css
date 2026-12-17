@@ -312,7 +312,7 @@
 /* ============================================
    Responsive Design
    ============================================ */
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   .nyt-header__utility-bar {
     padding: 6px 16px;
     font-size: 10px;
@@ -347,7 +347,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 575.98px) {
   .nyt-header__utility-bar {
     padding: 4px 12px;
   }

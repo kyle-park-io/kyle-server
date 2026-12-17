@@ -203,7 +203,7 @@
 
 /* On a phone the utility bar is cramped and there is no hover to speak of;
    the card would cover the masthead it hangs from. */
-@media (max-width: 576px) {
+@media (max-width: 575.98px) {
   .presence__card {
     display: none;
   }

@@ -295,7 +295,7 @@
 }
 
 /* Below 1200 the rail collapses under the title. */
-@media (max-width: 1199px) {
+@media (max-width: 1199.98px) {
   .post-page {
     display: block;
   }

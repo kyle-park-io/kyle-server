@@ -58,7 +58,7 @@ const show = entries.length >= 3;
   // a phone never shows the panel open before this closes it. Unminified
   // (is:inline) and unconditional, so keep it terse; no-ops without a toc.
   const details = document.querySelector('.toc__details');
-  if (details && window.matchMedia('(max-width: 1199px)').matches) {
+  if (details && window.matchMedia('(max-width: 1199.98px)').matches) {
     details.open = false;
   }
 </script>
@@ -142,7 +142,7 @@ const show = entries.length >= 3;
     update();
 
     const details = document.querySelector<HTMLDetailsElement>('.toc__details');
-    const collapsed = () => window.matchMedia('(max-width: 1199px)').matches;
+    const collapsed = () => window.matchMedia('(max-width: 1199.98px)').matches;
     for (const link of links) {
       link.addEventListener('click', () => {
         if (details && collapsed()) details.open = false;

@@ -1,0 +1,11 @@
+# The jungho.dev single-page app (packages/blog-frontend) loads Bootstrap 5.3.3 and copies its container steps, so
+# these widths follow Bootstrap 5, not the kyle-design-systems set (768px, 1024px, 767.98px). The Astro blog
+# (packages/blog-site) mirrors the SPA's masthead, footer and body type at the same widths (__tests__/shell.test.ts).
+# Source: https://getbootstrap.com/docs/5.3/layout/breakpoints/
+575.98px Bootstrap 5 sm, max-width variant
+576px Bootstrap 5 sm
+991.98px Bootstrap 5 lg, max-width variant
+992px Bootstrap 5 lg
+1199.98px Bootstrap 5 xl, max-width variant
+1200px Bootstrap 5 xl
+1400px Bootstrap 5 xxl

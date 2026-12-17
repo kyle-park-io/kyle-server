@@ -254,7 +254,7 @@ test('a parser-blocking classic script closes the disclosure on narrow viewports
   );
   assert.match(
     match[2],
-    /window\.matchMedia\('\(max-width: 1199px\)'\)\.matches/,
+    /window\.matchMedia\('\(max-width: 1199.98px\)'\)\.matches/,
   );
   assert.match(
     match[2],
