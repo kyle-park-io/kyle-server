@@ -683,7 +683,7 @@ html[data-design='cobalt-trace'] body button:focus-visible {
   outline-offset: 2px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 575.98px) {
   html[data-design='cobalt-trace'] .featured-card {
     flex-direction: column-reverse !important;
     align-items: flex-start !important;
