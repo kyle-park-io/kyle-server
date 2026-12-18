@@ -62,7 +62,7 @@ _기술 스택: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka
 
 - **크로스체인 브릿지 인프라**: 자사 L1 RIGO, Fabric 컨소시엄 체인 MDL, Ethereum을 잇는 다중 서명 검증형 브릿지를 팀과 함께 개발. 같은 이벤트는 거래 ID 기본 키로 건너뛰고 서버를 다시 시작하면 체인에 기록한 마지막 처리 블록부터 놓친 거래를 다시 읽는 Kafka 이벤트 파이프라인 구현. 기업 대상 B2B 시험으로 운영
 - **증권형 토큰 플랫폼 (ERC-1400)**: Fabric Go 체인코드로 파티션별 발행·이전·소각과 지갑을 설계·구현해 기업 PoC에 사용
-- **Hyperledger Fabric 네트워크 구성 자동화**: 조직, 채널, orderer 수가 다른 Fabric 네트워크를 스크립트 하나로 구성하게 자동화해 팀이 Fabric 네트워크를 구성할 때 사용
+- **Hyperledger Fabric 네트워크 구성 자동화**: 조직, 채널, orderer 수가 다른 Fabric 네트워크의 인증서 발급부터 체인코드 커밋까지를 Bash 스크립트로 자동화해 팀이 Fabric 네트워크를 구성할 때 사용
 
 ### **BF Labs 주식회사**
 

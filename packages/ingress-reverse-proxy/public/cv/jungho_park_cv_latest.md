@@ -62,7 +62,7 @@ _Tech Stack: Go, TypeScript (NestJS), Solidity, Hyperledger Fabric 2.2, Kafka, M
 
 - **Cross-Chain Bridge Infrastructure**: with the team, a multisig-verified bridge linking the company L1 RIGO, the Fabric consortium chain MDL, and Ethereum. Built the Kafka event pipeline that skips redelivered events on the transaction-ID primary key and, after a restart, rereads missed transfers from the last processed block recorded on chain. Ran in B2B trials with businesses
 - **Security Token Platform (ERC-1400)**: designed and built a Go chaincode on Hyperledger Fabric for partition-based issue, transfer, and redeem, and token wallets, used in PoC trials with companies
-- **Hyperledger Fabric Network Automation**: automated bringing up Fabric networks with different organization, channel, and orderer counts in one script; the team used it to bring up its Fabric networks
+- **Hyperledger Fabric Network Automation**: Bash scripts that bring up Fabric networks with different organization, channel, and orderer counts; the team used them to bring up its Fabric networks
 
 ### **BF Labs Inc.**
 
