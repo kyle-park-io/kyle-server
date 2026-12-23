@@ -225,7 +225,7 @@ _Tech Stack: Rust (axum), TypeScript, React, Vite, SQLite, Tailscale_
   Link to the papers: https://github.com/orakle-7th-sda/conference-pdf
   - Stablecoin depeg survey covering CEX cases from 2018 to Feb 2026 and on-chain cases from 2022 to Feb 2026, by venue, magnitude, cause, and duration
   - Solana searcher/solver strategy design. Six strategy families for real-time depeg arbitrage on Jito bundles, Jupiter v6, and Helius WebSocket
-  - Built a Solana depeg searcher in Go that sorts each depeg into four causes (pool imbalance, fear depeg, structural collapse, liquidity drain), arbitrages recoverable depegs through Jito bundles, and never trades a structural collapse. It reads three USDC/USDT pools on Orca, Meteora, and Raydium over Helius WebSocket and compares them with Pyth oracle and Binance and Coinbase prices; to skip transient rebalances and thin pools, it classifies a deviation only when it exceeds 0.1% for over 2 seconds in a pool with at least $50,000 TVL\
+  - Built a Solana depeg searcher in Go that sorts each depeg into four causes (pool imbalance, fear depeg, structural collapse, liquidity drain), arbitrages only those caused by pool imbalance or liquidity drain through Jito bundles, and never trades a structural collapse. It reads three USDC/USDT pools on Orca, Meteora, and Raydium over Helius WebSocket and compares them with Pyth oracle and Binance and Coinbase prices; to skip transient rebalances and thin pools, it classifies a deviation only when it exceeds 0.1% for over 2 seconds in a pool with at least $50,000 TVL\
     Repository: https://github.com/orakle-7th-sda/defi-searcher
   - Plus a 17-category DeFi ecosystem taxonomy and a cross-category stablecoin map
 

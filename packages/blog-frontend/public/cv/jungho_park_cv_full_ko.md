@@ -225,7 +225,7 @@ _기술 스택: Rust (axum), TypeScript, React, Vite, SQLite, Tailscale_
   리서치 링크: https://github.com/orakle-7th-sda/conference-pdf
   - 2018년부터 2026년 2월까지의 CEX 사례와 2022년부터 2026년 2월까지의 온체인 사례를 모은 스테이블코인 디페그 조사. 거래소·프로토콜별 이탈 폭, 원인, 지속 시간
   - Solana 서처/솔버 전략 설계. Jito 번들·Jupiter v6·Helius WebSocket 기반 실시간 디페그 차익거래 6개 전략 계열
-  - 디페그를 원인 유형 4가지(풀 불균형, 공포 디페그, 구조적 붕괴, 유동성 고갈)로 갈라, 회복될 디페그는 Jito 번들로 차익거래하고 구조적 붕괴는 거래하지 않는 Solana 디페그 서처를 Go로 구현. Helius WebSocket으로 Orca, Meteora, Raydium의 USDC/USDT 풀 세 곳의 가격을 수신해 Pyth 오라클과 Binance, Coinbase 시세에 견주고, 잠깐의 재조정과 얕은 풀은 거르도록 TVL 5만 달러 이상 풀에서 0.1% 넘는 이탈이 2초 넘게 이어질 때만 분류\
+  - 디페그를 원인 유형 4가지(풀 불균형, 공포 디페그, 구조적 붕괴, 유동성 고갈)로 갈라, 풀 불균형과 유동성 고갈로 생긴 디페그만 Jito 번들로 차익거래하고 구조적 붕괴는 거래하지 않는 Solana 디페그 서처를 Go로 구현. Helius WebSocket으로 Orca, Meteora, Raydium의 USDC/USDT 풀 세 곳의 가격을 수신해 Pyth 오라클과 Binance, Coinbase 시세에 견주고, 잠깐의 재조정과 얕은 풀은 거르도록 TVL 5만 달러 이상 풀에서 0.1% 넘는 이탈이 2초 넘게 이어질 때만 분류\
     저장소: https://github.com/orakle-7th-sda/defi-searcher
   - 그 외 DeFi 생태계 17범주 택소노미, 범주별 스테이블코인 존재 형태 정리
 
