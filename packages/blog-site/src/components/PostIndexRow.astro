@@ -1,44 +1,61 @@
 ---
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { BASE } from '../config/site';
-import { formatDate, tagPath } from '../lib/i18n';
+import { formatDate } from '../lib/i18n';
+import { CATEGORY_LABEL } from '../lib/categories';
 import ViewCount from './ViewCount.astro';
 
 interface Props {
   post: CollectionEntry<'posts'>;
+  /** Near the top of the page, so its cover should not wait for a scroll. */
+  eager?: boolean;
 }
 
-const { post } = Astro.props;
-const iso = post.data.date.toISOString().slice(0, 10);
-const shown = formatDate(post.data.date, post.data.lang);
+const { post, eager = false } = Astro.props;
+const { cover, category, lang, tags, title, summary, date } = post.data;
+const iso = date.toISOString().slice(0, 10);
+const shown = formatDate(date, lang);
 ---
 
 <!--
-  The card's children are direct children of .post-row: the card is a flex
-  column and `.post-row__meta { margin-top: auto }` pins the meta line to the
-  bottom edge, which only works without an intervening wrapper.
+  One post per line with its cover at a fixed place on the right, so the eye
+  runs down one column of titles. The title's link covers the whole row
+  (list.css), which is why the cover is not a second link.
 
-  This used to open with an `01` / `02` counter. The index is not a sequence
-  -- it is a reverse-chronological list that renumbers itself every time a
-  post is published -- so the counter labelled nothing, and the home page has
-  no numbering to match.
+  Tags are in the page but not shown: search reads them, and a result that was
+  found by a tag shows that tag (PostList.astro).
 -->
-<article class="post-row">
+<article class:list={['post-row', !cover && 'post-row--plain']}>
+  {
+    category && (
+      <p class="post-row__category" data-category={category}>
+        {CATEGORY_LABEL[lang][category]}
+      </p>
+    )
+  }
   <h2 class="post-row__title">
-    <a href={`${BASE}/${post.id}`}>{post.data.title}</a>
+    <a href={`${BASE}/${post.id}`}>{title}</a>
   </h2>
-  <p class="post-row__summary">{post.data.summary}</p>
+  <p class="post-row__summary">{summary}</p>
   <div class="post-row__meta">
     <time datetime={iso}>{shown}</time>
-    <ul class="post-row__tags">
-      {
-        post.data.tags.map((tag) => (
-          <li>
-            <a href={tagPath(post.data.lang, tag)}>#{tag}</a>
-          </li>
-        ))
-      }
+    <ul class="post-row__tags" data-row-tags>
+      {tags.map((tag) => <li data-tag={tag} hidden>{`#${tag}`}</li>)}
     </ul>
-    <ViewCount slug={post.id} lang={post.data.lang} />
+    <ViewCount slug={post.id} lang={lang} />
   </div>
+  {
+    cover && (
+      <div class="post-row__cover">
+        <Image
+          src={cover}
+          alt=""
+          widths={[240, 480]}
+          sizes="(max-width: 575.98px) 112px, 240px"
+          loading={eager ? 'eager' : 'lazy'}
+        />
+      </div>
+    )
+  }
 </article>

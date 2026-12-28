@@ -30,29 +30,21 @@ const page = (dist: string, path: string): string => {
   return readFileSync(file, 'utf8');
 };
 const rows = (html: string): number =>
-  html.split('class="post-row"').length - 1;
+  html.split('class="post-list__item"').length - 1;
 
-test('the Korean list has a featured post, many rows and no empty notice', () => {
+test('the Korean list has covers, categories, a second page and no empty notice', () => {
   const html = page(full.dist, 'index.html');
-  assert.match(
-    html,
-    /data-featured/,
-    'the newest Korean post should have a cover',
-  );
-  assert.ok(
-    rows(html) >= 12,
-    `only ${rows(html)} rows: the list should scroll`,
-  );
+  assert.match(html, /class="post-row__cover"/, 'no row has a cover');
+  assert.match(html, /post-row--plain/, 'no row goes without a cover');
+  assert.match(html, /href="\/blog\?category=/, 'no category to choose');
+  assert.match(html, /href="\/blog\?page=2"/, 'no second page');
+  assert.ok(rows(html) >= 12, `only ${rows(html)} rows`);
   assert.doesNotMatch(html, /post-list__empty/);
 });
 
-test('the English list is a plain index', () => {
+test('the English list shows a post without a cover or a category', () => {
   const html = page(full.dist, 'en.html');
-  assert.doesNotMatch(
-    html,
-    /data-featured/,
-    'no English post should have a cover',
-  );
+  assert.doesNotMatch(html, /post-row__cover|post-row__category/);
   assert.ok(rows(html) >= 1);
 });
 

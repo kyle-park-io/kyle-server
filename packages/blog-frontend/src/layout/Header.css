@@ -367,7 +367,8 @@
   }
 
   .nyt-header__nav-list {
-    gap: 16px;
+    /* 16px from 390px up; at 320px eight items at 16px ran 7px past the screen. */
+    gap: min(16px, 4.2vw);
   }
 
   .nyt-header__nav-link {

@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
+import { CATEGORIES } from './lib/categories.ts';
 
 const posts = defineCollection({
   loader: glob({
@@ -27,6 +28,9 @@ const posts = defineCollection({
             'tags must be lowercase kebab-case',
           ),
       ),
+      // Optional here and required by the blog repo's own check, so a post
+      // written before 2026-12-29 still builds.
+      category: z.enum(CATEGORIES).optional(),
       cover: image().optional(),
       draft: z.boolean().default(false),
       lang: z.enum(['ko', 'en']).default('ko'),

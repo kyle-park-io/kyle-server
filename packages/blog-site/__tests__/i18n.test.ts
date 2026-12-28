@@ -48,11 +48,11 @@ test('copy matches the spec table', () => {
   assert.equal(COPY.en.listTitle, 'Blog (English) | jungho.dev');
   assert.equal(
     COPY.ko.listDescription,
-    '블록체인, 퀀트 시스템, 데브렐을 다룬 기술 글입니다.',
+    'AI, 블록체인, 퀀트, 개발을 다룬 기술 글입니다.',
   );
   assert.equal(
     COPY.en.listDescription,
-    'Technical writings on blockchain, quant systems, and developer relations.',
+    'Technical writing on blockchain and quant systems.',
   );
   assert.equal(COPY.ko.giscusLang, 'ko');
   assert.equal(COPY.en.giscusLang, 'en');

@@ -110,6 +110,10 @@ whether it was taken.
 
 Every URL the blog serves after this change, and what it lists.
 
+On 2026-12-29 the featured block and the tag bar were removed. Both lists and the tag pages now share one component,
+`PostList.astro`: one row per post with its cover, a search box, categories and numbered pages of ten. The rows below
+keep the 2026-11-18 wording.
+
 | URL                    | Content                                                                      |
 | ---------------------- | ---------------------------------------------------------------------------- |
 | `/blog`                | Korean list (`lang: ko`), featured block + rows, Korean UI                   |

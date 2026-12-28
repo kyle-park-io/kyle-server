@@ -4,6 +4,7 @@ date: 2024-09-05
 summary: 스키마와 목차 렌더링을 확인하기 위한 픽스처 글입니다.
 tags: [tooling, astro]
 lang: ko
+category: dev
 ---
 
 본문 첫 단락입니다.
