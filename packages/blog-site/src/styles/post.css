@@ -209,22 +209,35 @@
   color: var(--shell-muted);
 }
 
-/* What a row decides, in a word and a colour. The word carries the meaning. */
+/* What a row decides: a word, and a mark that is full, half or empty. Red and
+   amber words looked the same to a reader with red-green colour blindness. */
 .post__content .verdict {
   font-weight: 700;
+  color: var(--shell-fg);
   white-space: nowrap;
 }
 
-.post__content .verdict--yes {
-  color: var(--shell-positive);
+.post__content .verdict::before {
+  content: '';
+  display: inline-block;
+  box-sizing: border-box;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.4em;
+  border: 2px solid var(--shell-link);
+  border-radius: 50%;
 }
 
-.post__content .verdict--partly {
-  color: var(--shell-caution);
+.post__content .verdict--yes::before {
+  background: var(--shell-link);
 }
 
-.post__content .verdict--no {
-  color: var(--shell-negative);
+.post__content .verdict--partly::before {
+  background: linear-gradient(90deg, var(--shell-link) 50%, transparent 50%);
+}
+
+.post__content .verdict--no::before {
+  border-color: var(--shell-muted);
 }
 
 .heading-anchor {

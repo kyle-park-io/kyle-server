@@ -12,12 +12,9 @@
   --shell-fg-soft: #333333;
   --shell-rule: #e2e2e2;
   --shell-accent: #567b95;
-  /* Links inside body text: the accent, dark enough to read at 17px (6.8:1). */
-  --shell-link: #2f5f80;
-  /* Outcome words in a table, all above 4.5:1 on white and on --shell-surface. */
-  --shell-positive: #1f7a4d;
-  --shell-caution: #8a5a00;
-  --shell-negative: #b3261e;
+  /* The one colour inside a post: links, outcome marks and the emphasised data
+     in charts. The accent's hue, dark enough for body text (6.3:1 on white). */
+  --shell-link: #1a6496;
   /* Card fill. The SPA calls it --home-color-gray-light; every card on the
      home page sits on it, so the blog's cards must too. */
   --shell-surface: #f7f7f7;
