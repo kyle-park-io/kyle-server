@@ -6,6 +6,8 @@ var assetsForProd = map[string]*Asset{
 	"/robots.txt":  {contentType: "text/plain", dataPath: "/app/public/root/robots.txt"},
 	"/sitemap.xml": {contentType: "text/xml", dataPath: "/app/public/root/sitemap.xml"},
 	"/ads.txt":     {contentType: "text/plain", dataPath: "/app/public/root/ads.txt"},
+	// site ownership for Google Search Console; Google rechecks it, so keep it
+	"/google9f62a9c82acabd69.html": {contentType: "text/html", dataPath: "/app/public/root/google9f62a9c82acabd69.html"},
 	// well-known (RFC 9116)
 	"/.well-known/security.txt": {contentType: "text/plain", dataPath: "/app/public/root/security.txt"},
 	// svg
