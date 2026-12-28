@@ -21,24 +21,33 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
 /**
- * Slugs whose frontmatter says `archived: true`. Their old address only
- * forwards to /blog/archive/<slug>, and that copy is noindex, so neither
- * belongs in the sitemap. Read from disk because the sitemap integration runs
- * outside the content layer.
+ * What the sitemap needs from each post's frontmatter. Read from disk because
+ * the sitemap integration runs outside the content layer.
+ *
+ * - archived: the old address only forwards to /blog/archive/<slug>, and that
+ *   copy is noindex, so neither belongs in the sitemap.
+ * - changed: `updated`, or `date` when the post was never revised.
  */
-function archivedSlugs(): Set<string> {
+function readPosts() {
   const dir = fileURLToPath(new URL('./src/data/posts', import.meta.url));
-  const slugs = new Set<string>();
-  if (!existsSync(dir)) return slugs;
+  const archived = new Set<string>();
+  const changed = new Map<string, string>();
+  if (!existsSync(dir)) return { archived, changed };
   for (const slug of readdirSync(dir)) {
     const file = join(dir, slug, 'index.md');
     if (!existsSync(file)) continue;
     const head = readFileSync(file, 'utf8').split('\n---', 2)[0];
-    if (/^archived:\s*true\s*$/m.test(head)) slugs.add(slug);
+    if (/^archived:\s*true\s*$/m.test(head)) archived.add(slug);
+    const day = (key: string) =>
+      head.match(
+        new RegExp(`^${key}:\\s*['"]?(\\d{4}-\\d{2}-\\d{2})`, 'm'),
+      )?.[1];
+    const last = day('updated') ?? day('date');
+    if (last) changed.set(slug, last);
   }
-  return slugs;
+  return { archived, changed };
 }
-const ARCHIVED = archivedSlugs();
+const { archived: ARCHIVED, changed: CHANGED } = readPosts();
 
 /** The slice of hast this wrapper touches; the full types live in @types/hast. */
 interface HastNode {
@@ -74,7 +83,10 @@ export default defineConfig({
       // link. Strip a trailing slash from every entry so the sitemap
       // always matches the canonical form.
       serialize(item) {
-        return { ...item, url: item.url.replace(/\/+$/, '') };
+        const url = item.url.replace(/\/+$/, '');
+        const slug = new URL(url).pathname.slice('/blog/'.length);
+        const lastmod = CHANGED.get(slug);
+        return { ...item, url, ...(lastmod && { lastmod }) };
       },
     }),
   ],

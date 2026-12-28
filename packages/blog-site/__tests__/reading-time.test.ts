@@ -36,3 +36,19 @@ test('english code fences do not count', () => {
 test('korean stays the default', () => {
   assert.equal(readingMinutes('가'.repeat(501), 'ko'), 2);
 });
+
+test('link addresses, image syntax and html tags do not count', () => {
+  const url = 'https://example.com/' + 'a'.repeat(2000);
+  const md = `${'가'.repeat(400)} [${'나'.repeat(100)}](${url}) ![${'다'.repeat(900)}](${url}) <strong></strong>`;
+  assert.equal(readingMinutes(md), 1);
+  assert.equal(readingMinutes('가'.repeat(499) + `[나다](${url})`), 2);
+});
+
+test('bare urls do not count', () => {
+  assert.equal(
+    readingMinutes(
+      '가'.repeat(500) + ' https://example.com/' + 'a'.repeat(600),
+    ),
+    1,
+  );
+});

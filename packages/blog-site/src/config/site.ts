@@ -1,6 +1,7 @@
 export const SITE_URL = 'https://jungho.dev';
 export const BASE = '/blog';
 export const AUTHOR = 'Kyle Park';
+export const AUTHOR_PATH = '/profile';
 
 /* The site's name is the domain, which is what the home page's own <title>
    says. "Kyle Park | Blog" named a person and then a category, and read as a
