@@ -52,3 +52,22 @@ test('bare urls do not count', () => {
     1,
   );
 });
+
+test('markup a reader never sees is not counted', () => {
+  // 500 characters without the hashes, pipes, dashes, stars, backticks and
+  // backslash. Any of them counted would make it two minutes.
+  const h = '가'.repeat(100);
+  const md = [
+    `## ${h}`,
+    `| ${h} | **${h}** |`,
+    '| --- | ---: |',
+    `| \`${h}\` | *${'가'.repeat(97)}* |`,
+    '',
+    '- 1\\~2',
+  ].join('\n');
+  assert.equal(readingMinutes(md), 1);
+});
+
+test('hyphens and symbols inside the text are counted', () => {
+  assert.equal(readingMinutes(`${'가'.repeat(499)}-a`), 2);
+});
