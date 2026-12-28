@@ -2,11 +2,10 @@
 import { getCollection } from 'astro:content';
 import Shell from '../layouts/Shell.astro';
 import PostIndexRow from './PostIndexRow.astro';
-import TagBar from './TagBar.astro';
 import LangToggle from './LangToggle.astro';
-import { listed, tagCounts, postsWithTag, inLang } from '../lib/posts';
+import { listed, postsWithTag, inLang } from '../lib/posts';
 import { BASE, SITE_NAME } from '../config/site';
-import { COPY, tagPath, type Lang } from '../lib/i18n';
+import { COPY, listLinkPath, tagPath, type Lang } from '../lib/i18n';
 import '../styles/list.css';
 
 interface Props {
@@ -20,7 +19,6 @@ const all = inLang(
   lang,
 );
 const posts = postsWithTag(all, tag);
-const tags = tagCounts(all);
 // Two pages with one title read as duplicates to a search engine; the English
 // list page is marked the same way (COPY.en.listTitle).
 const title = lang === 'en' ? `#${tag} (English)` : `#${tag}`;
@@ -40,17 +38,26 @@ const description =
 >
   <div class="list-page">
     <header class="list-header">
-      <h1 class="list-header__title">#{tag}</h1>
-      <div class="list-header__aside">
+      <div>
+        <a class="list-header__back" href={listLinkPath(lang)}>
+          {COPY[lang].back}
+        </a>
+        <h1 class="list-header__title">#{tag}</h1>
         <p class="list-header__subtitle">{count}</p>
+      </div>
+      <div class="list-header__aside">
         <LangToggle lang={lang} />
       </div>
     </header>
 
-    <TagBar tags={tags} active={tag} lang={lang} />
-
-    <div class="post-list">
-      {posts.map((post) => <PostIndexRow post={post} />)}
-    </div>
+    <ul class="post-list">
+      {
+        posts.map((post, i) => (
+          <li class="post-list__item">
+            <PostIndexRow post={post} eager={i < 3} />
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </Shell>

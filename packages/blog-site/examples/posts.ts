@@ -11,11 +11,13 @@
  */
 
 import type { PostLike } from '../src/lib/posts.ts';
+import { CATEGORIES, type Category } from '../src/lib/categories.ts';
 
 /** The frontmatter src/content.config.ts accepts. */
 export type Frontmatter = PostLike['data'] & {
   summary: string;
   updated?: Date;
+  category?: Category;
   /** Relative to the post's folder; build.ts copies EXAMPLE_COVER there. */
   cover?: string;
   supersededBy?: string;
@@ -110,13 +112,14 @@ export function examplePosts(now: Date): ExamplePost[] {
     {
       slug: 'example-featured-post',
       shows:
-        'Korean list: featured block (newest post has a cover); post page: cover, updated date, table of contents, code and table scroll boxes',
+        'Korean list: a row with a cover; post page: cover, updated date, table of contents, code and table scroll boxes',
       data: {
         title: '예제 글: 표지가 있는 최신 글',
         date: ago(1),
         updated: ago(0),
         summary:
-          '목록 맨 위의 표지 블록, 목차, 코드 블록과 표를 보이려고 만든 예제 글입니다.',
+          '목록의 표지, 목차, 코드 블록과 표를 보이려고 만든 예제 글입니다.',
+        category: 'blockchain',
         tags: [TAGS[0], TAGS[2]],
         cover: `./${EXAMPLE_COVER}`,
         draft: false,
@@ -171,16 +174,17 @@ export function examplePosts(now: Date): ExamplePost[] {
     },
   ];
 
-  // Enough plain posts that the list scrolls and the tag bar counts differ.
+  // Enough plain posts for a second page and for categories of several posts.
   for (let i = 1; i <= 12; i += 1) {
     const n = String(i).padStart(2, '0');
     posts.push({
       slug: `example-post-${n}`,
-      shows: 'many posts in the Korean list and on tag pages',
+      shows: 'second page of the Korean list, categories and tag pages',
       data: {
         title: `예제 글 ${n}`,
         date: ago(3 + i * 9),
         summary: `목록을 채우려고 만든 ${i}번째 예제 글입니다.`,
+        category: CATEGORIES[i % CATEGORIES.length],
         tags: [TAGS[i % TAGS.length]],
         draft: false,
         lang: 'ko',
@@ -237,7 +241,7 @@ export function examplePosts(now: Date): ExamplePost[] {
     {
       slug: 'example-english-post',
       shows:
-        'English list without a featured block (newest English post has no cover); read count 1 (singular)',
+        'English list: a row without a cover or a category; read count 1 (singular)',
       data: {
         title: 'Example post: the newest English one',
         date: ago(2),
@@ -282,6 +286,7 @@ export function toMarkdown(post: ExamplePost): string {
     `date: ${day(d.date)}`,
     ...(d.updated !== undefined ? [`updated: ${day(d.updated)}`] : []),
     `summary: ${quote(d.summary)}`,
+    ...(d.category !== undefined ? [`category: ${d.category}`] : []),
     `tags: [${d.tags.join(', ')}]`,
     ...(d.cover !== undefined ? [`cover: ${d.cover}`] : []),
     ...(d.draft ? ['draft: true'] : []),

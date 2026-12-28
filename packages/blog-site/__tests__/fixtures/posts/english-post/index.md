@@ -4,6 +4,7 @@ date: 2025-01-02
 summary: An English fixture post.
 tags: [astro, english-only]
 lang: en
+category: quant
 ---
 
 Opening paragraph of the English fixture.

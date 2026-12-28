@@ -1,0 +1,348 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostIndexRow from './PostIndexRow.astro';
+import { COPY, listPath, type Lang } from '../lib/i18n';
+import { CATEGORY_LABEL, categoryCounts } from '../lib/categories';
+import {
+  PAGE_SIZE,
+  listSearch,
+  pageCount,
+  pageItems,
+  rangeText,
+} from '../lib/list-view';
+
+interface Props {
+  posts: Array<CollectionEntry<'posts'>>;
+  lang: Lang;
+}
+
+const { posts, lang } = Astro.props;
+const copy = COPY[lang].list;
+const path = listPath(lang);
+const categories = categoryCounts(posts);
+const pages = pageCount(posts.length);
+const pageLink = (page: number) =>
+  `${path}${listSearch({ category: '', q: '', page })}`;
+---
+
+{/* The script below reads its words from here, never from i18n.ts. */}
+<div
+  class="post-index"
+  data-post-index
+  data-range={JSON.stringify(copy.range)}
+  data-found={JSON.stringify(copy.found)}
+  data-go-to-page={copy.goToPage}
+  data-this-page={copy.thisPage}
+>
+  <div class="list-tools">
+    <nav class="list-filter" aria-label={copy.categories}>
+      <a href={path} data-category="" aria-current="true">
+        {copy.all}
+        <span class="list-filter__count">
+          {COPY[lang].postCount(posts.length)}
+        </span>
+      </a>
+      {
+        categories.map(({ category, count }) => (
+          <a href={`${path}?category=${category}`} data-category={category}>
+            {CATEGORY_LABEL[lang][category]}{' '}
+            <span class="list-filter__count">
+              {COPY[lang].postCount(count)}
+            </span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <form class="list-search" role="search" action={path} data-list-search>
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5"></circle>
+        <path d="m12.8 12.8 4.4 4.4"></path>
+      </svg>
+      <input
+        type="search"
+        name="q"
+        placeholder={copy.search}
+        aria-label={copy.search}
+        autocomplete="off"
+        enterkeyhint="search"
+      />
+      <button type="button" data-list-clear hidden>{copy.clear}</button>
+    </form>
+  </div>
+
+  <p
+    class="list-range"
+    data-list-range
+    role="status"
+    set:text={rangeText(copy.range, posts.length, 1)}
+  />
+
+  <ul class="post-list" data-list-rows>
+    {
+      posts.map((post, i) => (
+        <li
+          class="post-list__item"
+          data-item-category={post.data.category ?? ''}
+          hidden={i >= PAGE_SIZE}
+        >
+          <PostIndexRow post={post} eager={i < 3} />
+        </li>
+      ))
+    }
+  </ul>
+  {/* Only the script pages through the list; without it, show every row. */}
+  <noscript>
+    <style is:inline>
+      .post-list__item[hidden] {
+        display: block !important;
+      }
+    </style>
+  </noscript>
+
+  <div class="list-none" data-list-none hidden>
+    <p>{copy.none}</p>
+    <a href={path} data-category="">{copy.showAll}</a>
+  </div>
+
+  <nav class="pagination" aria-label={copy.pages} data-list-pages>
+    <span class="pagination__step" aria-disabled="true" data-step="-1">
+      {copy.previous}
+    </span>
+    <ol>
+      {
+        pageItems(1, pages).map((item) => (
+          <li>
+            {item === 'gap' ? (
+              <span class="pagination__gap">…</span>
+            ) : (
+              <a
+                href={pageLink(item)}
+                aria-current={item === 1 ? 'page' : undefined}
+                aria-label={(item === 1
+                  ? copy.thisPage
+                  : copy.goToPage
+                ).replace('{page}', String(item))}
+              >
+                {item}
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+    {
+      pages > 1 ? (
+        <a class="pagination__step" href={pageLink(2)} rel="next" data-step="1">
+          {copy.next}
+        </a>
+      ) : (
+        <span class="pagination__step" aria-disabled="true" data-step="1">
+          {copy.next}
+        </span>
+      )
+    }
+  </nav>
+</div>
+
+<script>
+  import {
+    listSearch,
+    matchedTags,
+    matches,
+    pageCount,
+    pageItems,
+    pageSlice,
+    rangeText,
+    readState,
+    type ListState,
+  } from '../lib/list-view';
+
+  const root = document.querySelector<HTMLElement>('[data-post-index]');
+  if (root) start(root);
+
+  function start(root: HTMLElement): void {
+    const find = <T extends HTMLElement>(selector: string): T =>
+      root.querySelector<T>(selector)!;
+    const input = find<HTMLInputElement>('input[name="q"]');
+    const clear = find('[data-list-clear]');
+    const range = find('[data-list-range]');
+    const none = find('[data-list-none]');
+    const nav = find('[data-list-pages]');
+    const filters = [
+      ...root.querySelectorAll<HTMLAnchorElement>('.list-filter a'),
+    ];
+    const known = filters.map((a) => a.dataset.category ?? '').filter(Boolean);
+
+    const rows = [
+      ...root.querySelectorAll<HTMLElement>('.post-list__item'),
+    ].map((el) => {
+      const text = (selector: string) =>
+        el.querySelector(selector)?.textContent ?? '';
+      const tags = [...el.querySelectorAll<HTMLElement>('[data-tag]')];
+      return {
+        el,
+        tags,
+        category: el.dataset.itemCategory ?? '',
+        text: [
+          text('.post-row__title'),
+          text('.post-row__summary'),
+          text('.post-row__category'),
+          ...tags.map((tag) => tag.dataset.tag),
+        ].join(' '),
+      };
+    });
+
+    let state: ListState = readState(location.search, known);
+    const hrefOf = (next: ListState) => location.pathname + listSearch(next);
+
+    const step = (by: number, pages: number): HTMLElement => {
+      const old = nav.querySelector<HTMLElement>(`[data-step="${by}"]`)!;
+      const page = state.page + by;
+      const open = page >= 1 && page <= pages;
+      const el = document.createElement(open ? 'a' : 'span');
+      el.className = old.className;
+      el.dataset.step = String(by);
+      el.textContent = old.textContent;
+      if (el instanceof HTMLAnchorElement) {
+        el.href = hrefOf({ ...state, page });
+        el.rel = by < 0 ? 'prev' : 'next';
+      } else {
+        el.setAttribute('aria-disabled', 'true');
+      }
+      old.replaceWith(el);
+      return el;
+    };
+
+    const draw = (): void => {
+      const found = rows.filter(
+        (row) =>
+          (!state.category || row.category === state.category) &&
+          matches(row.text, state.q),
+      );
+      const pages = pageCount(found.length);
+      state = { ...state, page: Math.min(state.page, pages) };
+      const shown = new Set(pageSlice(found, state.page));
+
+      for (const row of rows) {
+        row.el.hidden = !shown.has(row);
+        const names = row.tags.map((tag) => tag.dataset.tag ?? '');
+        const hit = matchedTags(names, state.q);
+        for (const tag of row.tags)
+          tag.hidden = !hit.includes(tag.dataset.tag ?? '');
+      }
+      for (const a of filters) {
+        const on = (a.dataset.category ?? '') === state.category;
+        if (on) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      }
+      const narrowed = Boolean(state.category || state.q);
+      const words = narrowed ? root.dataset.found : root.dataset.range;
+      range.textContent = rangeText(
+        JSON.parse(words ?? '{}'),
+        found.length,
+        state.page,
+      );
+      clear.hidden = !input.value;
+      none.hidden = found.length > 0;
+      nav.hidden = found.length === 0;
+
+      step(-1, pages);
+      step(1, pages);
+      nav.querySelector('ol')!.replaceChildren(
+        ...pageItems(state.page, pages).map((item) => {
+          const li = document.createElement('li');
+          if (item === 'gap') {
+            const gap = document.createElement('span');
+            gap.className = 'pagination__gap';
+            gap.textContent = '…';
+            li.append(gap);
+            return li;
+          }
+          const a = document.createElement('a');
+          const here = item === state.page;
+          a.href = hrefOf({ ...state, page: item });
+          a.textContent = String(item);
+          if (here) a.setAttribute('aria-current', 'page');
+          a.setAttribute(
+            'aria-label',
+            (
+              (here ? root.dataset.thisPage : root.dataset.goToPage) ?? ''
+            ).replace('{page}', String(item)),
+          );
+          li.append(a);
+          return li;
+        }),
+      );
+    };
+
+    /** A choice is a step the back button undoes; typing is not. */
+    const go = (next: ListState, how: 'push' | 'replace'): void => {
+      state = next;
+      draw();
+      const url = hrefOf(state);
+      if (url === location.pathname + location.search) return;
+      if (how === 'push') history.pushState(null, '', url);
+      else history.replaceState(null, '', url);
+    };
+
+    root.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      if (target.closest('[data-list-clear]')) {
+        input.value = '';
+        go({ ...state, q: '', page: 1 }, 'push');
+        input.focus();
+        return;
+      }
+      const a = target.closest<HTMLAnchorElement>(
+        'a[data-category], [data-list-pages] a',
+      );
+      // Leave new-tab and new-window clicks to the browser.
+      if (
+        !a ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      event.preventDefault();
+      if (a.closest('[data-list-pages]')) {
+        const next = readState(new URL(a.href).search, known);
+        go({ ...state, page: next.page }, 'push');
+        // The pressed link was redrawn, so focus moves to the line that says
+        // what is now shown, and the list starts at the top of the screen.
+        range.tabIndex = -1;
+        range.focus({ preventScroll: true });
+        root.scrollIntoView({ block: 'start' });
+        return;
+      }
+      const all = a.closest('[data-list-none]') !== null;
+      if (all) input.value = '';
+      go(
+        {
+          category: a.dataset.category ?? '',
+          q: all ? '' : state.q,
+          page: 1,
+        },
+        'push',
+      );
+      if (all) input.focus();
+    });
+
+    input.addEventListener('input', () =>
+      go({ ...state, q: input.value.trim(), page: 1 }, 'replace'),
+    );
+    find('[data-list-search]').addEventListener('submit', (event) =>
+      event.preventDefault(),
+    );
+    const restore = (): void => {
+      state = readState(location.search, known);
+      input.value = state.q;
+      draw();
+    };
+    window.addEventListener('popstate', restore);
+    restore();
+  }
+</script>

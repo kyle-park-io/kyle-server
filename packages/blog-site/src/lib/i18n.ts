@@ -8,6 +8,7 @@
  * stays free of `astro:*` imports.
  */
 
+import type { RangeCopy } from './list-view.ts';
 import { viewsLabel } from './views.ts';
 import { BASE, SITE_NAME } from '../config/site.ts';
 
@@ -43,7 +44,7 @@ export function togglePath(lang: Lang): string {
 
 /**
  * Where a link that names a list in its own words points: the back link
- * under a post, a tag bar's All, the 404 page's list button. The English
+ * under a post and over a tag page, the 404 page's list button. The English
  * list has an address that is never switched. The Korean list is /blog,
  * which sends a browser that asks only for English to /blog/en, so a
  * Korean reader with an English browser who clicks 「← 글 목록」 would land
@@ -87,6 +88,24 @@ export interface Copy {
   archivedSuffix: string;
   archivedNotice(date: string): string;
   newPost: string;
+  list: {
+    all: string;
+    categories: string;
+    search: string;
+    clear: string;
+    /** Nothing on one page: the chosen category already gives the count. */
+    range: RangeCopy;
+    /** The same line while a search or a category narrows the list. */
+    found: RangeCopy;
+    none: string;
+    showAll: string;
+    pages: string;
+    previous: string;
+    next: string;
+    /** `{page}` is the number. */
+    thisPage: string;
+    goToPage: string;
+  };
 }
 
 export const COPY: Record<Lang, Copy> = {
@@ -103,13 +122,31 @@ export const COPY: Record<Lang, Copy> = {
     postCount: (n) => `${n}편`,
     views: (n) => viewsLabel(n, 'ko') as string,
     listTitle: `Blog | ${SITE_NAME}`,
-    listDescription: '블록체인, 퀀트 시스템, 데브렐을 다룬 기술 글입니다.',
+    listDescription: 'AI, 블록체인, 퀀트, 개발을 다룬 기술 글입니다.',
     giscusLang: 'ko',
     langNav: '언어',
     archivedSuffix: '(보관)',
     archivedNotice: (d) =>
       `보관한 글입니다. ${d}에 쓴 내용을 고치지 않고 그대로 두었고, 블로그 글 목록과 검색 엔진 결과에는 나오지 않습니다.`,
     newPost: '새로 쓴 글:',
+    list: {
+      all: '전체',
+      categories: '분류',
+      search: '글 검색',
+      clear: '검색어 지우기',
+      range: { one: '', many: '전체 {total}편 중 {from}~{to}' },
+      found: {
+        one: '찾은 글 {total}편',
+        many: '찾은 글 {total}편 중 {from}~{to}',
+      },
+      none: '맞는 글이 없습니다. 검색어를 줄이거나 다른 분류를 골라 보세요.',
+      showAll: '전체 글 보기',
+      pages: '페이지',
+      previous: '이전',
+      next: '다음',
+      thisPage: '{page} 번째 페이지',
+      goToPage: '{page} 번째 페이지로 이동',
+    },
   },
   en: {
     updated: (d) => `Updated ${d}`,
@@ -124,13 +161,30 @@ export const COPY: Record<Lang, Copy> = {
     postCount: (n) => `${n} ${n === 1 ? 'post' : 'posts'}`,
     views: (n) => viewsLabel(n, 'en') as string,
     listTitle: `Blog (English) | ${SITE_NAME}`,
-    listDescription:
-      'Technical writings on blockchain, quant systems, and developer relations.',
+    listDescription: 'Technical writing on blockchain and quant systems.',
     giscusLang: 'en',
     langNav: 'Language',
     archivedSuffix: '(archived)',
     archivedNotice: (d) =>
       `Archived post. Kept as written on ${d}; it is not in the blog list or in search results.`,
     newPost: 'New post:',
+    list: {
+      all: 'All',
+      categories: 'Categories',
+      search: 'Search posts',
+      clear: 'Clear search',
+      range: { one: '', many: 'Posts {from} to {to} of {total}' },
+      found: {
+        one: 'Matching posts: {total}',
+        many: 'Matching posts {from} to {to} of {total}',
+      },
+      none: 'No matching posts. Try fewer words or another category.',
+      showAll: 'Show all posts',
+      pages: 'Pages',
+      previous: 'Previous',
+      next: 'Next',
+      thisPage: 'Page {page}',
+      goToPage: 'Go to page {page}',
+    },
   },
 };

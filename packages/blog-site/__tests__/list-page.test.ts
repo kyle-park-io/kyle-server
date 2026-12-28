@@ -20,27 +20,58 @@ test('each row links to the extension-less post URL', () => {
   assert.match(html(), /href="\/blog\/hello-world"/);
 });
 
-test('rows carry summary, date and tags', () => {
+test('rows carry category, summary and date', () => {
   const page = html();
   assert.match(page, /스키마와 목차 렌더링을 확인하기 위한 픽스처 글입니다/);
   assert.match(page, /2024/);
-  assert.match(page, /href="\/blog\/tags\/tooling"/);
+  assert.match(
+    page,
+    /class="post-row__category" data-category="dev"[^>]*>개발</,
+  );
 });
 
-test('no featured block while no post has a cover', () => {
-  assert.ok(
-    !html().includes('data-featured'),
-    'featured block must not render',
-  );
+// Until 2026-12-29 only the newest post could show its cover, so a list whose
+// newest post had none showed no picture at all.
+test('every post with a cover shows it, whatever its place in the list', () => {
+  const rowOf = (slug: string) =>
+    html()
+      .split('<li class="post-list__item"')
+      .find((r) => r.includes(`href="/blog/${slug}"`)) ?? '';
+  assert.match(rowOf('second-post'), /class="post-row__cover"[\s\S]*?<img/);
+  assert.doesNotMatch(rowOf('hello-world'), /post-row__cover/);
+});
+
+test('search is on the page and works as a plain form', () => {
+  assert.match(html(), /<form[^>]*role="search"[^>]*action="\/blog"/);
+  assert.match(enHtml(), /<form[^>]*role="search"[^>]*action="\/blog\/en"/);
+  assert.match(html(), /<input[^>]*type="search"[^>]*name="q"/);
+  assert.match(html(), /aria-label="글 검색"/);
+});
+
+test('categories replace the row of every tag', () => {
+  const page = html();
+  assert.ok(!page.includes('tag-bar'), 'the tag bar is back');
+  assert.match(page, /href="\/blog\?category=dev"[^>]*>\s*개발/);
+  assert.match(page, /aria-current="true"[^>]*>\s*전체/);
+  assert.match(page, /<span class="list-filter__count">\d+편<\/span>/);
+  assert.match(enHtml(), /<span class="list-filter__count">\d+ posts?<\/span>/);
 });
 
 test('the RSS link is exposed on the list page', () => {
   assert.match(html(), /href="\/blog\/rss\.xml"/);
 });
 
-test('no pagination controls', () => {
+test('page numbers show even when one page holds every post', () => {
   const page = html();
-  assert.ok(!page.includes('«'), 'pagination was removed');
+  assert.match(page, /<nav class="pagination"[^>]*aria-label="페이지"/);
+  assert.match(page, /aria-current="page"[^>]*>1</);
+  // The chosen category already says how many posts there are.
+  assert.match(page, /data-list-range[^>]*>\s*<\/p>/);
+});
+
+test('without scripts every post is still on the page', () => {
+  // Rows past the first page are hidden for the script to page through.
+  assert.match(html(), /<noscript>[\s\S]*?post-list__item\[hidden\]/);
 });
 
 const enHtml = () => readFileSync(join(SERVE_ROOT, 'en.html'), 'utf8');
@@ -62,7 +93,6 @@ test('the english list holds only english posts', () => {
     page,
     /<link rel="canonical" href="https:\/\/jungho\.dev\/blog\/en"/,
   );
-  assert.match(page, /href="\/blog\/en\/tags\/astro"/);
   assert.match(page, /href="\/blog\/english-post"/);
   assert.match(page, /January 2, 2025/);
 });
@@ -70,7 +100,7 @@ test('the english list holds only english posts', () => {
 test('the korean list carries its own description', () => {
   assert.match(
     html(),
-    /<meta name="description" content="블록체인, 퀀트 시스템, 데브렐을 다룬 기술 글입니다\.">/,
+    /<meta name="description" content="AI, 블록체인, 퀀트, 개발을 다룬 기술 글입니다\.">/,
   );
 });
 
@@ -124,19 +154,17 @@ test('rows carry no EN badge', () => {
   assert.ok(!html().includes('post-row__lang'));
 });
 
-test('the english tag bar starts at the english list', () => {
+test('a tag page links back to the list of its language', () => {
+  const read = (file: string) => readFileSync(join(SERVE_ROOT, file), 'utf8');
   assert.match(
-    enHtml(),
-    /class="tag-bar__item tag-bar__item--active"[^>]*>\s*All/,
+    read('tags/astro.html'),
+    /class="list-header__back" href="\/blog\?lang=ko"/,
   );
-  assert.match(enHtml(), /href="\/blog\/en"[^>]*class="tag-bar__item/);
-});
-
-test('the korean tag bar starts at the korean list through the toggle', () => {
   assert.match(
-    readFileSync(join(SERVE_ROOT, 'tags', 'astro.html'), 'utf8'),
-    /href="\/blog\?lang=ko"[^>]*class="tag-bar__item/,
+    read('en/tags/astro.html'),
+    /class="list-header__back" href="\/blog\/en"/,
   );
+  assert.ok(!read('tags/astro.html').includes('tag-bar'));
 });
 
 test('list rows carry a pending view count that does not record', () => {
@@ -151,19 +179,6 @@ test('list rows carry a pending view count that does not record', () => {
   const recording = /<span class="views"[^>]*data-views-record/;
   assert.ok(!recording.test(html()));
   assert.ok(!recording.test(enHtml()));
-});
-
-test('a row puts its count after the tags', () => {
-  // Pushed to the right end of the meta line, the number sits flush right in
-  // its room, so the room's unused width is never a gap between two things.
-  const row = html()
-    .split('<article class="post-row"')
-    .find((r) => r.includes('data-views="second-post"'));
-  assert.ok(row, 'no row for second-post');
-  assert.ok(
-    row.indexOf('class="post-row__tags"') <
-      row.indexOf('<span class="views" data-views="second-post"'),
-  );
 });
 
 test('a tag page carries the same counts', () => {
@@ -193,14 +208,6 @@ test('the inlined view script carries no copy table', () => {
   assert.ok(!/목차|글 목록|읽기 진행률/.test(enHtml()));
 });
 
-test('a tag chip says its number counts posts', () => {
-  // A bare `#defi 2` left readers asking what the 2 was.
-  assert.match(html(), /<span class="tag-bar__count">\d+편<\/span>/);
-  assert.match(enHtml(), /<span class="tag-bar__count">\d+ posts?<\/span>/);
-  assert.ok(!/<span class="tag-bar__count">\d+<\/span>/.test(html()));
-  assert.ok(!/<span class="tag-bar__count">\d+<\/span>/.test(enHtml()));
-});
-
 // Google and Naver both report pages that share a title. The Korean and the
 // English page of one tag did until 2026-12-29.
 test('the two language pages of one tag have different titles', () => {
@@ -210,4 +217,14 @@ test('the two language pages of one tag have different titles', () => {
   const en = title('en/tags/astro.html');
   assert.ok(ko && en);
   assert.notEqual(ko, en);
+});
+
+test('a found tag stands next to the date, before the view count', () => {
+  // The count keeps room for five digits before it loads, so a tag after it
+  // stood 60px away from the date.
+  const row = html()
+    .split('<li class="post-list__item"')
+    .find((r) => r.includes('data-views="second-post"'));
+  assert.ok(row);
+  assert.ok(row.indexOf('post-row__tags') < row.indexOf('data-views='));
 });
