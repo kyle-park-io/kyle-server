@@ -50,7 +50,7 @@ const alternates = [
 
     {
       posts.length > 0 ? (
-        <PostList posts={posts} lang={lang} />
+        <PostList posts={posts} lang={lang} path={listPath(lang)} />
       ) : (
         <p class="post-list__empty">{copy.empty}</p>
       )

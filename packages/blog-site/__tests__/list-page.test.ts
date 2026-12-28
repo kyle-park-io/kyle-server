@@ -167,6 +167,16 @@ test('a tag page links back to the list of its language', () => {
   assert.ok(!read('tags/astro.html').includes('tag-bar'));
 });
 
+test('a tag page searches and pages its own posts, not the whole list', () => {
+  const page = readFileSync(join(SERVE_ROOT, 'tags', 'astro.html'), 'utf8');
+  assert.match(
+    page,
+    /<form[^>]*role="search"[^>]*action="\/blog\/tags\/astro"/,
+  );
+  assert.match(page, /class="pagination"/);
+  assert.match(page, /href="\/blog\/tags\/astro\?category=/);
+});
+
 test('list rows carry a pending view count that does not record', () => {
   assert.match(
     html(),

@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import PostIndexRow from './PostIndexRow.astro';
-import { COPY, listPath, type Lang } from '../lib/i18n';
+import { COPY, type Lang } from '../lib/i18n';
 import { CATEGORY_LABEL, categoryCounts } from '../lib/categories';
 import {
   PAGE_SIZE,
@@ -14,11 +14,12 @@ import {
 interface Props {
   posts: Array<CollectionEntry<'posts'>>;
   lang: Lang;
+  /** The page this list is on; its filters and page numbers stay there. */
+  path: string;
 }
 
-const { posts, lang } = Astro.props;
+const { posts, lang, path } = Astro.props;
 const copy = COPY[lang].list;
-const path = listPath(lang);
 const categories = categoryCounts(posts);
 const pages = pageCount(posts.length);
 const pageLink = (page: number) =>

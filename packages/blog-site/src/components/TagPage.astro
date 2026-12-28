@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Shell from '../layouts/Shell.astro';
-import PostIndexRow from './PostIndexRow.astro';
+import PostList from './PostList.astro';
 import LangToggle from './LangToggle.astro';
 import { listed, postsWithTag, inLang } from '../lib/posts';
 import { BASE, SITE_NAME } from '../config/site';
@@ -50,14 +50,6 @@ const description =
       </div>
     </header>
 
-    <ul class="post-list">
-      {
-        posts.map((post, i) => (
-          <li class="post-list__item">
-            <PostIndexRow post={post} eager={i < 3} />
-          </li>
-        ))
-      }
-    </ul>
+    <PostList posts={posts} lang={lang} path={tagPath(lang, tag)} />
   </div>
 </Shell>
