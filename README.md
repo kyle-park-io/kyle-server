@@ -6,6 +6,7 @@ The jungho.dev site (`packages/blog-frontend`, `packages/blog-backend`) and the 
 
 - Steps to edit and deploy the CV (in Korean): [`docs/cv-release.md`](docs/cv-release.md)
 - Token setup for purging the CV cache (in Korean): [`docs/setup/cloudflare-cache-purge.md`](docs/setup/cloudflare-cache-purge.md)
+- Search registration at Google and Naver, and the yearly Naver renewal (in Korean): [`docs/setup/search-registration.md`](docs/setup/search-registration.md)
 
 ## Run it locally with example data
 
@@ -27,7 +28,7 @@ Every folder down to three levels and the non-standard root files. Paths are cou
 | [`.husky/`](.husky/) | Git hook scripts: commit-msg runs commitlint, pre-commit runs prettier-format, the rest are empty |
 | [`docs/`](docs/) | Procedures and design records |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`decisions/`](docs/decisions/) | Decision records (MADR), one file per decision, named `NNNN-<title>.md` |
-| &nbsp;&nbsp;&nbsp;&nbsp;[`setup/`](docs/setup/) | One-time account and token setup (Cloudflare cache purge) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[`setup/`](docs/setup/) | One-time account and token setup (Cloudflare cache purge, search registration) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`superpowers/`](docs/superpowers/) | Plans and design specs written before each larger change |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`plans/`](docs/superpowers/plans/) | Implementation plans, one file per change, named `YYYY-MM-DD-<topic>.md` |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`specs/`](docs/superpowers/specs/) | Design specs behind those plans, named `YYYY-MM-DD-<topic>-design.md` |
