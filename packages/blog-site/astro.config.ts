@@ -19,6 +19,7 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { rehypeFigures } from './src/lib/figures.ts';
 
 /**
  * What the sitemap needs from each post's frontmatter. Read from disk because
@@ -120,6 +121,7 @@ export default defineConfig({
       ],
     },
     rehypePlugins: [
+      rehypeFigures,
       rehypeSlug,
       [
         rehypeAutolinkHeadings,

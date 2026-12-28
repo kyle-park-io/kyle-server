@@ -109,7 +109,9 @@
 .post__content {
   font-family: var(--shell-serif);
   font-size: 1.0625rem;
-  line-height: 1.85;
+  line-height: 1.75;
+  /* One step lighter than the headings and bold text, so those stand out. */
+  color: var(--shell-fg-soft);
   margin-top: 2rem;
   /* Bare URLs are ordinary in these posts and a GitHub blob link is longer
      than a phone is wide. Without this the longest one set the page's
@@ -118,10 +120,34 @@
   overflow-wrap: break-word;
 }
 
+/* Korean body text in one face. The serif stack drew the Latin and the digits
+   in Playfair and the Hangul in Pretendard, and Playfair's old-style figures
+   drop below the line, so "133건" and "72.2%" jumped inside every sentence.
+   Korean also breaks between words here, as in the title. */
+.post__content:lang(ko) {
+  font-family: Pretendard, var(--shell-sans);
+  word-break: keep-all;
+}
+
+.post__content :is(h2, h3) {
+  font-family: var(--shell-serif);
+  line-height: 1.35;
+  color: var(--shell-fg);
+}
+
+.post__title,
+.post__content :is(h2, h3) {
+  font-variant-numeric: lining-nums;
+}
+
+.post__content strong {
+  color: var(--shell-fg);
+}
+
 .post__content h2 {
-  font-size: 1.5rem;
-  margin-top: 2.5rem;
-  padding-top: 0.5rem;
+  font-size: 1.75rem;
+  margin: 3.5rem 0 1.25rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--shell-rule);
 }
 
@@ -144,13 +170,61 @@
 }
 
 .post__content h3 {
-  font-size: 1.1875rem;
-  margin-top: 2rem;
+  font-size: 1.3125rem;
+  margin: 2.5rem 0 0.75rem;
 }
 
 .post__content a {
-  color: var(--shell-fg);
+  color: var(--shell-link);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.post__content a:hover {
+  color: var(--shell-fg);
+}
+
+.post__content :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+.post__content li + li {
+  margin-top: 0.5rem;
+}
+
+/* An image with its caption (src/lib/figures.ts). */
+.post__content figure {
+  margin: 2.25rem auto;
+}
+
+.post__content figure img {
+  margin-inline: auto;
+}
+
+.post__content figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--shell-muted);
+}
+
+/* What a row decides, in a word and a colour. The word carries the meaning. */
+.post__content .verdict {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.post__content .verdict--yes {
+  color: var(--shell-positive);
+}
+
+.post__content .verdict--partly {
+  color: var(--shell-caution);
+}
+
+.post__content .verdict--no {
+  color: var(--shell-negative);
 }
 
 .heading-anchor {
@@ -175,6 +249,10 @@
 .table-scroll {
   overflow-x: auto;
   max-width: 100%;
+}
+
+.table-scroll {
+  margin: 1.75rem 0;
 }
 
 .post__content pre {
@@ -219,14 +297,35 @@
   border-collapse: collapse;
   width: 100%;
   font-family: var(--shell-sans);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  /* Rows are what gets read, so only they have rules; the top one matches the
+     2px rule under the article header. */
+  border-top: 2px solid var(--shell-fg);
+}
+
+.post__content:lang(ko) table {
+  font-family: Pretendard, var(--shell-sans);
+}
+
+/* `---:` in markdown arrives as an align attribute, which any text-align rule
+   beats, so number columns have to be set right again here. */
+.post__content :is(th, td)[align='right'] {
+  text-align: right;
+}
+
+.post__content th {
+  color: var(--shell-fg);
+  background: var(--shell-surface);
 }
 
 .post__content th,
 .post__content td {
-  border: 1px solid var(--shell-rule);
-  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--shell-rule);
+  padding: 0.625rem 0.75rem;
   text-align: left;
+  vertical-align: top;
   /* Hangul may break between any two syllables, so on a phone a six-column
      table squeezed its columns until 「오늘」 stood one syllable per line
      (the example post, script/server, 2026-11-29). Break Korean only at
