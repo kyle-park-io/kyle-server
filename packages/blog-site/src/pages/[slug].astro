@@ -4,7 +4,7 @@ import Shell from '../layouts/Shell.astro';
 import Giscus from '../components/Giscus.astro';
 import PostArticle from '../components/PostArticle.astro';
 import { excludeDrafts } from '../lib/posts';
-import { BASE, SITE_NAME } from '../config/site';
+import { AUTHOR, AUTHOR_PATH, BASE, SITE_NAME, SITE_URL } from '../config/site';
 import '../styles/post.css';
 
 export async function getStaticPaths() {
@@ -21,6 +21,23 @@ const { post } = Astro.props;
 if (post.data.archived) {
   return Astro.redirect(`${BASE}/archive/${post.id}`, 301);
 }
+
+const day = (date: Date) => date.toISOString().slice(0, 10);
+// developers.google.com/search/docs/appearance/structured-data/article
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.summary,
+  datePublished: day(post.data.date),
+  dateModified: day(post.data.updated ?? post.data.date),
+  inLanguage: post.data.lang,
+  url: `${SITE_URL}${BASE}/${post.id}`,
+  author: { '@type': 'Person', name: AUTHOR, url: `${SITE_URL}${AUTHOR_PATH}` },
+  ...(post.data.cover && {
+    image: new URL(post.data.cover.src, SITE_URL).href,
+  }),
+};
 ---
 
 <Shell
@@ -31,6 +48,7 @@ if (post.data.archived) {
   ogImage={post.data.cover?.src}
   lang={post.data.lang}
   current={BASE}
+  structuredData={structuredData}
 >
   <PostArticle post={post} root={BASE} />
 

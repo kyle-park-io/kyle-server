@@ -6,6 +6,7 @@ import Toc from './Toc.astro';
 import ProgressBar from './ProgressBar.astro';
 import ViewCount from './ViewCount.astro';
 import { readingMinutes } from '../lib/reading-time';
+import { AUTHOR, AUTHOR_PATH } from '../config/site';
 import { COPY, formatDate, listLinkPath, tagPath } from '../lib/i18n';
 
 interface Props {
@@ -38,6 +39,8 @@ const updatedShown = post.data.updated
     <header class="post__header">
       <h1 class="post__title">{post.data.title}</h1>
       <p class="post__meta">
+        <a class="post__author" rel="author" href={AUTHOR_PATH}>{AUTHOR}</a>
+        <span class="post__dot">·</span>
         <time datetime={iso}>{shown}</time>
         <span class="post__dot">·</span>
         <span>{copy.readingTime(minutes)}</span>

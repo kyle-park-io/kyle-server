@@ -361,3 +361,56 @@ test('an archived post shows no view count', () => {
   // The page still carries the shared script, so look for the span itself.
   assert.ok(!read('archive/old-snippet.html').includes('<span class="views"'));
 });
+
+/** The BlogPosting object a post hands to search engines. */
+const posting = (file: string) => {
+  const m = read(file).match(
+    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
+  );
+  assert.ok(m, 'no JSON-LD on ' + file);
+  return JSON.parse(m[1]);
+};
+
+test('a post tells search engines its title, dates and author', () => {
+  const data = posting('hello-world.html');
+  assert.equal(data['@type'], 'BlogPosting');
+  assert.equal(data.headline, '첫 번째 글');
+  assert.equal(data.datePublished, '2024-09-05');
+  assert.equal(data.inLanguage, 'ko');
+  assert.equal(data.author.name, 'Kyle Park');
+  assert.equal(data.author.url, 'https://jungho.dev/profile');
+  assert.equal(data.url, 'https://jungho.dev/blog/hello-world');
+});
+
+test('a list page carries no BlogPosting', () => {
+  assert.ok(!read('index.html').includes('application/ld+json'));
+});
+
+test('a post shows its author, linked to the profile page', () => {
+  for (const file of ['hello-world.html', 'english-post.html'])
+    assert.match(
+      read(file),
+      /<a[^>]*rel="author"[^>]*href="\/profile"[^>]*>Kyle Park<\/a>|<a[^>]*href="\/profile"[^>]*rel="author"[^>]*>Kyle Park<\/a>/,
+    );
+});
+
+test('the title and the table of contents break between Korean words', () => {
+  const css = readFileSync(join('src', 'styles', 'post.css'), 'utf8');
+  for (const selector of ['.post__title', '.toc__link']) {
+    const rule = css.match(new RegExp(`\\${selector} \\{([^}]*)\\}`));
+    assert.match(rule?.[1] ?? '', /word-break:\s*keep-all/, selector);
+  }
+});
+
+test('the author link takes the colour of the line it sits in', () => {
+  const css = readFileSync(join('src', 'styles', 'post.css'), 'utf8');
+  const rule = css.match(/\.post__author \{([^}]*)\}/);
+  assert.match(rule?.[1] ?? '', /color:\s*inherit/);
+});
+
+test('the sitemap says when each post last changed', () => {
+  assert.match(
+    read('sitemap-0.xml'),
+    /<loc>https:\/\/jungho\.dev\/blog\/hello-world<\/loc><lastmod>2024-09-05/,
+  );
+});

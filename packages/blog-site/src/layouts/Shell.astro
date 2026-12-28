@@ -17,6 +17,8 @@ interface Props {
   ogImage?: string;
   lang?: Lang;
   current?: string;
+  /** schema.org object for the page, emitted as JSON-LD. */
+  structuredData?: Record<string, unknown>;
   /** When true, emit a robots noindex directive instead of a canonical link. */
   noindex?: boolean;
   /**
@@ -35,6 +37,7 @@ const {
   ogImage,
   lang = 'ko',
   current,
+  structuredData,
   noindex = false,
   alternates = [],
 } = Astro.props;
@@ -95,6 +98,16 @@ const absoluteOgImage = ogImage ? new URL(ogImage, SITE_URL).href : undefined;
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     {absoluteOgImage && <meta property="og:image" content={absoluteOgImage} />}
+
+    {
+      structuredData && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
+        />
+      )
+    }
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
