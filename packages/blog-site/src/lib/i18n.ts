@@ -69,7 +69,6 @@ export function formatDate(date: Date, lang: Lang): string {
 }
 
 export interface Copy {
-  readingTime(minutes: number): string;
   updated(date: string): string;
   contents: string;
   comments: string;
@@ -92,7 +91,6 @@ export interface Copy {
 
 export const COPY: Record<Lang, Copy> = {
   ko: {
-    readingTime: (m) => `읽는 데 약 ${m}분`,
     updated: (d) => `수정: ${d}`,
     contents: '목차',
     comments: '댓글',
@@ -114,7 +112,6 @@ export const COPY: Record<Lang, Copy> = {
     newPost: '새로 쓴 글:',
   },
   en: {
-    readingTime: (m) => `${m} min read`,
     updated: (d) => `Updated ${d}`,
     contents: 'Contents',
     comments: 'Comments',

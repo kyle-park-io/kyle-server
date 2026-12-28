@@ -5,7 +5,6 @@ import { Image } from 'astro:assets';
 import Toc from './Toc.astro';
 import ProgressBar from './ProgressBar.astro';
 import ViewCount from './ViewCount.astro';
-import { readingMinutes } from '../lib/reading-time';
 import { AUTHOR, AUTHOR_PATH } from '../config/site';
 import { COPY, formatDate, listLinkPath, tagPath } from '../lib/i18n';
 
@@ -24,7 +23,6 @@ const { post, root, views = true } = Astro.props;
 const { Content, headings } = await render(post);
 const lang = post.data.lang;
 const copy = COPY[lang];
-const minutes = readingMinutes(post.body ?? '', lang);
 const iso = post.data.date.toISOString().slice(0, 10);
 const shown = formatDate(post.data.date, lang);
 const updatedShown = post.data.updated
@@ -42,8 +40,6 @@ const updatedShown = post.data.updated
         <a class="post__author" rel="author" href={AUTHOR_PATH}>{AUTHOR}</a>
         <span class="post__dot">·</span>
         <time datetime={iso}>{shown}</time>
-        <span class="post__dot">·</span>
-        <span>{copy.readingTime(minutes)}</span>
         {updatedShown && <span class="post__dot">·</span>}
         {updatedShown && <span>{copy.updated(updatedShown)}</span>}
         {views && <ViewCount slug={post.id} lang={lang} record />}
