@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/",
+    "title": "Kyle Park (Jungho Park) | jungho.dev",
+    "description": "Personal site of Kyle Park: AI engineering, DevRel, quant systems and a blog."
+  },
+  {
+    "path": "/devrel",
+    "title": "Developer Relations | Kyle Park",
+    "description": "Korean developer outreach at Mantle: content pipeline, docs and workshops."
+  },
+  {
+    "path": "/ai",
+    "title": "AI Engineering | Kyle Park",
+    "description": "LLM translation pipelines, translation quality evaluation and agent harnesses."
+  },
+  {
+    "path": "/quant",
+    "title": "Quant Trading Systems | Kyle Park",
+    "description": "Go trading systems at Kronon Labs: exchange connectivity, PnL and Solana bots."
+  },
+  {
+    "path": "/personal-quant",
+    "title": "Personal Quant Strategies | Kyle Park",
+    "description": "Personal trading strategies across CEX, DEX and prediction markets."
+  },
+  {
+    "path": "/profile",
+    "title": "Profile and CV | Kyle Park",
+    "description": "Education, experience, projects, awards and CV of Kyle Park (Jungho Park)."
+  },
+  {
+    "path": "/about",
+    "title": "About jungho.dev | Kyle Park",
+    "description": "What runs jungho.dev: Kubernetes on GKE, Go and Node.js backends, and projects."
+  },
+  {
+    "path": "/chat",
+    "title": "Anonymous Chat | Kyle Park",
+    "description": "Send Kyle Park an anonymous message that is delivered to Telegram."
+  }
+]

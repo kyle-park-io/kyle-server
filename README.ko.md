@@ -37,7 +37,7 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/blog-backend/__tests__/) | 블로그 경로, 언어 처리, 옛 슬러그, 블로그 빌드 테스트 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`config/`](packages/blog-backend/config/) | dev.yaml 과 prod.yaml 서버 설정(포트) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`docker-image/`](packages/blog-backend/docker-image/) | Dockerfile 이 src/ 를 컴파일할 때 쓰는 package.json 과 tsconfig.json |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`scripts/`](packages/blog-backend/scripts/) | 컨테이너 스크립트. start-server.sh, build-blog.sh(cron 이 10분마다 블로그를 다시 빌드), init-script.sh(블로그 글 리포지토리를 clone) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`scripts/`](packages/blog-backend/scripts/) | 컨테이너 스크립트. start-server.sh, build-blog.sh(cron 이 10분마다 블로그를 다시 빌드), init-script.sh(블로그 글 리포지토리를 clone), indexnow.mjs(바뀐 주소를 검색 서비스에 알림) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-backend/src/) | 서버의 TypeScript 소스(app.ts, blog/, config/, routes/) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`blog-frontend/`](packages/blog-frontend/) | jungho.dev 의 React 단일 페이지 앱(Vite 와 webpack 빌드) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/blog-frontend/__tests__/) | 단일 페이지 앱 테스트 |
@@ -70,7 +70,7 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/site-shell/__tests__/) | 내비게이션과 접속 수 테스트 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/site-shell/src/) | 소스(nav.ts, presence.ts, presence-card.ts)와 styles/(tokens.css, presence.css) |
 | [`script/`](script/) | setup 과 server. 예제 데이터로 이 컴퓨터에서 사이트를 빌드하고 실행한다(Scripts to Rule Them All 의 이름) |
-| [`scripts/`](scripts/) | 배포 스크립트. build.sh, build-cv.sh(CV PDF), purge-cv.sh(Cloudflare 캐시), push.sh(이미지 푸시), integration.sh(빌드 뒤 푸시) |
+| [`scripts/`](scripts/) | 배포 스크립트. build.sh, build-cv.sh(CV PDF), purge-cv.sh(Cloudflare 캐시), push.sh(이미지 푸시), deploy.sh(배포한 뒤 검색 서비스에 알림), integration.sh(빌드 뒤 푸시) |
 | [`.commitlintrc`](.commitlintrc) | commitlint 규칙(conventional commits) |
 | [`.eslintignore`](.eslintignore) | ESLint 가 건너뛰는 경로 |
 | [`.puppeteerrc.cjs`](.puppeteerrc.cjs) | Puppeteer 의 Chrome 내려받기를 건너뛰어 yarn install 이 되게 한다. CV 빌드는 시스템 Chrome 을 쓴다 |

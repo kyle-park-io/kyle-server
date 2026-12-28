@@ -102,11 +102,7 @@ const Header: Component = (): JSX.Element => {
           </div>
           <div class="nyt-header__utility-right">
             <div class="presence">
-              <button
-                type="button"
-                class="presence__trigger"
-                aria-label="Who is online"
-              >
+              <button type="button" class="presence__trigger">
                 <span class="presence__dot" aria-hidden="true">
                   ●
                 </span>

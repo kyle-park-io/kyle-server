@@ -46,7 +46,12 @@ const canonical = new URL(canonicalPath, SITE_URL).href;
 // The example build (script/setup) runs on 127.0.0.1 with made-up posts, so
 // it asks AdSense for nothing.
 const examples = import.meta.env.PUBLIC_SITE_EXAMPLES === '1';
-const absoluteOgImage = ogImage ? new URL(ogImage, SITE_URL).href : undefined;
+// Pages without a picture of their own share the site card, the same file the
+// home page uses (packages/blog-frontend/spa-pages.js).
+const absoluteOgImage = new URL(
+  ogImage ?? '/blog-static/public/site-card.png',
+  SITE_URL,
+).href;
 ---
 
 <!doctype html>
@@ -97,7 +102,7 @@ const absoluteOgImage = ogImage ? new URL(ogImage, SITE_URL).href : undefined;
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
-    {absoluteOgImage && <meta property="og:image" content={absoluteOgImage} />}
+    <meta property="og:image" content={absoluteOgImage} />
 
     {
       structuredData && (
@@ -112,7 +117,7 @@ const absoluteOgImage = ogImage ? new URL(ogImage, SITE_URL).href : undefined;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {absoluteOgImage && <meta name="twitter:image" content={absoluteOgImage} />}
+    <meta name="twitter:image" content={absoluteOgImage} />
 
     <link
       rel="alternate"

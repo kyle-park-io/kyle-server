@@ -1,6 +1,6 @@
 const webpack = require('webpack');
 const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
+const { htmlPlugins } = require('./spa-pages');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const DotenvPlugin = require('dotenv-webpack');
 
@@ -74,8 +74,7 @@ module.exports = {
       path: './.env',
       // safe: true,
     }),
-    new HtmlWebpackPlugin({
-      template: 'index(webpack).html',
+    ...htmlPlugins({
       inject: 'body',
       scriptLoading: 'defer',
     }),

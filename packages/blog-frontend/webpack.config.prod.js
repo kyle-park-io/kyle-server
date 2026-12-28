@@ -1,6 +1,6 @@
 const webpack = require('webpack');
 const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
+const { htmlPlugins } = require('./spa-pages');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const DotenvPlugin = require('dotenv-webpack');
 const CompressionPlugin = require('compression-webpack-plugin');
@@ -133,8 +133,7 @@ module.exports = {
       filename: 'assets/[name].blog.[contenthash:8].css',
       chunkFilename: 'assets/[name].blog.[contenthash:8].css',
     }),
-    new HtmlWebpackPlugin({
-      template: 'index(webpack).html',
+    ...htmlPlugins({
       inject: 'body',
       scriptLoading: 'defer',
       minify: {

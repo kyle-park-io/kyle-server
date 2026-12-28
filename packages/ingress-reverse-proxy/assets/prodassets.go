@@ -9,6 +9,8 @@ var assetsForProd = map[string]*Asset{
 	// site ownership for Google Search Console and Naver Search Advisor; both recheck it, so keep them
 	"/google9f62a9c82acabd69.html":                {contentType: "text/html", dataPath: "/app/public/root/google9f62a9c82acabd69.html"},
 	"/naver03184505c881f733b84344e59aed0666.html": {contentType: "text/html", dataPath: "/app/public/root/naver03184505c881f733b84344e59aed0666.html"},
+	// IndexNow key (blog-backend/scripts/indexnow.mjs); public by design
+	"/231631ec7ef199a4178c5cd2fd5cbc90.txt": {contentType: "text/plain; charset=utf-8", dataPath: "/app/public/root/231631ec7ef199a4178c5cd2fd5cbc90.txt"},
 	// well-known (RFC 9116)
 	"/.well-known/security.txt": {contentType: "text/plain", dataPath: "/app/public/root/security.txt"},
 	// svg

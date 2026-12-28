@@ -27,6 +27,8 @@ SITE_DIR="${SITE_DIR:-/usr/src/blog-site}"
 BLOG_DIST="${BLOG_DIST:-/usr/src/app/blog-dist}"
 LOCK_FILE="${LOCK_FILE:-/tmp/build-blog.lock}"
 BUILD_CMD="${BUILD_CMD:-}"
+# Tells search engines which posts changed; replaced by a stub in the tests.
+NOTIFY_CMD="${NOTIFY_CMD:-$(cd "$(dirname "$0")" && pwd)/indexnow.mjs}"
 
 log() { echo "[build-blog] $*"; }
 
@@ -105,6 +107,15 @@ if [ -d "$BLOG_DIST" ]; then
   mv "$BLOG_DIST" "$PREVIOUS"
 fi
 mv "$STAGING" "$BLOG_DIST"
+
+# The new pages are live at this point, so a search engine that comes at once
+# finds them. The first build has no earlier sitemap to compare with and sends
+# nothing. A failure only warns: the posts are published either way.
+if [ -f "$PREVIOUS/sitemap-0.xml" ] && [ -f "$BLOG_DIST/sitemap-0.xml" ] &&
+  ! cmp -s "$PREVIOUS/sitemap-0.xml" "$BLOG_DIST/sitemap-0.xml"; then
+  "$NOTIFY_CMD" --between "$PREVIOUS/sitemap-0.xml" "$BLOG_DIST/sitemap-0.xml" ||
+    log "warning: search engines were not told about the change"
+fi
 rm -rf "$PREVIOUS"
 
 # Record the content commit this publish is built from, so the caller (see

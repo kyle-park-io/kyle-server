@@ -320,3 +320,37 @@ test('the image busts its content clone when the content changes', () => {
     'the deploy script has to pass it, or nothing ever busts',
   );
 });
+
+// New posts reach the site through the ten-minute rebuild, not a deploy, so
+// this is where search engines have to be told.
+test('a rebuild hands the old and new sitemaps to the notifier', () => {
+  const { root, env, blogDist } = sandbox();
+  const seen = join(root, 'seen');
+  const notify = join(root, 'notify.sh');
+  writeFileSync(
+    notify,
+    `#!/bin/sh\ncat "$2" "$3" >> "${seen}"\necho "$1" >> "${seen}"\nexit 1\n`,
+  );
+  chmodSync(notify, 0o755);
+  const stub = env.BUILD_CMD;
+  const run = (sitemap) => {
+    writeFileSync(
+      stub,
+      readFileSync(stub, 'utf8').replace(
+        /(echo "[^"]*" > "\$PWD\/dist\/sitemap-0.xml"\n)?exit/,
+        `echo "${sitemap}" > "$PWD/dist/sitemap-0.xml"\nexit`,
+      ),
+    );
+    execFileSync(SCRIPT, { env: { ...env, NOTIFY_CMD: notify } });
+  };
+
+  run('one');
+  assert.ok(!existsSync(seen), 'the first build has nothing to compare with');
+  run('one');
+  assert.ok(!existsSync(seen), 'the same sitemap is not sent again');
+  run('two');
+  assert.equal(readFileSync(seen, 'utf8'), 'one\ntwo\n--between\n');
+  // The notifier above failed; the new pages are live all the same.
+  assert.equal(readFileSync(join(blogDist, 'sitemap-0.xml'), 'utf8'), 'two\n');
+  rmSync(root, { recursive: true, force: true });
+});

@@ -19,7 +19,12 @@ const shown = formatDate(post.data.date, post.data.lang);
 <article class="featured" data-featured>
   {
     post.data.cover && (
-      <a href={`${BASE}/${post.id}`} class="featured__image">
+      <a
+        href={`${BASE}/${post.id}`}
+        class="featured__image"
+        aria-hidden="true"
+        tabindex="-1"
+      >
         <Image
           src={post.data.cover}
           alt=""
