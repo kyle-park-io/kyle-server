@@ -37,7 +37,7 @@ Every folder down to three levels and the non-standard root files. Paths are cou
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/blog-backend/__tests__/) | Tests for blog routes, language handling, legacy slugs and the blog build |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`config/`](packages/blog-backend/config/) | dev.yaml and prod.yaml server settings (port) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`docker-image/`](packages/blog-backend/docker-image/) | package.json and tsconfig.json the Dockerfile uses to compile src/ |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`scripts/`](packages/blog-backend/scripts/) | Container scripts: start-server.sh, build-blog.sh (cron rebuilds the blog every 10 minutes), init-script.sh (clones the blog content) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`scripts/`](packages/blog-backend/scripts/) | Container scripts: start-server.sh, build-blog.sh (cron rebuilds the blog every 10 minutes), init-script.sh (clones the blog content), indexnow.mjs (tells search engines which addresses changed) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-backend/src/) | TypeScript source of the server (app.ts, blog/, config/, routes/) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`blog-frontend/`](packages/blog-frontend/) | React single-page app for jungho.dev (Vite and webpack builds) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/blog-frontend/__tests__/) | Tests of the single-page app |
@@ -70,7 +70,7 @@ Every folder down to three levels and the non-standard root files. Paths are cou
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/site-shell/__tests__/) | Navigation and presence tests |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/site-shell/src/) | Source (nav.ts, presence.ts, presence-card.ts) and styles/ (tokens.css, presence.css) |
 | [`script/`](script/) | setup and server: build and run the site on this computer with example data (Scripts to Rule Them All names) |
-| [`scripts/`](scripts/) | Release scripts: build.sh, build-cv.sh (CV PDFs), purge-cv.sh (Cloudflare cache), push.sh (image push), integration.sh (build then push) |
+| [`scripts/`](scripts/) | Release scripts: build.sh, build-cv.sh (CV PDFs), purge-cv.sh (Cloudflare cache), push.sh (image push), deploy.sh (rollout, then tells search engines), integration.sh (build then push) |
 | [`.commitlintrc`](.commitlintrc) | commitlint rules (conventional commits) |
 | [`.eslintignore`](.eslintignore) | Paths ESLint skips |
 | [`.puppeteerrc.cjs`](.puppeteerrc.cjs) | Skips the Puppeteer Chrome download so yarn install works; the CV build uses the system Chrome |

@@ -28,6 +28,16 @@ before(async () => {
   const spaStatic = join(root, 'spa');
   mkdirSync(join(spaStatic, 'assets'), { recursive: true });
   writeFileSync(join(spaStatic, 'index.html'), '<div id="root"></div>');
+  // webpack writes one HTML file per page (packages/blog-frontend/spa-pages.js).
+  mkdirSync(join(spaStatic, 'pages'));
+  writeFileSync(
+    join(spaStatic, 'pages', 'devrel.html'),
+    '<title>Developer Relations</title><div id="root"></div>',
+  );
+  writeFileSync(
+    join(spaStatic, '404.html'),
+    '<meta name="robots" content="noindex" /><div id="root"></div>',
+  );
   writeFileSync(join(spaStatic, 'assets', 'main.blog.js'), 'console.log(1)');
 
   const app = createApp({ blogDist, spaStatic });
@@ -169,15 +179,17 @@ test('a request without accept-language gets the korean list', async () => {
 // given, which is what a crawler without the header looks like.
 test('a request with no accept-language header at all gets the korean list', async () => {
   const { request } = await import('node:http');
-  const res = await new Promise<{ status: number; body: string }>((resolve, reject) => {
-    const req = request(`${base}/blog`, (r) => {
-      let body = '';
-      r.on('data', (c) => (body += c));
-      r.on('end', () => resolve({ status: r.statusCode ?? 0, body }));
-    });
-    req.on('error', reject);
-    req.end();
-  });
+  const res = await new Promise<{ status: number; body: string }>(
+    (resolve, reject) => {
+      const req = request(`${base}/blog`, (r) => {
+        let body = '';
+        r.on('data', (c) => (body += c));
+        r.on('end', () => resolve({ status: r.statusCode ?? 0, body }));
+      });
+      req.on('error', reject);
+      req.end();
+    },
+  );
   assert.equal(res.status, 200);
   assert.match(res.body, /Blog list/);
 });
@@ -285,4 +297,29 @@ test('a tag that exists in neither language is a 404', async () => {
   assert.equal((await get('/blog/tags/nothing-here')).status, 404);
   assert.equal((await get('/blog/tags/..%2Fen')).status, 404);
   assert.equal((await get('/blog/tags/Astro')).status, 404);
+});
+
+test('GET /<page> serves that page, with its own title', async () => {
+  for (const path of ['/devrel', '/devrel/', '/devrel?from=x']) {
+    const res = await fetch(`${base}${path}`, { redirect: 'manual' });
+    assert.equal(res.status, 200, path);
+    assert.match(await res.text(), /<title>Developer Relations<\/title>/, path);
+  }
+});
+
+// Until 2026-12-29 every unknown address answered 200 with the home page.
+// Search engines call that a soft 404 and Naver leaves such pages out.
+test('an address that is no page answers 404 and still boots the app', async () => {
+  for (const path of ['/no-such-page', '/devrel/deeper', '/pages', '/404']) {
+    const res = await fetch(`${base}${path}`);
+    assert.equal(res.status, 404, path);
+    const html = await res.text();
+    assert.match(html, /noindex/, path);
+    assert.match(html, /<div id="root">/, path);
+  }
+});
+
+test('a page name cannot reach a file outside the pages folder', async () => {
+  const res = await fetch(`${base}/..%2F404`);
+  assert.equal(res.status, 404);
 });

@@ -30,10 +30,17 @@ test('header renders every nav item as a real anchor', () => {
 test('the header date is rewritten in the browser, not frozen at build time', () => {
   const page = html();
   assert.match(page, /<span class="shell-header__date" data-shell-date>/);
-  const scripts = [...page.matchAll(/<script type="module" src="\/blog\/(_astro\/[^"]+\.js)"/g)]
+  const scripts = [
+    ...page.matchAll(
+      /<script type="module" src="\/blog\/(_astro\/[^"]+\.js)"/g,
+    ),
+  ]
     .map((m) => readFileSync(join(SERVE_ROOT, m[1]), 'utf8'))
     .join('');
-  assert.ok((page + scripts).includes('data-shell-date'), 'a script must fill the date');
+  assert.ok(
+    (page + scripts).includes('data-shell-date'),
+    'a script must fill the date',
+  );
 });
 
 test('head carries canonical, description and OG tags', () => {
@@ -461,5 +468,60 @@ test('shiki does not paint its own background onto code blocks', () => {
         `${name}.html has a <pre> still carrying an inline background: ${pre}`,
       );
     }
+  }
+});
+
+test('a page without its own picture still carries a share image', () => {
+  assert.match(
+    html(),
+    /<meta property="og:image" content="https:\/\/jungho\.dev\/[^"]+\.(png|webp|jpg)"/,
+  );
+});
+
+// WCAG 2.2 asks for 4.5:1 for text this small. Lighthouse measured 3.74:1 for
+// the Personal Quant link and 2.9:1 for the tag counts on 2026-12-29.
+test('small header and tag text keeps a 4.5:1 contrast', () => {
+  const luminance = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  for (const [file, name] of [
+    ['src/styles/shell.css', 'shell-header__nav-link--personal-quant'],
+    [
+      '../blog-frontend/src/layout/Header.css',
+      'nyt-header__nav-link--personal-quant',
+    ],
+  ]) {
+    const css = readFileSync(file, 'utf8');
+    const color = css.match(
+      new RegExp(`\\.${name} \\{\\s*color: (#[0-9a-f]{6})`),
+    )?.[1];
+    assert.ok(color, `${name} has no color`);
+    const ratio = 1.05 / (luminance(color) + 0.05);
+    assert.ok(ratio >= 4.5, `${name} is ${ratio.toFixed(2)}:1 on white`);
+  }
+  const list = readFileSync('src/styles/list.css', 'utf8');
+  assert.doesNotMatch(
+    list.match(/\.tag-bar__count \{[^}]*\}/)?.[0] ?? '',
+    /opacity/,
+    'fading the muted text again drops the count below 4.5:1',
+  );
+});
+
+test('controls are named by the text they show', () => {
+  // An aria-label that leaves out the visible words breaks voice control.
+  assert.doesNotMatch(html(), /aria-label="Who is online"/);
+  const header = readFileSync('../blog-frontend/src/layout/Header.tsx', 'utf8');
+  assert.doesNotMatch(header, /aria-label="Who is online"/);
+});
+
+test('the picture beside the latest post is not a second, nameless link', () => {
+  const link = html().match(/<a[^>]*class="featured__image"[^>]*>/)?.[0];
+  if (link) {
+    assert.match(link, /aria-hidden="true"/);
+    assert.match(link, /tabindex="-1"/);
   }
 });

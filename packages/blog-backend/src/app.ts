@@ -1,5 +1,6 @@
 import express from 'express';
 import helmet from 'helmet';
+import { existsSync } from 'fs';
 import * as path from 'path';
 import apiRouter from './routes/api';
 import { serverConfig } from './config/server.config';
@@ -32,9 +33,34 @@ export function createApp(options: AppOptions): express.Express {
     res.status(404).json({ error: 'not found' });
   });
 
-  // Everything else is a SPA route.
-  app.get('*', (_req, res) => {
+  // The pages of the SPA. webpack writes one HTML file per page, each with its
+  // own title and description (packages/blog-frontend/spa-pages.js).
+  app.get('/', (_req, res) => {
     res.sendFile(path.join(options.spaStatic, 'index.html'));
+  });
+  app.get('/:page([a-z0-9-]+)', (req, res, next) => {
+    const file = path.join(
+      options.spaStatic,
+      'pages',
+      `${req.params.page}.html`,
+    );
+    if (!existsSync(file)) {
+      next();
+      return;
+    }
+    res.sendFile(file);
+  });
+
+  // Any other address is no page. The SPA still boots and shows its own "Page
+  // Not Found", but the status has to say so too: a 200 here is a soft 404,
+  // which search engines report as an error.
+  app.get('*', (_req, res) => {
+    const file = path.join(options.spaStatic, '404.html');
+    res
+      .status(404)
+      .sendFile(
+        existsSync(file) ? file : path.join(options.spaStatic, 'index.html'),
+      );
   });
 
   return app;

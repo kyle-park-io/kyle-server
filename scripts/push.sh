@@ -143,14 +143,7 @@ docker builder prune -af --max-used-space 5GB >/dev/null || echo "  warning: cou
 # hostPort plus a Recreate strategy takes the site down while the pod swaps.
 echo
 echo "Pushed. Nothing is running this yet - roll out with:"
-if [ -n "$SITE_VERSION" ]; then
-  echo "  kubectl set image deployment/site-app-server-deployment \\"
-  echo "    site-app-server=$REGISTRY/site-app-server:$SITE_VERSION"
-fi
-if [ -n "$INGRESS_VERSION" ]; then
-  echo "  kubectl set image deployment/ingress-reverse-proxy-app-server-deployment \\"
-  echo "    ingress-reverse-proxy-app-server=$REGISTRY/ingress-reverse-proxy-app-server:$INGRESS_VERSION"
-fi
+echo "  bash scripts/deploy.sh${SITE_VERSION:+ --site $SITE_VERSION}${INGRESS_VERSION:+ --ingress $INGRESS_VERSION}"
 
 # Cloudflare keeps /cv/* for max-age=14400, so a changed CV needs a purge or
 # readers get the old PDF for up to four hours.

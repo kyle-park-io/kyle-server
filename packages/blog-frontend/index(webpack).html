@@ -3,7 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>jungho.dev</title>
+    <% const { page, pages } = htmlWebpackPlugin.options; %>
+    <title><%= page.title %></title>
+    <meta name="description" content="<%= page.description %>" />
+    <% if (page.noindex) { %>
+    <meta name="robots" content="noindex" />
+    <% } else { %>
+    <link rel="canonical" href="<%= page.url %>" />
+    <meta property="og:url" content="<%= page.url %>" />
+    <% } %>
+    <meta property="og:site_name" content="jungho.dev" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="<%= page.title %>" />
+    <meta property="og:description" content="<%= page.description %>" />
+    <meta property="og:image" content="<%= page.card %>" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <% if (page.jsonLd) { %>
+    <script type="application/ld+json"><%= page.jsonLd %></script>
+    <% } %>
     <!-- Normalize.css -->
     <!-- <link href="normalize.css" rel="stylesheet" /> -->
     <link
@@ -23,6 +40,16 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1><%= page.title %></h1>
+      <p><%= page.description %></p>
+      <ul>
+        <% for (const other of pages) { %>
+        <li><a href="<%= other.path %>"><%= other.title %></a></li>
+        <% } %>
+        <li><a href="/blog">Blog</a></li>
+      </ul>
+    </noscript>
     <!-- Bootstrap JS -->
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"

@@ -165,7 +165,7 @@ func main() {
 		httpsMux := http.NewServeMux()
 		httpsMux.HandleFunc("/", handlers.MainHandler)
 		// set middleware
-		enhancedMux := middleware.Middleware(httpsMux)
+		enhancedMux := handlers.RedirectWWW(middleware.Middleware(httpsMux))
 		// certbot renews the certificate in place; pick it up without a restart
 		certs, err := tls.NewCertReloader(constants.SSL_CERT_FILE, constants.SSL_KEY_FILE)
 		if err != nil {

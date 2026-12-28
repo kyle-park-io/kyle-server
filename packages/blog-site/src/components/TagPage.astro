@@ -21,6 +21,9 @@ const all = inLang(
 );
 const posts = postsWithTag(all, tag);
 const tags = tagCounts(all);
+// Two pages with one title read as duplicates to a search engine; the English
+// list page is marked the same way (COPY.en.listTitle).
+const title = lang === 'en' ? `#${tag} (English)` : `#${tag}`;
 const count = COPY[lang].postCount(posts.length);
 const description =
   lang === 'en'
@@ -29,7 +32,7 @@ const description =
 ---
 
 <Shell
-  title={`#${tag} | ${SITE_NAME}`}
+  title={`${title} | ${SITE_NAME}`}
   description={description}
   canonicalPath={tagPath(lang, tag)}
   current={BASE}

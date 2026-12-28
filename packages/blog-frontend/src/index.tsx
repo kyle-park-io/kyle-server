@@ -1,6 +1,6 @@
-import { type ParentComponent } from 'solid-js';
+import { createEffect, type ParentComponent } from 'solid-js';
 import { render } from 'solid-js/web';
-import { Router, Route } from '@solidjs/router';
+import { Router, Route, useLocation } from '@solidjs/router';
 
 // global css
 import './css/global.css';
@@ -22,6 +22,7 @@ import NotFoundPage from './components/404/NotFoundPage';
 // Opt-in Cobalt Trace design: applies only under html[data-design='cobalt-trace'] (docs/decisions/0003)
 import './css/cobalt-trace.css';
 import { applyDesignChoice } from './design-choice';
+import { titleOf } from './page-title';
 
 /**
  * Main Application Entry Point
@@ -37,24 +38,33 @@ const root = document.getElementById('root');
  * (as its root) so the Header can follow the current path: the Navigate
  * panel closes when a route changes, which it could not see from outside.
  */
-const Layout: ParentComponent = (props) => (
-  <div class="nyt-app-container tw-flex tw-flex-col tw-min-h-screen">
-    {/* Header Section - NYT style masthead */}
-    <div class="nyt-header-wrapper">
-      <Header />
-    </div>
+const Layout: ParentComponent = (props) => {
+  // The HTML carries the title of the page it was opened on; keep it right
+  // when a click moves to another page without a reload.
+  const location = useLocation();
+  createEffect(() => {
+    document.title = titleOf(location.pathname);
+  });
 
-    {/* Main Content Section - White background */}
-    <main class="nyt-main-content tw-flex-grow tw-flex tw-flex-wrap tw-bg-white">
-      {props.children}
-    </main>
+  return (
+    <div class="nyt-app-container tw-flex tw-flex-col tw-min-h-screen">
+      {/* Header Section - NYT style masthead */}
+      <div class="nyt-header-wrapper">
+        <Header />
+      </div>
 
-    {/* Footer Section - Minimal NYT style */}
-    <div class="nyt-footer-wrapper">
-      <Footer />
+      {/* Main Content Section - White background */}
+      <main class="nyt-main-content tw-flex-grow tw-flex tw-flex-wrap tw-bg-white">
+        {props.children}
+      </main>
+
+      {/* Footer Section - Minimal NYT style */}
+      <div class="nyt-footer-wrapper">
+        <Footer />
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 applyDesignChoice();
 
