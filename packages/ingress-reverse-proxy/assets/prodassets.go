@@ -6,8 +6,9 @@ var assetsForProd = map[string]*Asset{
 	"/robots.txt":  {contentType: "text/plain", dataPath: "/app/public/root/robots.txt"},
 	"/sitemap.xml": {contentType: "text/xml", dataPath: "/app/public/root/sitemap.xml"},
 	"/ads.txt":     {contentType: "text/plain", dataPath: "/app/public/root/ads.txt"},
-	// site ownership for Google Search Console; Google rechecks it, so keep it
-	"/google9f62a9c82acabd69.html": {contentType: "text/html", dataPath: "/app/public/root/google9f62a9c82acabd69.html"},
+	// site ownership for Google Search Console and Naver Search Advisor; both recheck it, so keep them
+	"/google9f62a9c82acabd69.html":                {contentType: "text/html", dataPath: "/app/public/root/google9f62a9c82acabd69.html"},
+	"/naver03184505c881f733b84344e59aed0666.html": {contentType: "text/html", dataPath: "/app/public/root/naver03184505c881f733b84344e59aed0666.html"},
 	// well-known (RFC 9116)
 	"/.well-known/security.txt": {contentType: "text/plain", dataPath: "/app/public/root/security.txt"},
 	// svg
