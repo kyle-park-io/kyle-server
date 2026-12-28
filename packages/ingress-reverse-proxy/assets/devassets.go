@@ -6,6 +6,8 @@ var assetsForDev = map[string]*Asset{
 	"/robots.txt":  {contentType: "text/plain", dataPath: "/home/kyle/code/kyle-server/packages/ingress-reverse-proxy/public/root/robots.txt"},
 	"/sitemap.xml": {contentType: "text/xml", dataPath: "/home/kyle/code/kyle-server/packages/ingress-reverse-proxy/public/root/sitemap.xml"},
 	"/ads.txt":     {contentType: "text/plain", dataPath: "/home/kyle/code/kyle-server/packages/ingress-reverse-proxy/public/root/ads.txt"},
+	// site ownership for Google Search Console; Google rechecks it, so keep it
+	"/google9f62a9c82acabd69.html": {contentType: "text/html", dataPath: "/home/kyle/code/kyle-server/packages/ingress-reverse-proxy/public/root/google9f62a9c82acabd69.html"},
 	// well-known (RFC 9116)
 	"/.well-known/security.txt": {contentType: "text/plain", dataPath: "/home/kyle/code/kyle-server/packages/ingress-reverse-proxy/public/root/security.txt"},
 	// svg

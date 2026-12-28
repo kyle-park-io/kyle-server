@@ -57,7 +57,7 @@ Every folder down to three levels and the non-standard root files. Paths are cou
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`internal/`](packages/ingress-reverse-proxy/internal/) | Packages only this module imports (config/ reads env and viper settings) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`logger/`](packages/ingress-reverse-proxy/logger/) | zap logger setup |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`middleware/`](packages/ingress-reverse-proxy/middleware/) | HTTP middleware |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`public/`](packages/ingress-reverse-proxy/public/) | Static files the proxy serves: images, cv/ (CV PDFs), devrel/, kyle/, root/ (favicon.ico, robots.txt, sitemap.xml, ads.txt) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`public/`](packages/ingress-reverse-proxy/public/) | Static files the proxy serves: images, cv/ (CV PDFs), devrel/, kyle/, root/ (favicon.ico, robots.txt, sitemap.xml, ads.txt, the Google site verification file) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`redirect/`](packages/ingress-reverse-proxy/redirect/) | Redirects, client IP lookup, rate limiting and tokens |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`redis/`](packages/ingress-reverse-proxy/redis/) | Talks to the counter server: visitor identity, presence and view counts |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`scheduler/`](packages/ingress-reverse-proxy/scheduler/) | Background job that keeps the presence snapshot fresh |

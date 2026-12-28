@@ -57,7 +57,7 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`internal/`](packages/ingress-reverse-proxy/internal/) | 이 모듈만 가져다 쓰는 패키지(config/ 가 환경 변수와 viper 설정을 읽는다) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`logger/`](packages/ingress-reverse-proxy/logger/) | zap 로거 설정 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`middleware/`](packages/ingress-reverse-proxy/middleware/) | HTTP 미들웨어 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`public/`](packages/ingress-reverse-proxy/public/) | 프록시가 서빙하는 정적 파일. 이미지, cv/(CV PDF), devrel/, kyle/, root/(favicon.ico, robots.txt, sitemap.xml, ads.txt) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`public/`](packages/ingress-reverse-proxy/public/) | 프록시가 서빙하는 정적 파일. 이미지, cv/(CV PDF), devrel/, kyle/, root/(favicon.ico, robots.txt, sitemap.xml, ads.txt, Google 소유 확인 파일) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`redirect/`](packages/ingress-reverse-proxy/redirect/) | 리다이렉트, 클라이언트 IP 확인, 요청 제한, 토큰 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`redis/`](packages/ingress-reverse-proxy/redis/) | 카운터 서버와 통신. 방문자 식별, 접속 수, 조회수 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`scheduler/`](packages/ingress-reverse-proxy/scheduler/) | 접속 수 스냅샷을 갱신하는 백그라운드 작업 |
