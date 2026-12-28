@@ -15,6 +15,17 @@ jungho.dev를 Google Search Console과 네이버 서치어드바이저에 등록
 | 제출한 RSS | 없음 | `/blog/rss.xml` |
 | 바뀐 주소 알리기 | 사이트맵 | IndexNow, 사이트맵 |
 
+등록한 뒤에 보낸 요청은 아래와 같다. 2026-12-29 04:38에 네이버 화면과 사이트 앞단의 접속 기록을 읽어 확인했다.
+
+| 요청 | 페이지 경로 | 상태 |
+| --- | --- | --- |
+| 네이버 robots.txt 수집 | `/robots.txt` | 04:33:45에 수집 완료(사이트맵 두 줄 포함) |
+| 네이버 웹 페이지 수집 | `/`, `/blog/en-ko-mt-llm-judge` | 04:34에 접수 |
+| 네이버 간단체크 | `/` | 결과 미확인 |
+| Google 색인 생성 | `/`, `/blog/en-ko-mt-llm-judge` | 접수 미확인. 글 주소의 접속 기록 없음 |
+
+네이버의 진단, 수집 현황, 노출/클릭 리포트는 아직 비어 있다. 2027-01-05 무렵에 다시 읽는다.
+
 ## 2. 확인 파일을 지우지 않는다
 
 확인 파일은 `packages/ingress-reverse-proxy/public/root/`에 있고, `assets/prodassets.go`와 `assets/devassets.go`에 경로가 있다. Google은 확인 파일이 남아 있는지 정기적으로 검사하고, 없으면 유예 기간 뒤에 권한을 만료시킨다([소유권 확인 도움말](https://support.google.com/webmasters/answer/9008080?hl=ko)).
