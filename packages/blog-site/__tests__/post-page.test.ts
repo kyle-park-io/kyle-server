@@ -53,8 +53,13 @@ test('code blocks are highlighted by shiki and horizontally scrollable', () => {
   assert.match(page, /class="code-scroll"/);
 });
 
-test('reading time is shown', () => {
-  assert.match(read('hello-world.html'), /읽는 데 약 \d+분/);
+test('no reading time is shown', () => {
+  // The visible text: a post may use these words in its own sentences.
+  for (const name of ['hello-world.html', 'english-post.html']) {
+    const meta = read(name).match(/<p class="post__meta">[\s\S]*?<\/p>/)?.[0];
+    assert.ok(meta, `expected a meta line in ${name}`);
+    assert.doesNotMatch(meta, /읽는 데|min read/);
+  }
 });
 
 test('the raw markdown is downloadable', () => {
@@ -306,8 +311,6 @@ test('an english post renders english copy', () => {
   const page = read('english-post.html');
   assert.match(page, /<html lang="en"/);
   assert.match(page, /<article class="post" lang="en"/);
-  // 357 words at 238 a minute; the Korean character rule would say 4.
-  assert.match(page, /2 min read/);
   assert.match(page, />Contents</);
   assert.match(page, /← All posts/);
   assert.match(page, /class="post__back" href="\/blog\/en"/);
@@ -315,12 +318,11 @@ test('an english post renders english copy', () => {
   assert.match(page, /href="\/blog\/en\/tags\/astro"/);
   assert.match(page, /Download the Markdown source/);
   assert.match(page, /aria-label="Reading progress"/);
-  assert.ok(!/약 \d+분|목차|글 목록|읽기 진행률/.test(page));
+  assert.ok(!/목차|글 목록|읽기 진행률/.test(page));
 });
 
 test('a korean post keeps korean copy and korean tag links', () => {
   const page = read('hello-world.html');
-  assert.match(page, /읽는 데 약 \d+분/);
   assert.match(page, /href="\/blog\/tags\/astro"/);
   assert.match(page, /← 글 목록/);
   // /blog would send a browser that asks only for English to /blog/en; a

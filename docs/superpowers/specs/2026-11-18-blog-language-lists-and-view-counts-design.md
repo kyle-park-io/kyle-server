@@ -205,6 +205,9 @@ development; both URLs are reachable directly.
 
 Korean strings are unchanged unless listed. New English strings:
 
+On 2026-12-29 the reading time was removed. The label drew the same question again after it was renamed, and only 9 of
+44 Korean tech and personal blogs opened that day show one. The rows below keep the 2026-11-18 wording.
+
 On 2026-11-18 the Korean reading time and the tag chips' bare numbers were named after a reader asked what `약 22분` was ("약 22분 이런건 뭐야?"): the English already said `min read`.
 
 | Where              | Korean                          | English                          |
