@@ -200,3 +200,14 @@ test('a tag chip says its number counts posts', () => {
   assert.ok(!/<span class="tag-bar__count">\d+<\/span>/.test(html()));
   assert.ok(!/<span class="tag-bar__count">\d+<\/span>/.test(enHtml()));
 });
+
+// Google and Naver both report pages that share a title. The Korean and the
+// English page of one tag did until 2026-12-29.
+test('the two language pages of one tag have different titles', () => {
+  const title = (file: string) =>
+    readFileSync(join(SERVE_ROOT, file), 'utf8').match(/<title>([^<]*)/)?.[1];
+  const ko = title('tags/astro.html');
+  const en = title('en/tags/astro.html');
+  assert.ok(ko && en);
+  assert.notEqual(ko, en);
+});
