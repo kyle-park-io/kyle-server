@@ -45,6 +45,9 @@
   font-size: clamp(1.75rem, 5vw, 2.5rem);
   line-height: 1.25;
   margin: 0 0 0.75rem;
+  /* Korean breaks between words, not inside one. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .post__meta {
@@ -54,6 +57,16 @@
   flex-wrap: wrap;
   gap: 0.4rem;
   margin: 0;
+}
+
+/* The meta line is grey; without this the link falls back to browser blue. */
+.post__author {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.post__author:hover {
+  color: var(--shell-fg);
 }
 
 .post__tags {
@@ -287,6 +300,8 @@
 .toc__link {
   color: var(--shell-muted);
   text-decoration: none;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .toc__link[aria-current='true'] {

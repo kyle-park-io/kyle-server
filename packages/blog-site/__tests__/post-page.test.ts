@@ -394,6 +394,20 @@ test('a post shows its author, linked to the profile page', () => {
     );
 });
 
+test('the title and the table of contents break between Korean words', () => {
+  const css = readFileSync(join('src', 'styles', 'post.css'), 'utf8');
+  for (const selector of ['.post__title', '.toc__link']) {
+    const rule = css.match(new RegExp(`\\${selector} \\{([^}]*)\\}`));
+    assert.match(rule?.[1] ?? '', /word-break:\s*keep-all/, selector);
+  }
+});
+
+test('the author link takes the colour of the line it sits in', () => {
+  const css = readFileSync(join('src', 'styles', 'post.css'), 'utf8');
+  const rule = css.match(/\.post__author \{([^}]*)\}/);
+  assert.match(rule?.[1] ?? '', /color:\s*inherit/);
+});
+
 test('the sitemap says when each post last changed', () => {
   assert.match(
     read('sitemap-0.xml'),
