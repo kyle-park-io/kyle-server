@@ -41,33 +41,6 @@ export function listSearch({ category, q, page }: ListState): string {
   return text && `?${text}`;
 }
 
-const fold = (text: string): string =>
-  text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
-
-/**
- * The words of a query. A trailing lone jamo is a syllable still being typed
- * (「번ㅇ」 on the way to 「번역」), so it is left out until it is finished.
- * NFKC turns the keyboard's compatibility jamo (U+3131) into U+1100 ones.
- */
-const words = (q: string): string[] =>
-  fold(q)
-    .replace(/[\u1100-\u11ff\u3131-\u318e]+$/, '')
-    .split(' ')
-    .map((word) => word.replace(/^#/, ''))
-    .filter(Boolean);
-
-/** Every word is somewhere in the text; spacing inside the text is ignored. */
-export function matches(text: string, q: string): boolean {
-  const hay = fold(text);
-  const tight = hay.replace(/ /g, '');
-  return words(q).every((word) => hay.includes(word) || tight.includes(word));
-}
-
-export function matchedTags(tags: string[], q: string): string[] {
-  const wanted = words(q);
-  return tags.filter((tag) => wanted.some((word) => tag.includes(word)));
-}
-
 export function pageCount(total: number): number {
   return Math.max(1, Math.ceil(total / PAGE_SIZE));
 }

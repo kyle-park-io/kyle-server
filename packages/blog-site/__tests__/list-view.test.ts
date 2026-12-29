@@ -3,8 +3,6 @@ import assert from 'node:assert/strict';
 import {
   PAGE_SIZE,
   listSearch,
-  matches,
-  matchedTags,
   pageCount,
   pageItems,
   pageSlice,
@@ -41,31 +39,6 @@ test('a bad address falls back to the whole list', () => {
   ]) {
     assert.deepEqual(readState(search, KNOWN), whole, search);
   }
-});
-
-test('search ignores case, needs every word, and reads Korean without spaces', () => {
-  const post =
-    '번역 품질 평가, LLM에 맡길 수 있는 일과 없는 일 machine-translation';
-  assert.ok(matches(post, 'llm'));
-  assert.ok(matches(post, '평가 번역'));
-  assert.ok(matches(post, '번역품질'));
-  assert.ok(matches(post, ''));
-  assert.ok(!matches(post, '번역 RFQ'));
-});
-
-test('a syllable still being typed does not empty the list', () => {
-  // An input event fires for every keystroke of a Hangul syllable, so typing
-  // 「번역」 passes through 「번ㅇ」.
-  assert.ok(matches('번역 품질 평가', '번ㅇ'));
-  assert.ok(matches('번역 품질 평가', 'ㅂ'));
-});
-
-test('a result found by its tag says which tag', () => {
-  const tags = ['machine-translation', 'mantle'];
-  assert.deepEqual(matchedTags(tags, 'Mantle'), ['mantle']);
-  assert.deepEqual(matchedTags(tags, '#mantle'), ['mantle']);
-  assert.deepEqual(matchedTags(tags, ''), []);
-  assert.ok(matches('글 mantle', '#mantle'));
 });
 
 test('pages hold ten posts and there is always a first page', () => {

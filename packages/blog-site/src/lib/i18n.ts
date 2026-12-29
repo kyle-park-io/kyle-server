@@ -103,6 +103,8 @@ export interface Copy {
     range: RangeCopy;
     /** The same line while a search or a category narrows the list. */
     found: RangeCopy;
+    /** Said when the keys were read on the other keyboard; `{query}`. */
+    readAs: string;
     none: string;
     showAll: string;
     pages: string;
@@ -151,6 +153,7 @@ export const COPY: Record<Lang, Copy> = {
         one: '찾은 글 {total}편',
         many: '찾은 글 {total}편 중 {from}~{to}',
       },
+      readAs: '한/영을 바꿔 찾았습니다: {query}.',
       none: '맞는 글이 없습니다. 검색어를 줄이거나 다른 분류를 골라 보세요.',
       showAll: '전체 글 보기',
       pages: '페이지',
@@ -199,6 +202,7 @@ export const COPY: Record<Lang, Copy> = {
         one: 'Matching posts: {total}',
         many: 'Matching posts {from} to {to} of {total}',
       },
+      readAs: 'Read on the other keyboard: {query}.',
       none: 'No matching posts. Try fewer words or another category.',
       showAll: 'Show all posts',
       pages: 'Pages',
