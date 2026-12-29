@@ -32,6 +32,7 @@ const pageLink = (page: number) =>
   data-post-index
   data-range={JSON.stringify(copy.range)}
   data-found={JSON.stringify(copy.found)}
+  data-read-as={copy.readAs}
   data-go-to-page={copy.goToPage}
   data-this-page={copy.thisPage}
 >
@@ -150,10 +151,9 @@ const pageLink = (page: number) =>
 </div>
 
 <script>
+  import { readQuery } from '../lib/hangul-search';
   import {
     listSearch,
-    matchedTags,
-    matches,
     pageCount,
     pageItems,
     pageSlice,
@@ -188,10 +188,9 @@ const pageLink = (page: number) =>
         el,
         tags,
         category: el.dataset.itemCategory ?? '',
+        name: `${text('.post-row__title')} ${text('.post-row__category')}`,
         text: [
-          text('.post-row__title'),
           text('.post-row__summary'),
-          text('.post-row__category'),
           ...tags.map((tag) => tag.dataset.tag),
         ].join(' '),
       };
@@ -219,10 +218,11 @@ const pageLink = (page: number) =>
     };
 
     const draw = (): void => {
+      const query = readQuery(state.q, rows);
       const found = rows.filter(
         (row) =>
           (!state.category || row.category === state.category) &&
-          matches(row.text, state.q),
+          query.finds(row),
       );
       const pages = pageCount(found.length);
       state = { ...state, page: Math.min(state.page, pages) };
@@ -230,10 +230,8 @@ const pageLink = (page: number) =>
 
       for (const row of rows) {
         row.el.hidden = !shown.has(row);
-        const names = row.tags.map((tag) => tag.dataset.tag ?? '');
-        const hit = matchedTags(names, state.q);
         for (const tag of row.tags)
-          tag.hidden = !hit.includes(tag.dataset.tag ?? '');
+          tag.hidden = !query.touches(tag.dataset.tag ?? '');
       }
       for (const a of filters) {
         const on = (a.dataset.category ?? '') === state.category;
@@ -242,11 +240,16 @@ const pageLink = (page: number) =>
       }
       const narrowed = Boolean(state.category || state.q);
       const words = narrowed ? root.dataset.found : root.dataset.range;
-      range.textContent = rangeText(
+      const count = rangeText(
         JSON.parse(words ?? '{}'),
         found.length,
         state.page,
       );
+      const readAs = (root.dataset.readAs ?? '').replace(
+        '{query}',
+        () => query.as,
+      );
+      range.textContent = query.as ? `${readAs} ${count}` : count;
       clear.hidden = !input.value;
       none.hidden = found.length > 0;
       nav.hidden = found.length === 0;
