@@ -15,7 +15,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px 24px;
-  margin: 0 0 20px;
+  margin: 0;
   padding-bottom: 20px;
   border-bottom: 2px solid var(--shell-fg);
 }
@@ -99,68 +99,106 @@
   scroll-margin-top: 16px;
 }
 
+.post-index [data-category='ai'] {
+  --category: var(--shell-category-ai);
+}
+
+.post-index [data-category='quant'] {
+  --category: var(--shell-category-quant);
+}
+
+.post-index [data-category='blockchain'] {
+  --category: var(--shell-category-blockchain);
+}
+
+.post-index [data-category='dev'] {
+  --category: var(--shell-category-dev);
+}
+
+/* Drawn like the site's menu above it: a 2px black rule, a row of words, a
+   hairline. On 13 blogs with a row of categories (counted 2026-12-29), 8 set
+   the ones not chosen as plain words and the 5 that box them all round the
+   box; none had the grey square this row was until then. */
 .list-tools {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 0 32px;
+  border-bottom: 1px solid var(--shell-rule);
 }
 
 .list-filter {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  gap: 28px;
+  min-width: 0;
+  /* Over the hairline, so the chosen one's line replaces that part of it. */
+  margin-bottom: -1px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.list-filter::-webkit-scrollbar {
+  display: none;
 }
 
 .list-filter a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 14px;
-  border: 1px solid var(--shell-rule);
-  border-radius: var(--shell-radius);
-  font-size: 14px;
+  position: relative;
+  flex: none;
+  padding: 16px 0;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--shell-fg-soft);
+  text-align: center;
   text-decoration: none;
 }
 
-.list-filter__count {
-  font-size: 13px;
-  color: var(--shell-muted);
+/* The bold word's width is kept from the start, so choosing one does not move
+   the others. */
+.list-filter a::before {
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  font-weight: 700;
+  visibility: hidden;
+}
+
+.list-filter a::after,
+.pagination a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--selected-line);
+  background: var(--category, var(--shell-link));
+  transform: scaleX(0);
+  transition: transform var(--shell-chrome-transition);
+}
+
+.list-filter a:hover::after,
+.list-filter a[aria-current]::after,
+.pagination a:hover::after,
+.pagination a[aria-current]::after {
+  transform: none;
 }
 
 .list-filter a:hover {
-  border-color: var(--shell-link);
-  color: var(--shell-link);
+  color: var(--shell-fg);
 }
 
-/* The chosen category and page carry the link colour, not a black fill:
-   black is what a button that does something looks like. */
-.list-filter a[aria-current='true'],
-.pagination a[aria-current='page'] {
-  border-color: var(--shell-link);
-  background-color: var(--shell-link-wash);
-  color: var(--shell-link);
-  font-weight: 600;
-}
-
-.list-filter a[aria-current='true'] .list-filter__count {
-  color: inherit;
-  font-weight: 400;
+.list-filter a[aria-current] {
+  font-weight: 700;
+  color: var(--shell-fg);
 }
 
 .list-search {
   position: relative;
-  flex: 0 1 300px;
+  flex: 0 1 260px;
   display: flex;
   align-items: center;
 }
 
 .list-search svg {
   position: absolute;
-  left: 12px;
+  left: 14px;
   width: 18px;
   height: 18px;
   fill: none;
@@ -170,15 +208,16 @@
   pointer-events: none;
 }
 
+/* A filled shape, not a line under the words: Material dropped its underlined
+   field after fields with a box around them did better in its two studies. */
 .list-search input {
   width: 100%;
   min-width: 0;
-  height: 40px;
-  padding: 0 12px 0 38px;
-  /* 3:1 against white, so the edge of the field is visible (WCAG 1.4.11). */
-  border: 1px solid #8a8a8a;
-  border-radius: var(--shell-radius);
-  background: var(--shell-bg);
+  height: 36px;
+  padding: 0 16px 0 40px;
+  border: 0;
+  border-radius: var(--rounded-field);
+  background: var(--shell-field);
   /* iOS zooms the page into a field with text under 16px. */
   font:
     400 16px/1.4 Pretendard,
@@ -188,7 +227,7 @@
 }
 
 .list-search:has([data-list-clear]:not([hidden])) input {
-  padding-right: 112px;
+  padding-right: 40px;
 }
 
 .list-search input::-webkit-search-cancel-button {
@@ -202,16 +241,30 @@
 
 .list-search button {
   position: absolute;
-  right: 4px;
-  height: 32px;
-  padding: 0 8px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: 0;
+  border-radius: var(--rounded-field);
   background: none;
-  font:
-    400 13px/1 Pretendard,
-    var(--shell-sans);
-  color: var(--shell-link);
   cursor: pointer;
+}
+
+.list-search button[hidden] {
+  display: none;
+}
+
+.list-search button svg {
+  position: static;
+  width: 16px;
+  height: 16px;
+}
+
+.list-search button:hover svg {
+  stroke: var(--shell-fg);
 }
 
 .post-index :is(a, button, input):focus-visible,
@@ -220,16 +273,16 @@
   outline-offset: 2px;
 }
 
+/* The row scrolls, so a ring drawn outside a word would be cut off. */
+.post-index .list-filter a:focus-visible {
+  outline-offset: -2px;
+}
+
 .list-range {
   margin: 20px 0 0;
   font-size: 14px;
   color: var(--shell-muted);
   font-variant-numeric: tabular-nums;
-}
-
-/* Kept in the page while empty: it is the live region a search speaks through. */
-.list-range:empty {
-  margin: 0;
 }
 
 .list-range:focus {
@@ -275,27 +328,13 @@
   grid-template-areas: 'category' 'title' 'summary' 'meta';
 }
 
-/* A category has the colour its section has in the site's menu; the two with
-   no section of their own take the link blue and the menu's grey. */
 .post-row__category {
   grid-area: category;
   margin: 0 0 6px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--shell-fg-soft);
-}
-
-.post-row__category[data-category='ai'] {
-  color: #a21caf;
-}
-
-.post-row__category[data-category='quant'] {
-  color: #dc2626;
-}
-
-.post-row__category[data-category='blockchain'] {
-  color: var(--shell-link);
+  color: var(--category, var(--shell-fg-soft));
 }
 
 /* One typeface for a title that mixes Hangul and Latin. The serif has no
@@ -396,7 +435,7 @@
   width: 100%;
   height: auto;
   border: 1px solid var(--shell-rule);
-  border-radius: var(--shell-radius);
+  border-radius: var(--rounded-control);
 }
 
 .post-list__empty,
@@ -446,24 +485,23 @@
 
 .pagination a,
 .pagination span {
+  position: relative;
   display: grid;
   place-items: center;
   min-width: 32px;
-  height: 32px;
-  padding: 0 6px;
-  border: 1px solid transparent;
-  border-radius: 6px;
+  height: 36px;
+  padding: 0 8px;
   color: var(--shell-fg-soft);
   text-decoration: none;
 }
 
-.pagination .pagination__step {
-  padding: 0 10px;
+.pagination a:hover {
+  color: var(--shell-fg);
 }
 
-.pagination a:hover {
-  border-color: var(--shell-link);
-  color: var(--shell-link);
+.pagination a[aria-current] {
+  font-weight: 700;
+  color: var(--shell-fg);
 }
 
 .pagination [aria-disabled='true'] {
@@ -471,7 +509,6 @@
 }
 
 @media (pointer: coarse) {
-  .list-filter a,
   .list-search input,
   .list-search button,
   .pagination a,
@@ -480,19 +517,25 @@
     min-width: 44px;
   }
 
-  .list-search button {
-    right: 0;
-  }
-
   .list-header__back {
     padding: 11px 0;
   }
 }
 
 @media (max-width: 575.98px) {
+  /* The words keep the rule they stand on; the field goes under it. */
+  .list-tools {
+    display: block;
+    border-bottom: 0;
+  }
+
+  .list-filter {
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--shell-rule);
+  }
+
   .list-search {
-    flex-basis: 100%;
-    order: -1;
+    margin-top: 16px;
   }
 
   /* The title sits beside a small cover and the summary runs the full width

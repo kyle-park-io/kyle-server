@@ -88,12 +88,18 @@ export interface Copy {
   archivedSuffix: string;
   archivedNotice(date: string): string;
   newPost: string;
+  /** A picture in a post, pressed to see it larger. */
+  picture: {
+    enlarge: string;
+    enlarged: string;
+    newTab: string;
+    close: string;
+  };
   list: {
     all: string;
     categories: string;
     search: string;
     clear: string;
-    /** Nothing on one page: the chosen category already gives the count. */
     range: RangeCopy;
     /** The same line while a search or a category narrows the list. */
     found: RangeCopy;
@@ -129,12 +135,18 @@ export const COPY: Record<Lang, Copy> = {
     archivedNotice: (d) =>
       `보관한 글입니다. ${d}에 쓴 내용을 고치지 않고 그대로 두었고, 블로그 글 목록과 검색 엔진 결과에는 나오지 않습니다.`,
     newPost: '새로 쓴 글:',
+    picture: {
+      enlarge: '그림 크게 보기',
+      enlarged: '크게 본 그림',
+      newTab: '새 탭에서 열기',
+      close: '닫기',
+    },
     list: {
       all: '전체',
       categories: '분류',
       search: '글 검색',
       clear: '검색어 지우기',
-      range: { one: '', many: '전체 {total}편 중 {from}~{to}' },
+      range: { one: '전체 {total}편', many: '전체 {total}편 중 {from}~{to}' },
       found: {
         one: '찾은 글 {total}편',
         many: '찾은 글 {total}편 중 {from}~{to}',
@@ -168,12 +180,21 @@ export const COPY: Record<Lang, Copy> = {
     archivedNotice: (d) =>
       `Archived post. Kept as written on ${d}; it is not in the blog list or in search results.`,
     newPost: 'New post:',
+    picture: {
+      enlarge: 'Enlarge the picture',
+      enlarged: 'Enlarged picture',
+      newTab: 'Open in a new tab',
+      close: 'Close',
+    },
     list: {
       all: 'All',
       categories: 'Categories',
       search: 'Search posts',
       clear: 'Clear search',
-      range: { one: '', many: 'Posts {from} to {to} of {total}' },
+      range: {
+        one: 'Posts: {total}',
+        many: 'Posts {from} to {to} of {total}',
+      },
       found: {
         one: 'Matching posts: {total}',
         many: 'Matching posts {from} to {to} of {total}',

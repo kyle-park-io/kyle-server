@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import Toc from './Toc.astro';
 import ProgressBar from './ProgressBar.astro';
 import ViewCount from './ViewCount.astro';
+import ImageViewer from './ImageViewer.astro';
 import { AUTHOR, AUTHOR_PATH } from '../config/site';
 import { COPY, formatDate, listLinkPath, tagPath } from '../lib/i18n';
 
@@ -84,3 +85,5 @@ const updatedShown = post.data.updated
 
   <Toc headings={headings} lang={lang} />
 </div>
+
+<ImageViewer lang={lang} />

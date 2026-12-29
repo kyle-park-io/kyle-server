@@ -238,6 +238,7 @@ const BLOG_VARS = {
   '--shell-sans': "'Source Sans 3', 'Helvetica Neue', Arial, sans-serif",
   '--shell-display': "'Cormorant Garamond', Pretendard, 'Georgia', serif",
   '--shell-chrome-transition': '0.2s ease-in-out',
+  '--rounded-control': '4px',
 };
 
 // The blog's font stacks carry Pretendard for Hangul, which the SPA's serif

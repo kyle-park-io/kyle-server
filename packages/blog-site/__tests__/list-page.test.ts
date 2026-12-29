@@ -53,8 +53,21 @@ test('categories replace the row of every tag', () => {
   assert.ok(!page.includes('tag-bar'), 'the tag bar is back');
   assert.match(page, /href="\/blog\?category=dev"[^>]*>\s*개발/);
   assert.match(page, /aria-current="true"[^>]*>\s*전체/);
-  assert.match(page, /<span class="list-filter__count">\d+편<\/span>/);
-  assert.match(enHtml(), /<span class="list-filter__count">\d+ posts?<\/span>/);
+});
+
+// Until 2026-12-29 each category was a bordered box holding two pieces of
+// text, the name and a count.
+test('a category is one word, not a box with a count in it', () => {
+  for (const page of [html(), enHtml()]) {
+    const row = page.match(/class="list-filter"[\s\S]*?<\/(?:nav|div)>/)?.[0];
+    assert.ok(row, 'no category row');
+    assert.doesNotMatch(row, /<span/);
+    assert.doesNotMatch(row, /\d+(편| posts?)/);
+  }
+  const css = readFileSync(join('src', 'styles', 'list.css'), 'utf8');
+  const rule = css.match(/\n\.list-filter a \{[^}]*\}/)?.[0] ?? '';
+  assert.ok(rule, 'no rule for a category');
+  assert.doesNotMatch(rule, /border|background/);
 });
 
 test('the RSS link is exposed on the list page', () => {
@@ -65,8 +78,7 @@ test('page numbers show even when one page holds every post', () => {
   const page = html();
   assert.match(page, /<nav class="pagination"[^>]*aria-label="페이지"/);
   assert.match(page, /aria-current="page"[^>]*>1</);
-  // The chosen category already says how many posts there are.
-  assert.match(page, /data-list-range[^>]*>\s*<\/p>/);
+  assert.match(page, /data-list-range[^>]*>\s*전체 \d+편\s*<\/p>/);
 });
 
 test('without scripts every post is still on the page', () => {

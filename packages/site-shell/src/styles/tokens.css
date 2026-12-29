@@ -15,12 +15,19 @@
   /* The one colour inside a post: links, outcome marks and the emphasised data
      in charts. The accent's hue, dark enough for body text (6.3:1 on white). */
   --shell-link: #1a6496;
-  /* The ground under the chosen category and page number; the link colour on
-     it is 5.7:1. */
-  --shell-link-wash: #eaf2f7;
   /* Card fill. The SPA calls it --home-color-gray-light; every card on the
      home page sits on it, so the blog's cards must too. */
   --shell-surface: #f7f7f7;
+  /* The fill of a field to type in. It has no border: the icon and the words
+     in it say what it is. The muted grey on it is 5:1. */
+  --shell-field: #f0f0f0;
+
+  /* A category has the colour its section has in the site's menu; the two
+     with no section of their own take the link blue and the menu's grey. */
+  --shell-category-ai: #a21caf;
+  --shell-category-quant: #dc2626;
+  --shell-category-blockchain: var(--shell-link);
+  --shell-category-dev: var(--shell-fg-soft);
 
   /* type */
   /* Pretendard sits after the Latin faces in every stack on purpose: browsers
@@ -54,7 +61,15 @@
      same x. Before this the blog's column was 992px against the home page's
      1100px, which is why the two pages' left edges did not line up. */
   --shell-max: 1100px;
-  --shell-radius: 8px;
+  /* Corners, by the role names of kyle-design-systems (system Ink Masthead):
+     a sheet holds other content, a control or a picture is one thing, and a
+     field to type in is a capsule. No other radius in the blog. */
+  --rounded-sheet: 8px;
+  --rounded-control: 4px;
+  --rounded-field: 999px;
+  /* What marks the chosen one in a row of links: the menu, the categories,
+     the page numbers. */
+  --selected-line: 2px;
   --shell-transition: 0.3s ease-in-out;
   /* The SPA's header and footer animate at 0.2s, not the 0.3s the page body
      uses. Keeping both means the masthead's hovers feel the same on either
