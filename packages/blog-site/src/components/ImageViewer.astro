@@ -1,0 +1,135 @@
+---
+import { COPY, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const copy = COPY[Astro.props.lang].picture;
+---
+
+{
+  /* A picture in a post opens larger on the same page: the way most of the
+     blogs that enlarge at all do it (counted 2026-12-29), and the reader keeps
+     their place. The new tab is a link inside. */
+}
+<dialog
+  class="viewer"
+  data-viewer
+  data-enlarge={copy.enlarge}
+  aria-label={copy.enlarged}
+>
+  <div class="viewer__bar">
+    <a class="viewer__action" data-viewer-file target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 3h6v6"></path>
+        <path d="M10 14 21 3"></path>
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+        ></path>
+      </svg>
+      {copy.newTab}
+    </a>
+    <button class="viewer__action" type="button" data-viewer-close autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+      {copy.close}
+    </button>
+  </div>
+  <div class="viewer__room" data-viewer-room>
+    <img class="viewer__picture" data-viewer-picture alt="" />
+  </div>
+  <p class="viewer__caption" data-viewer-caption hidden></p>
+</dialog>
+
+<script>
+  import { openedSize } from '../lib/image-viewer';
+
+  const viewer = document.querySelector<HTMLDialogElement>('[data-viewer]');
+  if (viewer) start(viewer);
+
+  function start(viewer: HTMLDialogElement): void {
+    const find = <T extends HTMLElement>(name: string): T =>
+      viewer.querySelector<T>(`[data-viewer-${name}]`)!;
+    const room = find('room');
+    const picture = find<HTMLImageElement>('picture');
+    const caption = find('caption');
+    const file = find<HTMLAnchorElement>('file');
+
+    /** The bar above and the caption below take this much of the height. */
+    const FRAME = 136;
+    const sizeOf = (img: HTMLImageElement) =>
+      openedSize(
+        {
+          // The file's own size; naturalWidth follows srcset and sizes.
+          width: Number(img.getAttribute('width')) || img.naturalWidth,
+          height: Number(img.getAttribute('height')) || img.naturalHeight,
+        },
+        img.getBoundingClientRect(),
+        {
+          width: document.documentElement.clientWidth - 32,
+          height: window.innerHeight - FRAME,
+        },
+      );
+
+    const open = (img: HTMLImageElement): void => {
+      const size = sizeOf(img);
+      if (!size) return;
+      picture.src = img.src;
+      picture.alt = img.alt;
+      picture.style.width = `${size.width}px`;
+      picture.style.height = `${size.height}px`;
+      file.href = img.src;
+      const words = img
+        .closest('figure')
+        ?.querySelector('figcaption')?.textContent;
+      caption.textContent = words ?? '';
+      caption.hidden = !words;
+      viewer.toggleAttribute('data-scrolls', size.scrolls);
+      viewer.showModal();
+      room.scrollTo(0, 0);
+    };
+
+    const pictures = [
+      ...document.querySelectorAll<HTMLImageElement>(
+        '.post__cover img, .post__content img',
+      ),
+    ].filter((img) => !img.closest('a'));
+
+    const buttons = pictures.map((img) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'enlarge';
+      button.setAttribute('aria-haspopup', 'dialog');
+      const words = viewer.dataset.enlarge ?? '';
+      button.setAttribute(
+        'aria-label',
+        img.alt ? `${words}: ${img.alt}` : words,
+      );
+      img.replaceWith(button);
+      button.append(img);
+      button.addEventListener('click', () => open(img));
+      return { button, img };
+    });
+
+    // A picture already at its full size is not something to press.
+    const mark = (): void => {
+      for (const { button, img } of buttons) button.disabled = !sizeOf(img);
+    };
+    mark();
+    let queued = 0;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(queued);
+      queued = requestAnimationFrame(mark);
+    });
+
+    viewer.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      if (target.closest('[data-viewer-file], [data-viewer-caption]')) return;
+      // A picture that scrolls is pressed to move it, not to leave.
+      if (target === picture && viewer.hasAttribute('data-scrolls')) return;
+      viewer.close();
+    });
+  }
+</script>

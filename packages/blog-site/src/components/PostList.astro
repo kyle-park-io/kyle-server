@@ -37,19 +37,17 @@ const pageLink = (page: number) =>
 >
   <div class="list-tools">
     <nav class="list-filter" aria-label={copy.categories}>
-      <a href={path} data-category="" aria-current="true">
+      <a href={path} data-category="" data-label={copy.all} aria-current="true">
         {copy.all}
-        <span class="list-filter__count">
-          {COPY[lang].postCount(posts.length)}
-        </span>
       </a>
       {
-        categories.map(({ category, count }) => (
-          <a href={`${path}?category=${category}`} data-category={category}>
-            {CATEGORY_LABEL[lang][category]}{' '}
-            <span class="list-filter__count">
-              {COPY[lang].postCount(count)}
-            </span>
+        categories.map(({ category }) => (
+          <a
+            href={`${path}?category=${category}`}
+            data-category={category}
+            data-label={CATEGORY_LABEL[lang][category]}
+          >
+            {CATEGORY_LABEL[lang][category]}
           </a>
         ))
       }
@@ -68,7 +66,12 @@ const pageLink = (page: number) =>
         autocomplete="off"
         enterkeyhint="search"
       />
-      <button type="button" data-list-clear hidden>{copy.clear}</button>
+      <button type="button" data-list-clear aria-label={copy.clear} hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
     </form>
   </div>
 
