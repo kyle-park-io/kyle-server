@@ -26,6 +26,7 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 | [`.github/`](.github/) | GitHub 설정 |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`workflows/`](.github/workflows/) | image-build.yml 이 풀 리퀘스트마다 도커 이미지 둘을 빌드한다. 푸시는 하지 않는다. site-examples.yml 은 풀 리퀘스트와 main 푸시마다 script/setup 과 예제 시험을 실행한다 |
 | [`.husky/`](.husky/) | Git 훅 스크립트. commit-msg 는 commitlint, pre-commit 은 prettier-format 을 실행하고 나머지는 비어 있다 |
+| [`LICENSES/`](LICENSES/) | `REUSE.toml`에 적은 그림의 라이선스 CC-BY-4.0 전문 |
 | [`docs/`](docs/) | 작업 순서와 설계 기록 |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`decisions/`](docs/decisions/) | 결정 기록(MADR). 결정마다 하나, `NNNN-<제목>.md` |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`setup/`](docs/setup/) | 처음 한 번 하는 계정과 토큰 설정(Cloudflare 캐시 지우기, 검색 등록) |
@@ -41,6 +42,7 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-backend/src/) | 서버의 TypeScript 소스(app.ts, blog/, config/, routes/) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`blog-frontend/`](packages/blog-frontend/) | jungho.dev 의 React 단일 페이지 앱(Vite 와 webpack 빌드) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/blog-frontend/__tests__/) | 단일 페이지 앱 테스트 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`examples/`](packages/blog-frontend/examples/) | compare-designs.html. 지금 jungho.dev 와 Cobalt Trace 디자인을 나란히 보여 준다 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`public/`](packages/blog-frontend/public/) | 정적 파일. 배경 이미지, cv/(CV PDF), devrel/(캠퍼스 이미지), kyle/(프로필 이미지) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-frontend/src/) | 앱 소스. 페이지 구역마다 폴더 하나(about, ai, chat, devrel, hero, profile, quant 등) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`blog-site/`](packages/blog-site/) | jungho.dev/blog 로 나가는 Astro 정적 블로그 |
@@ -74,6 +76,8 @@ jungho.dev 의 사이트(`packages/blog-frontend`, `packages/blog-backend`)와 �
 | [`.commitlintrc`](.commitlintrc) | commitlint 규칙(conventional commits) |
 | [`.eslintignore`](.eslintignore) | ESLint 가 건너뛰는 경로 |
 | [`.puppeteerrc.cjs`](.puppeteerrc.cjs) | Puppeteer 의 Chrome 내려받기를 건너뛰어 yarn install 이 되게 한다. CV 빌드는 시스템 Chrome 을 쓴다 |
+| [`.screen‑breakpoints`](.screen-breakpoints) | kyle-design-systems 의 값 대신 이 리포지토리가 쓰는 Bootstrap 5 화면 폭 |
+| [`REUSE.toml`](REUSE.toml) | 남이 만든 파일과 그 파일마다 붙는 라이선스 |
 | [`git.sh`](git.sh) | 이 클론의 로컬 git 사용자 설정 |
 | [`init.sh`](init.sh) | 처음 한 번 하는 yarn 과 husky 설정 명령 |
 | [`lerna.json`](lerna.json) | Lerna 워크스페이스 설정 |
