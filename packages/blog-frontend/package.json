@@ -7,7 +7,7 @@
     "type": "git",
     "url": "git@kyle-park-io:kyle-park-io/kyle-server.git"
   },
-  "license": "ISC",
+  "license": "UNLICENSED",
   "author": "kyle-park-io <andy3638@naver.com>",
   "type": "commonjs",
   "directories": {

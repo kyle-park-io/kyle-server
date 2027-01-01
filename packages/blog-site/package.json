@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Static blog at jungho.dev/blog",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "author": "kyle-park-io <andy3638@naver.com>",
   "type": "module",
   "scripts": {
