@@ -26,6 +26,7 @@ Every folder down to three levels and the non-standard root files. Paths are cou
 | [`.github/`](.github/) | GitHub settings |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`workflows/`](.github/workflows/) | image-build.yml builds both Docker images on every pull request and pushes nothing; site-examples.yml runs script/setup and the example tests on every pull request and push to main |
 | [`.husky/`](.husky/) | Git hook scripts: commit-msg runs commitlint, pre-commit runs prettier-format, the rest are empty |
+| [`LICENSES/`](LICENSES/) | Full text of CC-BY-4.0, the licence of the picture listed in `REUSE.toml` |
 | [`docs/`](docs/) | Procedures and design records |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`decisions/`](docs/decisions/) | Decision records (MADR), one file per decision, named `NNNN-<title>.md` |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`setup/`](docs/setup/) | One-time account and token setup (Cloudflare cache purge, search registration) |
@@ -41,6 +42,7 @@ Every folder down to three levels and the non-standard root files. Paths are cou
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-backend/src/) | TypeScript source of the server (app.ts, blog/, config/, routes/) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`blog-frontend/`](packages/blog-frontend/) | React single-page app for jungho.dev (Vite and webpack builds) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/blog-frontend/__tests__/) | Tests of the single-page app |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`examples/`](packages/blog-frontend/examples/) | compare-designs.html: shows the current jungho.dev and the Cobalt Trace design side by side |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`public/`](packages/blog-frontend/public/) | Static files: background images, cv/ (CV PDFs), devrel/ (campus images), kyle/ (profile images) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-frontend/src/) | App source, one folder per page section (about, ai, chat, devrel, hero, profile, quant and others) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`blog-site/`](packages/blog-site/) | Astro static blog served at jungho.dev/blog |
@@ -74,6 +76,8 @@ Every folder down to three levels and the non-standard root files. Paths are cou
 | [`.commitlintrc`](.commitlintrc) | commitlint rules (conventional commits) |
 | [`.eslintignore`](.eslintignore) | Paths ESLint skips |
 | [`.puppeteerrc.cjs`](.puppeteerrc.cjs) | Skips the Puppeteer Chrome download so yarn install works; the CV build uses the system Chrome |
+| [`.screen‑breakpoints`](.screen-breakpoints) | Bootstrap 5 screen widths this repository uses instead of the kyle-design-systems set |
+| [`REUSE.toml`](REUSE.toml) | Other people's files in this repository and the licence of each |
 | [`git.sh`](git.sh) | Sets up this clone: local git identity |
 | [`init.sh`](init.sh) | First-time yarn and husky setup commands |
 | [`lerna.json`](lerna.json) | Lerna workspace settings |
