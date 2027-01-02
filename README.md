@@ -42,6 +42,7 @@ Every folder down to three levels and the non-standard root files. Paths are cou
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-backend/src/) | TypeScript source of the server (app.ts, blog/, config/, routes/) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[`blog-frontend/`](packages/blog-frontend/) | React single-page app for jungho.dev (Vite and webpack builds) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`__tests__/`](packages/blog-frontend/__tests__/) | Tests of the single-page app |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`scripts/`](packages/blog-frontend/scripts/) | prerender.mjs writes the body of each page into its built HTML with the system Chrome; webpack-build-prod runs it |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`examples/`](packages/blog-frontend/examples/) | compare-designs.html: shows the current jungho.dev and the Cobalt Trace design side by side |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`public/`](packages/blog-frontend/public/) | Static files: background images, cv/ (CV PDFs), devrel/ (campus images), kyle/ (profile images) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`src/`](packages/blog-frontend/src/) | App source, one folder per page section (about, ai, chat, devrel, hero, profile, quant and others) |

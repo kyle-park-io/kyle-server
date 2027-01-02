@@ -69,6 +69,9 @@ const Layout: ParentComponent = (props) => {
 applyDesignChoice();
 
 if (root != null) {
+  // The built HTML already holds this page's body (scripts/prerender.mjs), and
+  // Solid appends to what it finds in the element.
+  root.replaceChildren();
   render(
     () => (
       <Router root={Layout}>
