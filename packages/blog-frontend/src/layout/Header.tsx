@@ -98,7 +98,9 @@ const Header: Component = (): JSX.Element => {
             <a href="/" class="nyt-header__home-btn">
               <img src={HomeLogo} alt="Home" class="nyt-header__home-icon" />
             </a>
-            <span class="nyt-header__date">{getCurrentDate()}</span>
+            <span class="nyt-header__date" data-prerender="empty">
+              {getCurrentDate()}
+            </span>
           </div>
           <div class="nyt-header__utility-right">
             <div class="presence">
@@ -106,7 +108,7 @@ const Header: Component = (): JSX.Element => {
                 <span class="presence__dot" aria-hidden="true">
                   ●
                 </span>
-                {count()} online
+                <span data-prerender="empty">{count()} online</span>
               </button>
               <div class="presence__card" ref={cardRef} role="status" />
             </div>
